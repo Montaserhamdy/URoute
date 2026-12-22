@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>شروط الاستخدام - URoute</title>
+    <meta name="description" content="شروط وأحكام استخدام منصة URoute - النظام الذكي للرحلات الجامعية">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .legal-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-3xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .legal-section h3 {
+            color: var(--dark-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .legal-section ul, .legal-section ol {
+            margin: var(--space-lg) 0;
+            padding-right: var(--space-2xl);
+            color: var(--gray-color);
+            line-height: 1.8;
+        }
+        
+        .legal-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section strong {
+            color: var(--dark-color);
+            font-weight: var(--font-bold);
+        }
+        
+        .update-date {
+            text-align: center;
+            color: var(--gray-color);
+            font-size: var(--font-sm);
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--light-dark);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-file-contract"></i> شروط الاستخدام</h1>
+            <p>الشروط والأحكام التي تحكم استخدامك لمنصة URoute</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>القبول بالشروط</h2>
+                    <p>باستخدام منصة URoute، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام. إذا كنت لا توافق على أي جزء من هذه الشروط، فيجب عليك عدم استخدام خدماتنا.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>وصف الخدمة</h2>
+                    <p>URoute هي منصة رقمية تربط بين الطلاب الجامعيين والسائقين المرخصين لتسهيل التنقل الآمن والموثوق إلى الجامعات. نحن نقدم خدمة التوصيل ولا نكون طرفاً مباشراً في اتفاقية النقل بين المستخدمين.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>إنشاء الحساب</h2>
+                    <h3>متطلبات التسجيل</h3>
+                    <ul>
+                        <li>يجب أن تكون 18 عاماً أو أكثر (أو موافقة الوالدين للقاصرين)</li>
+                        <li>تقديم معلومات دقيقة وصحيحة ومحدثة</li>
+                        <li>الحفاظ على أمان حسابك وكلمة المرور</li>
+                        <li>المسؤولية عن جميع الأنشطة التي تحدث تحت حسابك</li>
+                    </ul>
+
+                    <h3>للسائقين</h3>
+                    <ul>
+                        <li>رخصة قيادة سارية المفعول</li>
+                        <li>تأمين صحيح على المركبة</li>
+                        <li>وثائق المركبة سارية المفعول</li>
+                        <li>فحص السلامة للمركبة</li>
+                        <li>السجل الجنائي النظيف</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>استخدام الخدمة</h2>
+                    <h3>القواعد المسموحة</h3>
+                    <ul>
+                        <li>استخدام الخدمة للأغراض القانونية فقط</li>
+                        <li>احترام حقوق المستخدمين الآخرين</li>
+                        <li>الالتزام بجميع القوانين المحلية</li>
+                        <li>تقديم معلومات دقيقة عن الرحلات</li>
+                    </ul>
+
+                    <h3>الممنوعات</h3>
+                    <ul>
+                        <li>استخدام الخدمة لأي نشاط غير قانوني</li>
+                        <li>التحايل أو محاولة التحايل على نظام المنصة</li>
+                        <li>إساءة استخدام معلومات المستخدمين الآخرين</li>
+                        <li>إرسال محتوى مسيء أو غير لائق</li>
+                        <li>انتحال شخصية آخرين</li>
+                        <li>استخدام الخدمة للتنافس مع URoute</li>
+                        <li>نقل أو بيع حسابك لآخرين</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الحجوزات والدفع</h2>
+                    <h3>الحجوزات</h3>
+                    <ul>
+                        <li>الحجوزات ملزمة عند التأكيد</li>
+                        <li>يمكن إلغاء الحجز قبل 24 ساعة من موعد الرحلة بدون رسوم</li>
+                        <li>الإلغاء خلال 24 ساعة قد يترتب عليه رسوم</li>
+                        <li>الإلغاء بعد بدء الرحلة غير مسموح إلا في حالات الطوارئ</li>
+                    </ul>
+
+                    <h3>الدفع</h3>
+                    <ul>
+                        <li>جميع المدفوعات تتم عبر المنصة</li>
+                        <li>نقبل الدفع نقداً أو بالبطاقات الائتمانية</li>
+                        <li>الأسعار قابلة للتغيير دون إشعار مسبق</li>
+                        <li>رسوم إضافية قد تطبق في حالات خاصة (مثل التأخير، الطرق البديلة)</li>
+                    </ul>
+
+                    <h3>الاسترجاع</h3>
+                    <ul>
+                        <li>سيتم استرجاع المبلغ في حالة الإلغاء من قبل السائق</li>
+                        <li>سيتم استرجاع المبلغ في حالة عدم وصول السائق</li>
+                        <li>لا يتم الاسترجاع في حالة عدم حضور الطالب في الموعد المحدد</li>
+                        <li>للمزيد من التفاصيل، راجع <a href="return-policy.html">سياسة الاسترجاع</a></li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>المسؤولية والضمانات</h2>
+                    <h3>مسؤولية URoute</h3>
+                    <p>نحن نوفر منصة رقمية فقط. نحن لسنا مسؤولين عن:</p>
+                    <ul>
+                        <li>جودة الخدمة المقدمة من السائقين</li>
+                        <li>سلامة الرحلات أو الحوادث</li>
+                        <li>السلوك الشخصي للمستخدمين</li>
+                        <li>الضرر المادي أو المعنوي الناتج عن استخدام الخدمة</li>
+                        <li>الاضطرابات في الخدمة بسبب أسباب خارجية</li>
+                    </ul>
+
+                    <h3>مسؤولية المستخدمين</h3>
+                    <ul>
+                        <li>الطلاب مسؤولون عن الوصول في الوقت المحدد</li>
+                        <li>السائقون مسؤولون عن سلامة الرحلة ومركباتهم</li>
+                        <li>جميع المستخدمين مسؤولون عن التأمين المناسب</li>
+                        <li>المستخدمون مسؤولون عن التعويض في حالة الإخلال بالشروط</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الخصوصية</h2>
+                    <p>نحن ملتزمون بحماية خصوصيتك. لمزيد من التفاصيل، يرجى مراجعة <a href="privacy.html">سياسة الخصوصية</a>.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الخدمات والرسوم</h2>
+                    <ul>
+                        <li>نحتفظ بالحق في فرض رسوم خدمة</li>
+                        <li>الرسوم تُخصم من دفعة السائق</li>
+                        <li>نحتفظ بالحق في تغيير الرسوم بإشعار مسبق</li>
+                        <li>جميع الأسعار بالجنيه المصري وتشمل الضرائب حيثما ينطبق</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الإنهاء</h2>
+                    <p>نحتفظ بالحق في تعليق أو إنهاء حسابك في أي وقت بسبب:</p>
+                    <ul>
+                        <li>انتهاك هذه الشروط</li>
+                        <li>السلوك غير القانوني</li>
+                        <li>الشكاوى المتكررة</li>
+                        <li>الأنشطة الاحتيالية</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التغييرات على الشروط</h2>
+                    <p>نحتفظ بالحق في تعديل هذه الشروط في أي وقت. سيتم إشعارك بالتغييرات الجوهرية. استمرار استخدامك للخدمة بعد التعديلات يعني موافقتك على الشروط الجديدة.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>القانون الحاكم</h2>
+                    <p>هذه الشروط تحكمها وتفسر وفقاً لقوانين جمهورية مصر العربية. أي نزاعات ستحل من خلال المحاكم المختصة في القاهرة، مصر.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاتصال بنا</h2>
+                    <p>إذا كان لديك أي أسئلة حول هذه الشروط، يرجى الاتصال بنا:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> legal@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>العنوان:</strong> القاهرة، مصر</li>
+                    </ul>
+                </div>
+
+                <div class="update-date">
+                    <p><strong>آخر تحديث:</strong> يناير 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

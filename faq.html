@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>الأسئلة الشائعة - URoute</title>
+    <meta name="description" content="أسئلة وأجوبة شائعة حول نظام URoute للنقل الجامعي الذكي">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-container {
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .faq-tabs {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-3xl);
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: var(--space-lg);
+        }
+        
+        .faq-tab {
+            padding: var(--space-md) var(--space-xl);
+            border: 2px solid var(--border-light);
+            background: white;
+            color: var(--gray-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: var(--font-base);
+            font-weight: var(--font-medium);
+        }
+        
+        .faq-tab:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .faq-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .faq-category {
+            display: none;
+        }
+        
+        .faq-category.active {
+            display: block;
+        }
+        
+        .faq-item {
+            margin-bottom: var(--space-lg);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary-lighter);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .faq-question {
+            padding: var(--space-xl);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-color);
+            transition: all var(--transition-base);
+        }
+        
+        .faq-question:hover {
+            background: var(--primary-lighter);
+        }
+        
+        .faq-question h4 {
+            color: var(--dark-color);
+            font-size: var(--font-lg);
+            margin: 0;
+            font-weight: var(--font-semibold);
+        }
+        
+        .faq-question i {
+            color: var(--primary-color);
+            transition: transform var(--transition-base);
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-base);
+            padding: 0 var(--space-xl);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: var(--space-xl);
+        }
+        
+        .faq-answer p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin: 0;
+        }
+        
+        .faq-cta {
+            text-align: center;
+            margin-top: var(--space-4xl);
+            padding: var(--space-3xl);
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .faq-cta p {
+            color: var(--gray-color);
+            font-size: var(--font-lg);
+            margin-bottom: var(--space-lg);
+        }
+        
+        @media (max-width: 768px) {
+            .legal-content {
+                padding: 0 var(--space-md);
+            }
+            
+            .faq-container {
+                padding: var(--space-2xl);
+            }
+            
+            .faq-tabs {
+                flex-direction: column;
+            }
+            
+            .faq-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-active">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html" class="nav-active"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-question-circle"></i> الأسئلة الشائعة</h1>
+            <p>كل ما تريد معرفته عن نظام URoute للنقل الجامعي الذكي</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="faq-container">
+                    <div class="faq-tabs">
+                        <button class="faq-tab active" data-category="general">عامة</button>
+                        <button class="faq-tab" data-category="students">للطلاب</button>
+                        <button class="faq-tab" data-category="drivers">للسائقين</button>
+                        <button class="faq-tab" data-category="safety">الأمان</button>
+                    </div>
+
+                    <div class="faq-content">
+                        <!-- General Category -->
+                        <div class="faq-category active" id="general">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف يعمل نظام URoute؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        URoute هو نظام نقل ذكي يربط الطلاب بالسائقين الموثوقين. 
+                                        الطالب يحجز رحلة من التطبيق، والسائق المتاح في المنطقة يستقبل الطلب. 
+                                        يمكن للطالب تتبع الرحلة حياً ومشاركة موقعه مع الأهل.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>ما هي تكلفة الخدمة؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        الأسعار تبدأ من 15 جنيهاً للرحلة وتختلف حسب المسافة والوقت. 
+                                        لدينا باقات شهرية تبدأ من 150 جنيهاً شهرياً مع خصم يصل إلى 70% 
+                                        مقارنة بالمواصلات التقليدية.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>هل الخدمة متاحة في جميع المدن؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        حالياً الخدمة متاحة في القاهرة الكبرى والجيزة والإسكندرية وأسيوط والمنصورة. 
+                                        نعمل على التوسع ليشمل جميع محافظات مصر خلال العام المقبل.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>ما هي الجامعات المدعومة حالياً؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        نحن نقدم خدمتنا لطلاب جميع الجامعات في المدن المتاحة. 
+                                        يمكنك البحث عن جامعتك في صفحة الجامعات والتأكد من توفر الخدمة في منطقتك.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Students Category -->
+                        <div class="faq-category" id="students">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف أسجل كطالب؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يمكنك التسجيل عبر الموقع أو التطبيق بإدخال بياناتك الأساسية 
+                                        ورفع صورة كارنيه الجامعة والبطاقة الشخصية. عملية التحقق 
+                                        تستغرق 24 ساعة عمل كحد أقصى.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف يمكنني الدفع؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        نقدم عدة وسائل دفع: الدفع النقدي للسائق، الدفع الإلكتروني 
+                                        عبر فوري ومدى وحسابات البنوك، والدفع مسبقاً عبر الباقات الشهرية.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف يمكنني إلغاء رحلة؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يمكنك إلغاء الرحلة من خلال التطبيق قبل وصول السائق بوقت كافٍ. 
+                                        الإلغاء قبل ساعة من موعد الرحلة مجاني تماماً، بينما الإلغاء 
+                                        بعد ذلك قد يترتب عليه رسوم إلغاء.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>هل يمكنني مشاركة موقفي مع عائلتي؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        نعم، يمكنك مشاركة موقفك المباشر مع عائلتك أو أصدقائك عبر 
+                                        رابط المشاركة. هذا يضمن أمانك وطمأنينة عائلتك.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Drivers Category -->
+                        <div class="faq-category" id="drivers">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف أكون سائقاً في URoute؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يمكنك التسجيل كسائق من خلال صفحة التسجيل واختيار "سائق". 
+                                        ستحتاج إلى تقديم رخصة القيادة، وثيقة المركبة، وبطاقة الهوية. 
+                                        بعد التحقق من جميع الوثائق، سيتم تفعيل حسابك.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف يتم الدفع للسائقين؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يمكنك استلام الأموال نقداً من الطلاب أو إلكترونياً عبر 
+                                        المنصة. نحول الأموال الإلكترونية إلى حسابك البنكي بشكل 
+                                        أسبوعي أو شهري حسب اختيارك.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>ما هي متطلبات المركبة؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يجب أن تكون المركبة في حالة جيدة ومجهزة للركاب. 
+                                        يجب أن تكون وثيقة التأمين سارية، والمركبة مسجلة بشكل قانوني. 
+                                        سنقوم بفحص المركبة قبل تفعيل حسابك.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Safety Category -->
+                        <div class="faq-category" id="safety">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>ما هي إجراءات الأمان في URoute؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        نطبق إجراءات أمان صارمة: التحقق من هوية جميع المستخدمين، 
+                                        تتبع الرحلات المباشر، نظام تقييم ومراجعة، والإبلاغ عن 
+                                        أي مشكلة. جميع السائقين يخضعون لفحص خلفية قبل القبول.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>ماذا أفعل في حالة الطوارئ؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يوجد زر طوارئ في التطبيق يمكنك الضغط عليه في أي وقت. 
+                                        سيتم إرسال تنبيه فوري لفريق الأمان ويمكنهم تتبع موقعك 
+                                        مباشرة. ننصح أيضاً بالتواصل مع الجهات الأمنية في حالة الطوارئ الحقيقية.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>كيف أبلغ عن مشكلة أو سلوك غير مناسب؟</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        يمكنك الإبلاغ عن أي مشكلة من خلال التطبيق مباشرة بعد 
+                                        الرحلة أو من خلال صفحة "اتصل بنا" على الموقع. 
+                                        سنقوم بالتحقيق في كل بلاغ بجدية ونخضع السائقين للمساءلة عند الحاجة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-cta">
+                    <p>لم تجد إجابتك؟</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i>
+                        تواصل مع فريق الدعم
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+        
+        // FAQ Tabs
+        document.querySelectorAll('.faq-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update tabs
+                document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update categories
+                document.querySelectorAll('.faq-category').forEach(c => c.classList.remove('active'));
+                document.getElementById(category).classList.add('active');
+            });
+        });
+        
+        // FAQ Items
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

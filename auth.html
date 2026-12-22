@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniRoute - تسجيل الدخول</title>
+    <meta name="description" content="سجّل دخولك للمتابعة إلى UniRoute">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/animations.css">
+    <link rel="stylesheet" href="Css/responsive.css">
+    
+    <!-- Auth CSS Specific -->
+    <style>
+        /* Auth Page Specific Styles */
+        .auth-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+        
+        .auth-page-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: 46px 38px 34px;
+            box-shadow: var(--shadow-2xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+
+        /* Top pill/orb like the provided design */
+        .auth-top-orb {
+            width: 120px;
+            height: 60px;
+            margin: -46px auto 18px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 70%, #60A5FA 100%);
+            box-shadow: 0 14px 40px rgba(30, 64, 175, 0.22);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .auth-title {
+            font-size: 28px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-weight: var(--font-bold);
+        }
+        
+        .auth-subtitle {
+            color: var(--gray-color);
+            font-size: 16px;
+        }
+        
+        /* Hide legacy tabs (we use a single login design like the screenshots) */
+        .auth-tabs { display: none !important; }
+        
+        .auth-form {
+            display: block;
+        }
+        
+        .auth-form.hidden {
+            display: none;
+        }
+
+        /* Generic utility used across this page (wizard panels, sections, etc.) */
+        .hidden {
+            display: none !important;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: var(--font-bold);
+            color: var(--dark-color);
+            font-size: 15px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-family: inherit;
+            font-size: 16px;
+            transition: all var(--transition-base);
+            background: var(--light-color);
+            direction: rtl;
+        }
+
+        .input-with-icon,
+        .select-container {
+            position: relative;
+        }
+
+        .input-icon,
+        .select-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(15, 23, 42, 0.45);
+            pointer-events: none;
+            font-size: 16px;
+        }
+
+        /* Add padding for leading/trailing icons */
+        .input-with-icon .form-input,
+        .select-container .form-input {
+            padding-right: 52px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: var(--danger-color);
+        }
+        
+        .form-error {
+            color: var(--danger-color);
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .form-error.show {
+            display: block;
+        }
+        
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .user-type-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .user-type-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            background: var(--light-color);
+        }
+        
+        .user-type-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .user-type-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(255, 255, 255, 0.1));
+            box-shadow: var(--shadow-md);
+        }
+        
+        .user-type-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+        
+        .user-type-card:nth-child(2) .user-type-icon {
+            background: var(--gradient-secondary);
+        }
+        
+        .user-type-card:nth-child(3) .user-type-icon {
+            background: var(--gradient-accent);
+        }
+        
+        .user-type-name {
+            font-weight: var(--font-bold);
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .user-type-desc {
+            color: var(--gray-color);
+            font-size: 12px;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+        }
+
+        /* Make room for the eye icon on the left */
+        .password-container .form-input {
+            padding-left: 52px;
+        }
+        
+        /* Remember + forgot row (matches screenshot layout) */
+        .auth-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 8px 0 22px;
+        }
+
+        .remember-me {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            color: var(--gray-color);
+            font-size: 14px;
+            font-weight: var(--font-bold);
+        }
+
+        .remember-me input {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .link-primary {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: var(--font-bold);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .link-primary:hover { text-decoration: underline; }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            font-weight: var(--font-bold);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--gradient-primary);
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-auth::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: right var(--transition-slow);
+        }
+        
+        .btn-auth:hover::before {
+            right: 100%;
+        }
+        
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-auth:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .auth-footer p {
+            color: var(--gray-color);
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: var(--font-bold);
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Divider: "أو المتابعة بواسطة" */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 22px 0 18px;
+            color: rgba(15, 23, 42, 0.45);
+            font-weight: var(--font-bold);
+            font-size: 14px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(15, 23, 42, 0.10);
+        }
+
+        .social-buttons {
+            display: grid;
+            gap: 12px;
+        }
+
+        .btn-social {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 0;
+            background: #e9e9e9;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: var(--font-bold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all var(--transition-base);
+            color: #111827;
+            position: relative;
+            min-height: 64px;
+        }
+
+        .btn-social:hover {
+            transform: translateY(-1px);
+            background: #e4e4e4;
+            box-shadow: 0 10px 26px rgba(2, 6, 23, 0.08);
+        }
+
+        .btn-social:active {
+            transform: translateY(0px);
+        }
+
+        .btn-social .social-logo {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+        }
+
+        .btn-social .social-logo svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+        }
+
+        .btn-social.btn-apple .social-logo {
+            color: #000;
+        }
+
+        .btn-outline-auth {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: var(--radius-lg);
+            border: 2px solid rgba(67, 97, 238, 0.35);
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: var(--font-bold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--primary-color);
+            transition: all var(--transition-base);
+        }
+
+        .btn-outline-auth:hover {
+            background: rgba(67, 97, 238, 0.06);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ---------------- Register choice (3 cards) ---------------- */
+        .choice-header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .choice-header-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            color: #fff;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 70%, #60A5FA 100%);
+            box-shadow: 0 16px 40px rgba(30, 64, 175, 0.18);
+            font-size: 22px;
+        }
+
+        .choice-title {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            font-weight: var(--font-black);
+            color: var(--dark-color);
+        }
+
+        .choice-subtitle {
+            margin: 0;
+            color: var(--gray-color);
+            font-weight: var(--font-bold);
+            line-height: 1.9;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 980px) {
+            .choice-grid { grid-template-columns: 1fr; }
+        }
+
+        .choice-card {
+            background: #fff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 26px;
+            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.06);
+            padding: 22px 20px;
+            text-align: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+
+        .choice-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 26px 70px rgba(2, 6, 23, 0.09);
+            border-color: rgba(67, 97, 238, 0.18);
+        }
+
+        .choice-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.10);
+        }
+
+        .choice-card.student .choice-card-icon {
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 70%, #60A5FA 100%);
+        }
+
+        .choice-card.driver .choice-card-icon {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 70%, #86efac 100%);
+        }
+
+        .choice-card.parent .choice-card-icon {
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 70%, #a78bfa 100%);
+        }
+
+        .choice-card-title {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: var(--font-black);
+            color: var(--dark-color);
+        }
+
+        .choice-card-desc {
+            margin: 0 0 16px 0;
+            color: rgba(15, 23, 42, 0.55);
+            font-weight: var(--font-bold);
+            line-height: 1.9;
+            min-height: 56px;
+        }
+
+        .choice-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 10px 0 18px;
+        }
+
+        .choice-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            color: rgba(15, 23, 42, 0.72);
+            font-weight: var(--font-bold);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .choice-chip i {
+            color: #16a34a;
+        }
+
+        .choice-cta {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 2px solid rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.92);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: var(--font-black);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: rgba(15, 23, 42, 0.85);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+        }
+
+        .choice-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.08);
+            border-color: rgba(67, 97, 238, 0.22);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .choice-footer {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: rgba(15, 23, 42, 0.55);
+            font-weight: var(--font-bold);
+        }
+
+        .register-back-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .register-back-btn {
+            background: transparent;
+            border: 0;
+            color: rgba(15, 23, 42, 0.55);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: var(--font-black);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .register-back-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* ---------------- Student register wizard (3 steps) ---------------- */
+        .wizard-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .wizard-icon {
+            width: 78px;
+            height: 78px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            color: #fff;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 70%, #60A5FA 100%);
+            box-shadow: 0 18px 45px rgba(30, 64, 175, 0.18);
+            font-size: 28px;
+        }
+
+        .wizard-title {
+            margin: 0 0 10px 0;
+            font-size: 34px;
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.9);
+            line-height: 1.25;
+        }
+
+        .wizard-subtitle {
+            margin: 0 0 8px 0;
+            color: rgba(15, 23, 42, 0.55);
+            font-weight: var(--font-bold);
+            line-height: 1.9;
+            font-size: 18px;
+        }
+
+        .wizard-steps {
+            display: grid;
+            grid-template-columns: auto 1fr auto 1fr auto;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 18px;
+        }
+
+        .wizard-step {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            min-width: 90px;
+        }
+
+        .wizard-step-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-weight: var(--font-black);
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid rgba(15, 23, 42, 0.12);
+            color: rgba(15, 23, 42, 0.6);
+        }
+
+        .wizard-step-label {
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.45);
+            font-size: 18px;
+        }
+
+        .wizard-line {
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.10);
+        }
+
+        .wizard-step.is-active .wizard-step-circle {
+            background: #1e3a8a;
+            border-color: rgba(99, 102, 241, 0.18);
+            color: #fff;
+            box-shadow: 0 14px 40px rgba(30, 64, 175, 0.20);
+        }
+
+        .wizard-step.is-active .wizard-step-label {
+            color: #1e3a8a;
+        }
+
+        .wizard-step.is-done .wizard-step-circle {
+            background: rgba(30, 64, 175, 0.10);
+            border-color: rgba(30, 64, 175, 0.16);
+            color: #1e3a8a;
+        }
+
+        .wizard-step.is-done .wizard-step-label {
+            color: rgba(15, 23, 42, 0.55);
+        }
+
+        .wizard-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .wizard-steps { grid-template-columns: 1fr; gap: 12px; }
+            .wizard-line { display: none; }
+            .wizard-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Mobile-first tweaks (phones) */
+        @media (max-width: 520px) {
+            .auth-page { padding: 22px 12px; }
+            .auth-card { padding: 34px 18px 22px; border-radius: 22px; }
+
+            .wizard-title { font-size: 26px; }
+            .wizard-subtitle { font-size: 15px; }
+
+            .wizard-steps { margin: 14px 0 12px; }
+            .wizard-step { min-width: 0; }
+            .wizard-step-circle { width: 48px; height: 48px; font-size: 18px; }
+            .wizard-step-label { font-size: 16px; }
+
+            .wizard-actions { flex-direction: column; gap: 12px; }
+            .wizard-actions .btn-auth,
+            .wizard-actions .btn-outline-auth {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .notify-title { font-size: 30px; }
+            .notify-title i { font-size: 26px; }
+
+            .inline-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        /* Extra-small phones: reduce spacing + make actions sticky for better UX */
+        @media (max-width: 420px) {
+            .auth-top-orb { width: 96px; height: 48px; margin: -38px auto 14px; }
+
+            .auth-title { font-size: 24px; }
+            .auth-subtitle { font-size: 14px; }
+
+            .wizard-icon { width: 66px; height: 66px; border-radius: 20px; font-size: 24px; margin: 0 auto 10px; }
+            .wizard-title { font-size: 22px; }
+            .wizard-subtitle { font-size: 14px; }
+
+            .wizard-step-circle { width: 44px; height: 44px; font-size: 16px; }
+            .wizard-step-label { font-size: 15px; }
+
+            .form-label { font-size: 14px; margin-bottom: 8px; }
+            .form-input { padding: 14px 14px; font-size: 15px; border-radius: 16px; }
+            .input-with-icon .form-input,
+            .select-container .form-input { padding-right: 46px; }
+            .input-icon,
+            .select-icon { right: 14px; font-size: 15px; }
+
+            .upload-box { padding: 14px; border-radius: 16px; }
+            .upload-box-text { font-size: 13px; }
+
+            .day-row { padding: 12px 14px; border-radius: 14px; }
+
+            .link-card-title { font-size: 22px; }
+            .notify-title { font-size: 26px; margin: 0 0 12px; }
+            .notify-title i { font-size: 22px; }
+
+            /* Sticky actions: keep Next/Prev visible while scrolling */
+            .wizard-actions {
+                position: sticky;
+                bottom: 10px;
+                background: rgba(248, 249, 250, 0.92);
+                border: 1px solid rgba(15, 23, 42, 0.06);
+                padding: 10px;
+                border-radius: 18px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 14px 30px rgba(2, 6, 23, 0.08);
+                z-index: 5;
+            }
+        }
+
+        .wizard-actions {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+        }
+
+        .wizard-actions .btn-auth {
+            margin-bottom: 0;
+            width: auto;
+            min-width: 220px;
+        }
+
+        .wizard-actions .btn-outline-auth {
+            width: auto;
+            min-width: 220px;
+        }
+
+        .wizard-home {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-home-outline {
+            width: min(520px, 100%);
+            padding: 16px 18px;
+            border-radius: 18px;
+            border: 2px solid rgba(30, 64, 175, 0.75);
+            background: transparent;
+            color: #1e3a8a;
+            font-weight: var(--font-black);
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+            text-decoration: none;
+        }
+
+        .btn-home-outline:hover {
+            background: rgba(30, 64, 175, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.08);
+        }
+
+        .upload-box {
+            border: 2px dashed rgba(15, 23, 42, 0.14);
+            border-radius: 18px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .upload-box-text {
+            color: rgba(15, 23, 42, 0.55);
+            font-weight: var(--font-bold);
+            line-height: 1.8;
+        }
+
+        .upload-box-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(30, 64, 175, 0.10);
+            color: #1e3a8a;
+            font-size: 18px;
+        }
+
+        .days-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        /* Inline checkbox groups (used in Driver wizard to match screenshots layout) */
+        .inline-checks {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .inline-checks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        .inline-check {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 8px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+        }
+
+        .inline-check span {
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.72);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .inline-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e3a8a;
+            cursor: pointer;
+        }
+
+        .wizard-section-title {
+            margin: 0 0 8px 0;
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.80);
+            font-size: 16px;
+        }
+
+        /* Parent wizard: info banner + link card + notification title */
+        .info-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(30, 64, 175, 0.08);
+            border: 1px solid rgba(30, 64, 175, 0.16);
+            color: rgba(15, 23, 42, 0.65);
+            font-weight: var(--font-black);
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .info-banner i {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(30, 64, 175, 0.12);
+            color: #1e3a8a;
+            flex: 0 0 auto;
+        }
+
+        .link-card {
+            border-radius: 22px;
+            background: rgba(30, 64, 175, 0.08);
+            border: 1px solid rgba(30, 64, 175, 0.14);
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .link-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .link-card-title {
+            margin: 0;
+            font-weight: var(--font-black);
+            color: #1e3a8a;
+            font-size: 30px;
+            line-height: 1.1;
+        }
+
+        .link-card-title i {
+            margin-right: 8px;
+        }
+
+        .recognition-pill {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.10);
+            border: 1px solid rgba(16, 185, 129, 0.20);
+            color: #059669;
+            font-weight: var(--font-black);
+        }
+
+        .recognition-pill i {
+            color: #059669;
+        }
+
+        .notify-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 4px 0 16px;
+            font-size: 44px;
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.90);
+        }
+
+        .notify-title i {
+            color: rgba(15, 23, 42, 0.70);
+            font-size: 36px;
+        }
+
+        @media (max-width: 900px) {
+            .notify-title { font-size: 34px; }
+        }
+
+        .day-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .day-row label {
+            font-weight: var(--font-black);
+            color: rgba(15, 23, 42, 0.72);
+        }
+
+        .day-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e3a8a;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 2px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width var(--transition-base);
+            width: 0%;
+        }
+        
+        .password-strength {
+            font-size: 12px;
+            color: var(--gray-color);
+            margin-top: 5px;
+        }
+        
+        .document-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            background: var(--light-color);
+            margin-bottom: 20px;
+        }
+        
+        .document-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .document-upload i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .document-upload p {
+            color: var(--gray-color);
+            margin-bottom: 10px;
+        }
+        
+        .document-upload span {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: var(--font-bold);
+        }
+        
+        .uploaded-files {
+            margin-top: 20px;
+        }
+        
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+        }
+        
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-icon {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .file-name {
+            font-weight: var(--font-bold);
+            color: var(--dark-color);
+            font-size: 14px;
+        }
+        
+        .file-remove {
+            color: var(--danger-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+        }
+        
+        /* Loading animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Success message */
+        .success-message {
+            background: var(--success-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Back button */
+        .auth-page-wrapper {
+            position: relative;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color var(--transition-base);
+            z-index: 10;
+        }
+        
+        .back-button:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="auth-page-wrapper">
+        <!-- Back to Home Button -->
+        <button class="back-button" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="auth-container">
+        <div class="auth-card fade-in" id="authCard">
+            <div class="auth-top-orb" aria-hidden="true"></div>
+            <div class="auth-header">
+                <h1 class="auth-title" id="pageTitle">مرحباً بعودتك</h1>
+                <p class="auth-subtitle" id="pageSubtitle">سجّل دخولك للمتابعة إلى UniRoute</p>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage"></div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="loginRole">نوع الحساب</label>
+                    <div class="select-container">
+                        <select id="loginRole" class="form-input" required>
+                            <option value="student">طالب</option>
+                            <option value="parent">ولي أمر</option>
+                            <option value="driver">سائق</option>
+                        </select>
+                        <span class="select-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">البريد الإلكتروني أو رقم الهاتف</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="loginEmail" class="form-input" placeholder="البريد الإلكتروني أو رقم الهاتف" autocomplete="username" required>
+                        <span class="input-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                    </div>
+                    <div class="form-error" id="loginEmailError">الرجاء إدخال بريد إلكتروني أو رقم هاتف صحيح</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">كلمة المرور</label>
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" class="form-input" placeholder="كلمة المرور" autocomplete="current-password" required>
+                        <span class="input-icon" aria-hidden="true"><i class="fas fa-lock"></i></span>
+                        <button type="button" class="password-toggle" data-target="loginPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-error" id="loginPasswordError">الرجاء إدخال كلمة المرور</div>
+                </div>
+                
+                <div class="auth-row">
+                    <label class="remember-me" for="rememberMe">
+                        <input type="checkbox" id="rememberMe">
+                        <span>تذكرني</span>
+                    </label>
+                    <a href="#" id="forgotPassword" class="link-primary">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="btn-auth" id="loginBtn">
+                    <span>تسجيل الدخول</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+
+                <div class="auth-divider"><span>أو المتابعة بواسطة</span></div>
+
+                <div class="social-buttons">
+                    <button type="button" class="btn-social btn-google" id="continueGoogle">
+                        <span class="social-logo" aria-hidden="true">
+                            <!-- Google "G" (multicolor) -->
+                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.2 3.6l6.86-6.86C35.9 2.4 30.33 0 24 0 14.62 0 6.51 5.38 2.56 13.22l8.02 6.22C12.48 13.13 17.77 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.5 24.5c0-1.64-.15-3.22-.43-4.75H24v9.01h12.6c-.54 2.9-2.18 5.36-4.65 7.02l7.18 5.57C43.33 37.6 46.5 31.6 46.5 24.5z"/>
+                                <path fill="#FBBC05" d="M10.58 28.56c-.5-1.48-.78-3.06-.78-4.68s.28-3.2.78-4.68l-8.02-6.22C.92 16.46 0 20.12 0 23.88c0 3.76.92 7.42 2.56 10.9l8.02-6.22z"/>
+                                <path fill="#34A853" d="M24 48c6.33 0 11.65-2.09 15.53-5.65l-7.18-5.57c-1.99 1.34-4.53 2.13-8.35 2.13-6.23 0-11.52-3.63-13.42-8.94l-8.02 6.22C6.51 42.62 14.62 48 24 48z"/>
+                                <path fill="none" d="M0 0h48v48H0z"/>
+                            </svg>
+                        </span>
+                        <span>المتابعة مع Google</span>
+                    </button>
+                    <button type="button" class="btn-social btn-apple" id="continueApple">
+                        <span class="social-logo" aria-hidden="true">
+                            <!-- Apple logo (solid) -->
+                            <svg viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="currentColor" d="M318.7 268.7c-.3-54.4 44.5-80.5 46.5-81.8-25.4-37.1-64.9-42.2-78.9-42.8-33.6-3.4-65.6 19.8-82.6 19.8-17 0-43.3-19.3-71.2-18.8-36.6 .5-70.4 21.3-89.3 54.1-38.1 66-9.7 163.7 27.3 217.3 18.1 26.2 39.7 55.6 68.1 54.5 27.4-1.1 37.7-17.7 70.7-17.7 33 0 42.3 17.7 71.2 17.2 29.4-.5 48.1-26.7 66.1-52.9 20.8-30.4 29.4-59.8 29.7-61.3-.7-.3-56.9-21.8-57.2-86.6zM259.2 89.5c15.1-18.3 25.2-43.8 22.4-69.5-21.8 .9-48.2 14.5-63.9 32.8-14.1 16.3-26.5 42.4-23.1 67.4 24.3 1.9 49.5-12.4 64.6-30.7z"/>
+                            </svg>
+                        </span>
+                        <span>المتابعة مع iCloud</span>
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>ليس لديك حساب؟</p>
+                    <button type="button" class="btn-outline-auth" id="goToRegister">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                        <span>إنشاء حساب جديد</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Register Choice (matches provided screenshot) -->
+            <div id="registerChoice" class="auth-form hidden">
+                <div class="choice-header">
+                    <div class="choice-header-icon" aria-hidden="true">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="choice-title">اختر نوع حسابك</h2>
+                    <p class="choice-subtitle">انضم إلى UniRoute كطالب، سائق، أو ولي أمر</p>
+                </div>
+
+                <div class="choice-grid">
+                    <!-- Parent -->
+                    <div class="choice-card parent">
+                        <div class="choice-card-icon" aria-hidden="true">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="choice-card-title">ولي أمر</h3>
+                        <p class="choice-card-desc">اطمئن على أبنائك وتابع رحلاتهم لحظة بلحظة</p>
+                        <div class="choice-chips">
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>إشعارات فورية</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>تقارير أسبوعية</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>تتبع مباشر</span>
+                        </div>
+                        <button type="button" class="choice-cta" data-register-role="parent">
+                            <span>إنشاء حساب ولي أمر</span>
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Driver -->
+                    <div class="choice-card driver">
+                        <div class="choice-card-icon" aria-hidden="true">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h3 class="choice-card-title">سائق</h3>
+                        <p class="choice-card-desc">زد دخلك، نظم رحلاتك، وانضم لفريقنا المتميز</p>
+                        <div class="choice-chips">
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>إدارة الرحلات</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>نظام الدفع</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>لوحة تحكم</span>
+                        </div>
+                        <button type="button" class="choice-cta" data-register-role="driver">
+                            <span>إنشاء حساب سائق</span>
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Student -->
+                    <div class="choice-card student">
+                        <div class="choice-card-icon" aria-hidden="true">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="choice-card-title">طالب</h3>
+                        <p class="choice-card-desc">احجز رحلتك، تتبع السائق، واستمتع برحلة آمنة</p>
+                        <div class="choice-chips">
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>حجز الرحلات</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>التتبع المباشر</span>
+                            <span class="choice-chip"><i class="fas fa-check" aria-hidden="true"></i>محفظة رقمية</span>
+                        </div>
+                        <button type="button" class="choice-cta" data-register-role="student">
+                            <span>إنشاء حساب طالب</span>
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="choice-footer">
+                    <span>لديك حساب بالفعل؟</span>
+                    <a href="#" id="choiceToLogin" class="link-primary">تسجيل الدخول</a>
+                </div>
+            </div>
+
+            <!-- Student register wizard (matches provided screenshots) -->
+            <form id="studentRegisterForm" class="auth-form hidden">
+                <div class="wizard-header">
+                    <div class="wizard-icon" aria-hidden="true">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2 class="wizard-title">تسجيل حساب طالب</h2>
+                    <p class="wizard-subtitle">أكمل البيانات التالية للانضمام إلى UniRoute</p>
+                </div>
+
+                <div class="wizard-steps" aria-label="خطوات التسجيل">
+                    <div class="wizard-step is-active" data-step="1">
+                        <div class="wizard-step-circle">1</div>
+                        <div class="wizard-step-label">البيانات</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="wizard-step-circle">2</div>
+                        <div class="wizard-step-label">الجامعة</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="wizard-step-circle">3</div>
+                        <div class="wizard-step-label">الانتهاء</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal info -->
+                <div class="wizard-step-panel" data-panel="1">
+                    <div class="wizard-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="stuFullName">الاسم الكامل</label>
+                            <input type="text" id="stuFullName" class="form-input" placeholder="محمد أحمد" required>
+                            <div class="form-error" id="stuFullNameError">الرجاء إدخال الاسم الكامل</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="stuNationalId">الرقم القومي</label>
+                            <input type="text" id="stuNationalId" class="form-input" placeholder="أدخل الرقم القومي" inputmode="numeric" required>
+                            <div class="form-error" id="stuNationalIdError">الرجاء إدخال الرقم القومي</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="stuEmail">البريد الإلكتروني</label>
+                            <input type="email" id="stuEmail" class="form-input" placeholder="student@example.com" autocomplete="email" required>
+                            <div class="form-error" id="stuEmailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="stuPhone">رقم الهاتف</label>
+                            <input type="tel" id="stuPhone" class="form-input" placeholder="01234567890" inputmode="tel" required>
+                            <div class="form-error" id="stuPhoneError">الرجاء إدخال رقم هاتف صحيح</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: University details -->
+                <div class="wizard-step-panel hidden" data-panel="2">
+                    <div class="wizard-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="stuUniversity">الجامعة</label>
+                            <select id="stuUniversity" class="form-input" required>
+                                <option value="" selected disabled>اختر جامعتك</option>
+                                <option value="جامعة القاهرة">جامعة القاهرة</option>
+                                <option value="جامعة الإسكندرية">جامعة الإسكندرية</option>
+                                <option value="جامعة المنصورة">جامعة المنصورة</option>
+                                <option value="جامعة أسيوط">جامعة أسيوط</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="form-error" id="stuUniversityError">الرجاء اختيار الجامعة</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="stuGovernorate">المحافظة</label>
+                            <select id="stuGovernorate" class="form-input" required>
+                                <option value="" selected disabled>اختر المحافظة</option>
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="الجيزة">الجيزة</option>
+                                <option value="الإسكندرية">الإسكندرية</option>
+                                <option value="الدقهلية">الدقهلية</option>
+                                <option value="الشرقية">الشرقية</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="form-error" id="stuGovernorateError">الرجاء اختيار المحافظة</div>
+                        </div>
+                        <div class="form-group span-2" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="stuAddress">العنوان بالتفصيل</label>
+                            <input type="text" id="stuAddress" class="form-input" placeholder="شارع، حي، منطقة" required>
+                            <div class="form-error" id="stuAddressError">الرجاء إدخال العنوان بالتفصيل</div>
+                        </div>
+                        <div class="form-group span-2" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="stuMeetPoint">أقرب نقطة تجمع</label>
+                            <input type="text" id="stuMeetPoint" class="form-input" placeholder="مثال: محطة مترو المعادي" required>
+                            <div class="form-error" id="stuMeetPointError">الرجاء إدخال أقرب نقطة تجمع</div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-grid-2" style="margin-top: 14px;">
+                        <div class="form-group">
+                            <label class="form-label">تفضيلات المواعيد (أيام الحضور)</label>
+                            <div class="days-grid">
+                                <div class="day-row"><label for="daySun">الأحد</label><input id="daySun" type="checkbox"></div>
+                                <div class="day-row"><label for="dayMon">الاثنين</label><input id="dayMon" type="checkbox"></div>
+                                <div class="day-row"><label for="dayTue">الثلاثاء</label><input id="dayTue" type="checkbox"></div>
+                                <div class="day-row"><label for="dayWed">الأربعاء</label><input id="dayWed" type="checkbox"></div>
+                                <div class="day-row"><label for="dayThu">الخميس</label><input id="dayThu" type="checkbox"></div>
+                            </div>
+                            <div class="form-error" id="stuDaysError">اختر يوم حضور واحد على الأقل</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="stuArriveTime">وقت الوصول للجامعة</label>
+                            <input type="time" id="stuArriveTime" class="form-input" required>
+                            <div class="form-error" id="stuArriveTimeError">الرجاء اختيار وقت الوصول</div>
+
+                            <div style="height: 12px;"></div>
+
+                            <label class="form-label" for="stuLeaveTime">وقت المغادرة من الجامعة</label>
+                            <input type="time" id="stuLeaveTime" class="form-input" required>
+                            <div class="form-error" id="stuLeaveTimeError">الرجاء اختيار وقت المغادرة</div>
+                        </div>
+
+                        <div class="form-group span-2" style="grid-column: 1 / -1;">
+                            <label class="form-label">صورة الكارنية الجامعي</label>
+                            <input type="file" id="stuCardImage" accept="image/*" style="display:none" />
+                            <div class="upload-box" id="stuCardUpload">
+                                <div class="upload-box-text">
+                                    <div style="font-weight: 900; color: rgba(15,23,42,0.70);">اضغط لرفع صورة الكارنية يجب أن يحتوي</div>
+                                    <div>الكارنية على اسم الجامعة المختار</div>
+                                    <div id="stuCardFileName" style="margin-top: 6px; color: rgba(15,23,42,0.45); font-size: 13px;">لم يتم اختيار ملف</div>
+                                </div>
+                                <div class="upload-box-icon" aria-hidden="true">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                            </div>
+                            <div class="form-error" id="stuCardImageError">الرجاء رفع صورة الكارنية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Finish (password) -->
+                <div class="wizard-step-panel hidden" data-panel="3">
+                    <div class="wizard-grid-2">
+                        <div class="form-group span-2" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="stuPassword">كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="stuPassword" class="form-input" placeholder="أدخل كلمة مرور قوية" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="stuPassword" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="stuPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                        </div>
+                        <div class="form-group span-2" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="stuPassword2">تأكيد كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="stuPassword2" class="form-input" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="stuPassword2" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="stuPassword2Error">كلمة المرور غير متطابقة</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label class="remember-me" for="stuAgree" style="justify-content: flex-start;">
+                            <input type="checkbox" id="stuAgree">
+                            <span>أوافق على <a href="terms.html" target="_blank" class="link-primary">الشروط والأحكام</a> و <a href="privacy.html" target="_blank" class="link-primary">سياسة الخصوصية</a></span>
+                        </label>
+                        <div class="form-error" id="stuAgreeError">الرجاء الموافقة على الشروط والأحكام</div>
+                    </div>
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="btn-outline-auth" id="stuPrevBtn">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button type="button" class="btn-auth" id="stuNextBtn">
+                        <span>التالي</span>
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="wizard-home">
+                    <a href="index.html" class="btn-home-outline">
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        <span>العودة للرئيسية</span>
+                    </a>
+                </div>
+
+                <div class="auth-footer" style="margin-top: 18px;">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="stuToLogin">تسجيل الدخول</a></p>
+                </div>
+            </form>
+            
+            <!-- Driver register wizard (matches provided screenshots) -->
+            <form id="driverRegisterForm" class="auth-form hidden">
+                <div class="wizard-header">
+                    <div class="wizard-icon" aria-hidden="true">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h2 class="wizard-title">تسجيل حساب سائق</h2>
+                    <p class="wizard-subtitle">انضم إلى شبكة سائقي UniRoute المعتمدين</p>
+                </div>
+
+                <div class="wizard-steps" aria-label="خطوات التسجيل">
+                    <div class="wizard-step is-active" data-step="1">
+                        <div class="wizard-step-circle">1</div>
+                        <div class="wizard-step-label">الشخصية</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="wizard-step-circle">2</div>
+                        <div class="wizard-step-label">المركبة</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="wizard-step-circle">3</div>
+                        <div class="wizard-step-label">الانتهاء</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal info -->
+                <div class="wizard-step-panel" data-panel="1">
+                    <div class="wizard-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="drvFullName">الاسم الكامل</label>
+                            <input type="text" id="drvFullName" class="form-input" placeholder="أحمد محمد" autocomplete="name" required>
+                            <div class="form-error" id="drvFullNameError">الرجاء إدخال الاسم الكامل</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvPhone">رقم الهاتف</label>
+                            <input type="tel" id="drvPhone" class="form-input" placeholder="01234567890" inputmode="tel" autocomplete="tel" required>
+                            <div class="form-error" id="drvPhoneError">الرجاء إدخال رقم هاتف مصري صحيح (11 رقماً)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvEmail">البريد الإلكتروني</label>
+                            <input type="email" id="drvEmail" class="form-input" placeholder="driver@example.com" autocomplete="email" required>
+                            <div class="form-error" id="drvEmailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvNationalId">الرقم القومي</label>
+                            <input type="text" id="drvNationalId" class="form-input" placeholder="29512012345678" inputmode="numeric" required>
+                            <div class="form-error" id="drvNationalIdError">الرجاء إدخال الرقم القومي (14 رقم)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvGovernorate">المحافظة</label>
+                            <select id="drvGovernorate" class="form-input" required>
+                                <option value="" selected disabled>اختر المحافظة</option>
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="الجيزة">الجيزة</option>
+                                <option value="الإسكندرية">الإسكندرية</option>
+                                <option value="الدقهلية">الدقهلية</option>
+                                <option value="الشرقية">الشرقية</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="form-error" id="drvGovernorateError">الرجاء اختيار المحافظة</div>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="drvAddress">العنوان بالتفصيل</label>
+                            <input type="text" id="drvAddress" class="form-input" placeholder="شارع، حي، منطقة" required>
+                            <div class="form-error" id="drvAddressError">الرجاء إدخال العنوان بالتفصيل</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Vehicle details -->
+                <div class="wizard-step-panel hidden" data-panel="2">
+                    <div class="wizard-grid-2">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <p class="wizard-section-title">رخصة القيادة</p>
+                            <input type="file" id="drvLicenseImage" accept="image/png,image/jpeg" style="display:none" />
+                            <div class="upload-box" id="drvLicenseUpload" role="button" tabindex="0" aria-label="رفع صورة رخصة القيادة">
+                                <div class="upload-box-text">
+                                    <div style="font-weight: 900; color: rgba(15,23,42,0.70);">اضغط لرفع صورة رخصة القيادة</div>
+                                    <div>PNG, JPG حتى 5MB</div>
+                                    <div id="drvLicenseFileName" style="margin-top: 6px; color: rgba(15,23,42,0.45); font-size: 13px;">لم يتم اختيار ملف</div>
+                                </div>
+                                <div class="upload-box-icon" aria-hidden="true">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                            </div>
+                            <div class="form-error" id="drvLicenseImageError">الرجاء رفع صورة رخصة القيادة (PNG/JPG حتى 5MB)</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="drvLicenseNumber">رقم الرخصة</label>
+                            <input type="text" id="drvLicenseNumber" class="form-input" placeholder="12345678" inputmode="numeric" required>
+                            <div class="form-error" id="drvLicenseNumberError">الرجاء إدخال رقم الرخصة</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvLicenseExpiry">تاريخ انتهاء الرخصة</label>
+                            <input type="date" id="drvLicenseExpiry" class="form-input" required>
+                            <div class="form-error" id="drvLicenseExpiryError">الرجاء اختيار تاريخ انتهاء الرخصة</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="drvVehicleType">نوع المركبة</label>
+                            <select id="drvVehicleType" class="form-input" required>
+                                <option value="" selected disabled>اختر نوع المركبة</option>
+                                <option value="سيارة">سيارة</option>
+                                <option value="فان">فان</option>
+                                <option value="ميكروباص">ميكروباص</option>
+                                <option value="أتوبيس">أتوبيس</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="form-error" id="drvVehicleTypeError">الرجاء اختيار نوع المركبة</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvPlateNumber">رقم لوحة المركبة</label>
+                            <input type="text" id="drvPlateNumber" class="form-input" placeholder="أ ب ج 1234" required>
+                            <div class="form-error" id="drvPlateNumberError">الرجاء إدخال رقم لوحة المركبة</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="drvVehicleModel">موديل المركبة</label>
+                            <input type="number" id="drvVehicleModel" class="form-input" placeholder="2020" inputmode="numeric" min="1980" max="2100" required>
+                            <div class="form-error" id="drvVehicleModelError">الرجاء إدخال موديل صحيح</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="drvMaxCapacity">السعة القصوى</label>
+                            <input type="number" id="drvMaxCapacity" class="form-input" placeholder="14" inputmode="numeric" min="1" max="60" required>
+                            <div class="form-error" id="drvMaxCapacityError">الرجاء إدخال السعة القصوى</div>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="drvRouteName">اسم المسار</label>
+                            <input type="text" id="drvRouteName" class="form-input" placeholder="مثال: المعادي - جامعة القاهرة" required>
+                            <div class="form-error" id="drvRouteNameError">الرجاء إدخال اسم المسار</div>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">جدول التشغيل (أيام العمل)</label>
+                            <div class="inline-checks" id="drvWorkDays">
+                                <label class="inline-check" for="drvDaySun"><input id="drvDaySun" type="checkbox"><span>الأحد</span></label>
+                                <label class="inline-check" for="drvDayMon"><input id="drvDayMon" type="checkbox"><span>الاثنين</span></label>
+                                <label class="inline-check" for="drvDayTue"><input id="drvDayTue" type="checkbox"><span>الثلاثاء</span></label>
+                                <label class="inline-check" for="drvDayWed"><input id="drvDayWed" type="checkbox"><span>الأربعاء</span></label>
+                                <label class="inline-check" for="drvDayThu"><input id="drvDayThu" type="checkbox"><span>الخميس</span></label>
+                                <label class="inline-check" for="drvDaySat"><input id="drvDaySat" type="checkbox"><span>السبت</span></label>
+                            </div>
+                            <div class="form-error" id="drvWorkDaysError">اختر يوم عمل واحد على الأقل</div>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">الورديات المتاحة</label>
+                            <div class="inline-checks" style="grid-template-columns: repeat(2, minmax(0, 1fr));" id="drvShifts">
+                                <label class="inline-check" for="drvShiftMorning"><input id="drvShiftMorning" type="checkbox"><span>صباحية (الذهاب للجامعة)</span></label>
+                                <label class="inline-check" for="drvShiftEvening"><input id="drvShiftEvening" type="checkbox"><span>مسائية (العودة للمنزل)</span></label>
+                            </div>
+                            <div class="form-error" id="drvShiftsError">اختر وردية واحدة على الأقل</div>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="drvMonthlyPrice">السعر الشهري (جنيه)</label>
+                            <input type="number" id="drvMonthlyPrice" class="form-input" placeholder="400" inputmode="numeric" min="0" required>
+                            <div class="form-error" id="drvMonthlyPriceError">الرجاء إدخال السعر الشهري</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Finish (password) -->
+                <div class="wizard-step-panel hidden" data-panel="3">
+                    <div class="wizard-grid-2">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="drvPassword">كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="drvPassword" class="form-input" placeholder="أدخل كلمة مرور قوية" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="drvPassword" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="drvPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="drvPassword2">تأكيد كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="drvPassword2" class="form-input" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="drvPassword2" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="drvPassword2Error">كلمة المرور غير متطابقة</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label class="remember-me" for="drvAgree" style="justify-content: flex-start;">
+                            <input type="checkbox" id="drvAgree">
+                            <span>أوافق على <a href="terms.html" target="_blank" class="link-primary">الشروط والأحكام</a> و <a href="privacy.html" target="_blank" class="link-primary">سياسة الخصوصية</a></span>
+                        </label>
+                        <div class="form-error" id="drvAgreeError">الرجاء الموافقة على الشروط والأحكام</div>
+                    </div>
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="btn-outline-auth" id="drvPrevBtn">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button type="button" class="btn-auth" id="drvNextBtn">
+                        <span>التالي</span>
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="wizard-home">
+                    <a href="index.html" class="btn-home-outline">
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        <span>العودة للرئيسية</span>
+                    </a>
+                </div>
+
+                <div class="auth-footer" style="margin-top: 18px;">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="drvToLogin">تسجيل الدخول</a></p>
+                </div>
+            </form>
+
+            <!-- Parent register wizard (matches provided screenshots) -->
+            <form id="parentRegisterForm" class="auth-form hidden">
+                <div class="wizard-header">
+                    <div class="wizard-icon" aria-hidden="true" style="background: linear-gradient(135deg, #7c3aed 0%, #6366f1 70%, #a78bfa 100%); box-shadow: 0 18px 45px rgba(124, 58, 237, 0.18);">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h2 class="wizard-title">تسجيل حساب ولي أمر</h2>
+                    <p class="wizard-subtitle">تابع رحلات أبنائك الجامعية بأمان</p>
+                </div>
+
+                <div class="wizard-steps" aria-label="خطوات التسجيل">
+                    <div class="wizard-step is-active" data-step="1">
+                        <div class="wizard-step-circle">1</div>
+                        <div class="wizard-step-label">الشخصية</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="wizard-step-circle">2</div>
+                        <div class="wizard-step-label">ربط الطالب</div>
+                    </div>
+                    <div class="wizard-line" aria-hidden="true"></div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="wizard-step-circle">3</div>
+                        <div class="wizard-step-label">الانتهاء</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal info -->
+                <div class="wizard-step-panel" data-panel="1">
+                    <div class="wizard-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="parFullName">الاسم الكامل</label>
+                            <input type="text" id="parFullName" class="form-input" placeholder="يسشيسش" autocomplete="name" required>
+                            <div class="form-error" id="parFullNameError">الرجاء إدخال الاسم الكامل</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parPhone">رقم الهاتف</label>
+                            <input type="tel" id="parPhone" class="form-input" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel" required>
+                            <div class="form-error" id="parPhoneError">الرجاء إدخال رقم هاتف مصري صحيح (11 رقماً)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parEmail">البريد الإلكتروني</label>
+                            <input type="email" id="parEmail" class="form-input" placeholder="parent@example.com" autocomplete="email" required>
+                            <div class="form-error" id="parEmailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parNationalId">الرقم القومي</label>
+                            <input type="text" id="parNationalId" class="form-input" placeholder="29512012345678" inputmode="numeric" required>
+                            <div class="form-error" id="parNationalIdError">الرجاء إدخال الرقم القومي (14 رقم)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parGovernorate">المحافظة</label>
+                            <select id="parGovernorate" class="form-input" required>
+                                <option value="" selected disabled>اختر المحافظة</option>
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="الجيزة">الجيزة</option>
+                                <option value="الإسكندرية">الإسكندرية</option>
+                                <option value="الدقهلية">الدقهلية</option>
+                                <option value="الشرقية">الشرقية</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <div class="form-error" id="parGovernorateError">الرجاء اختيار المحافظة</div>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="parAddress">العنوان بالتفصيل</label>
+                            <input type="text" id="parAddress" class="form-input" placeholder="شارع، حي، منطقة" required>
+                            <div class="form-error" id="parAddressError">الرجاء إدخال العنوان بالتفصيل</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Link student -->
+                <div class="wizard-step-panel hidden" data-panel="2">
+                    <div class="info-banner">
+                        <span>قم بإدخال البيانات التالية لربط حساب الطالب بحسابك لتتمكن من متابعة رحلاته</span>
+                        <i class="fas fa-info" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="link-card">
+                        <div class="link-card-header">
+                            <h3 class="link-card-title"><i class="fas fa-user-graduate" aria-hidden="true"></i>ربط حساب الطالب</h3>
+                        </div>
+
+                        <div class="wizard-grid-2" style="margin-top: 6px;">
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label">صورة الكارنية الجامعي للطالب</label>
+                                <input type="file" id="parStudentCardImage" accept="image/png,image/jpeg" style="display:none" />
+                                <div class="upload-box" id="parStudentCardUpload" role="button" tabindex="0" aria-label="رفع صورة الكارنية الجامعي">
+                                    <div class="upload-box-text">
+                                        <div style="font-weight: 900; color: rgba(15,23,42,0.70);">اضغط لرفع صورة الكارنية الجامعي للطالب</div>
+                                        <div>PNG, JPG حتى 5MB</div>
+                                        <div id="parStudentCardFileName" style="margin-top: 6px; color: rgba(15,23,42,0.45); font-size: 13px;">لم يتم اختيار ملف</div>
+                                    </div>
+                                    <div class="upload-box-icon" aria-hidden="true">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                </div>
+                                <div class="recognition-pill hidden" id="parRecognitionPill">
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span>تم التعرف على الطالب بنجاح</span>
+                                </div>
+                                <div class="form-error" id="parStudentCardImageError">الرجاء رفع صورة كارنيه الطالب (PNG/JPG حتى 5MB)</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="parStudentName">اسم الطالب</label>
+                                <input type="text" id="parStudentName" class="form-input" placeholder="اسم الطالب" required>
+                                <div class="form-error" id="parStudentNameError">الرجاء إدخال اسم الطالب</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="parRelationship">صلة القرابة</label>
+                                <select id="parRelationship" class="form-input" required>
+                                    <option value="" selected disabled>اختر صلة القرابة</option>
+                                    <option value="الأب">الأب</option>
+                                    <option value="الأم">الأم</option>
+                                    <option value="الأخ">الأخ</option>
+                                    <option value="الأخت">الأخت</option>
+                                    <option value="أخرى">أخرى</option>
+                                </select>
+                                <div class="form-error" id="parRelationshipError">الرجاء اختيار صلة القرابة</div>
+                            </div>
+
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label" for="parStudentPhone">هاتف الطالب</label>
+                                <input type="tel" id="parStudentPhone" class="form-input" placeholder="01XXXXXXXXX" inputmode="tel" required>
+                                <div class="form-error" id="parStudentPhoneError">الرجاء إدخال رقم هاتف الطالب صحيح</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Finish (notifications + password) -->
+                <div class="wizard-step-panel hidden" data-panel="3">
+                    <div class="notify-title">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span>تفضيلات الإشعارات</span>
+                    </div>
+
+                    <div class="days-grid" style="margin-top: 0;">
+                        <div class="day-row"><label for="parNotifStart">إشعار عند بداية الرحلة</label><input id="parNotifStart" type="checkbox" checked></div>
+                        <div class="day-row"><label for="parNotifArrive">إشعار عند وصول الطالب للجامعة</label><input id="parNotifArrive" type="checkbox" checked></div>
+                        <div class="day-row"><label for="parNotifReturn">إشعار عند العودة للمنزل</label><input id="parNotifReturn" type="checkbox" checked></div>
+                        <div class="day-row"><label for="parNotifWeekly">تحديثات أسبوعية عن الرحلات</label><input id="parNotifWeekly" type="checkbox"></div>
+                    </div>
+
+                    <div style="height: 18px;"></div>
+
+                    <div class="wizard-grid-2">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="parPassword">كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="parPassword" class="form-input" placeholder="أدخل كلمة مرور قوية" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="parPassword" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="parPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label" for="parPassword2">تأكيد كلمة المرور</label>
+                            <div class="password-container">
+                                <input type="password" id="parPassword2" class="form-input" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle" data-target="parPassword2" aria-label="عرض كلمة المرور">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="parPassword2Error">كلمة المرور غير متطابقة</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label class="remember-me" for="parAgree" style="justify-content: flex-start;">
+                            <input type="checkbox" id="parAgree">
+                            <span>أوافق على <a href="terms.html" target="_blank" class="link-primary">الشروط والأحكام</a> و <a href="privacy.html" target="_blank" class="link-primary">سياسة الخصوصية</a></span>
+                        </label>
+                        <div class="form-error" id="parAgreeError">الرجاء الموافقة على الشروط والأحكام</div>
+                    </div>
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="btn-outline-auth" id="parPrevBtn">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button type="button" class="btn-auth" id="parNextBtn">
+                        <span>التالي</span>
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="wizard-home">
+                    <a href="index.html" class="btn-home-outline">
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        <span>العودة للرئيسية</span>
+                    </a>
+                </div>
+
+                <div class="auth-footer" style="margin-top: 18px;">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="parToLogin">تسجيل الدخول</a></p>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form hidden">
+                <div class="register-back-row">
+                    <button type="button" class="register-back-btn" id="backToRegisterChoice">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        <span>الرجوع لاختيار نوع الحساب</span>
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">نوع الحساب</label>
+                    <div class="user-type-selector">
+                        <div class="user-type-card selected" data-role="student">
+                            <div class="user-type-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="user-type-name">طالب جامعي</div>
+                            <div class="user-type-desc">طلاب البكالوريوس والدراسات العليا</div>
+                        </div>
+                        <div class="user-type-card" data-role="driver">
+                            <div class="user-type-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="user-type-name">سائق</div>
+                            <div class="user-type-desc">أصحاب السيارات المرخصة</div>
+                        </div>
+                        <div class="user-type-card" data-role="parent">
+                            <div class="user-type-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="user-type-name">ولي أمر</div>
+                            <div class="user-type-desc">متابعة الطلاب والتواصل مع السائقين</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="userRole" value="student">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerName">الاسم الكامل</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="أدخل اسمك الكامل كما هو بالبطاقة" required>
+                    <div class="form-error" id="registerNameError">الرجاء إدخال الاسم الكامل (3 أحرف على الأقل)</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="registerAvatar">صورة شخصية (اختياري)</label>
+                    <input type="file" id="registerAvatar" class="form-input" accept="image/*">
+                    <div class="form-hint" style="color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 6px;">
+                        يفضل صورة مربعة وحجم أقل من 1MB.
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerEmail">البريد الإلكتروني</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="example@uroute.app" required>
+                    <div class="form-error" id="registerEmailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPhone">رقم الهاتف</label>
+                    <input type="tel" id="registerPhone" class="form-input" placeholder="01XXXXXXXXX" required>
+                    <div class="form-error" id="registerPhoneError">الرجاء إدخال رقم هاتف مصري صحيح (11 رقماً)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">كلمة المرور</label>
+                    <div class="password-container">
+                        <input type="password" id="registerPassword" class="form-input" placeholder="أدخل كلمة مرور قوية" required>
+                        <button type="button" class="password-toggle" data-target="registerPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="passwordStrengthBar"></div>
+                    </div>
+                    <div class="password-strength" id="passwordStrengthText">ضعيفة</div>
+                    <div class="form-error" id="registerPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل وتحتوي على أرقام وحروف</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerConfirmPassword">تأكيد كلمة المرور</label>
+                    <div class="password-container">
+                        <input type="password" id="registerConfirmPassword" class="form-input" placeholder="أعد إدخال كلمة المرور" required>
+                        <button type="button" class="password-toggle" data-target="registerConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-error" id="registerConfirmPasswordError">كلمة المرور غير متطابقة</div>
+                </div>
+                
+                <!-- Student Documents Section -->
+                <div class="form-group hidden" id="studentDocuments">
+                    <label class="form-label">المستندات المطلوبة (للتسجيل كطالب)</label>
+                    <div class="document-upload" id="studentDocsUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>اسحب وأفلت الملفات هنا أو انقر للرفع</p>
+                        <span>الصور المقبولة: JPG, PNG, PDF - الحجم الأقصى: 5MB</span>
+                    </div>
+                    <div class="uploaded-files" id="studentUploadedFiles"></div>
+                    <p class="form-hint">
+                        <i class="fas fa-info-circle"></i>
+                        المستندات المطلوبة: صورة كارنيه الجامعة + صورة البطاقة الشخصية
+                    </p>
+                </div>
+                
+                <!-- Driver Documents Section -->
+                <div class="form-group hidden" id="driverDocuments">
+                    <label class="form-label">المستندات المطلوبة (للتسجيل كسائق)</label>
+                    <div class="document-upload" id="driverDocsUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>اسحب وأفلت الملفات هنا أو انقر للرفع</p>
+                        <span>الصور المقبولة: JPG, PNG, PDF - الحجم الأقصى: 5MB</span>
+                    </div>
+                    <div class="uploaded-files" id="driverUploadedFiles"></div>
+                    <p class="form-hint">
+                        <i class="fas fa-info-circle"></i>
+                        المستندات المطلوبة: رخصة القيادة + رخصة السيارة + صورة البطاقة الشخصية
+                    </p>
+                </div>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">
+                        أوافق على <a href="terms.html" target="_blank">شروط الاستخدام</a> 
+                        و <a href="privacy.html" target="_blank">سياسة الخصوصية</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-auth" id="registerBtn" disabled>
+                    <i class="fas fa-user-plus"></i>
+                    <span>إنشاء حساب</span>
+                </button>
+                
+                <div class="auth-footer">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="switchToLogin">سجل الدخول</a></p>
+                </div>
+            </form>
+            
+            <!-- Forgot Password Form -->
+            <form id="forgotPasswordForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label class="form-label" for="resetEmail">البريد الإلكتروني</label>
+                    <input type="email" id="resetEmail" class="form-input" placeholder="أدخل بريدك الإلكتروني المسجل" required>
+                    <div class="form-error" id="resetEmailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                </div>
+                
+                <button type="submit" class="btn-auth" id="resetPasswordBtn">
+                    <i class="fas fa-redo"></i>
+                    <span>إرسال رابط إعادة التعيين</span>
+                </button>
+                
+                <div class="auth-footer">
+                    <p>تذكرت كلمة المرور؟ <a href="#" id="switchToLoginFromForgot">العودة لتسجيل الدخول</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- Provider config (Client IDs, etc.) -->
+    <script src="config/auth.providers.js"></script>
+    <!-- Google Identity Services (for real Google sign-in popup) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        // Auth Page JavaScript (login design matches the provided screenshots)
+        document.addEventListener('DOMContentLoaded', function() {
+            const authCard = document.getElementById('authCard');
+            const pageTitle = document.getElementById('pageTitle');
+            const pageSubtitle = document.getElementById('pageSubtitle');
+            const loginForm = document.getElementById('loginForm');
+            const registerChoice = document.getElementById('registerChoice');
+            const studentRegisterForm = document.getElementById('studentRegisterForm');
+            const driverRegisterForm = document.getElementById('driverRegisterForm');
+            const parentRegisterForm = document.getElementById('parentRegisterForm');
+            const registerForm = document.getElementById('registerForm');
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            const successMessage = document.getElementById('successMessage');
+
+            const goToRegisterBtn = document.getElementById('goToRegister');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const switchToLoginFromForgot = document.getElementById('switchToLoginFromForgot');
+            const forgotPasswordLink = document.getElementById('forgotPassword');
+            const choiceToLogin = document.getElementById('choiceToLogin');
+            const backToRegisterChoice = document.getElementById('backToRegisterChoice');
+
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+
+            const loginRoleSelect = document.getElementById('loginRole');
+            const continueGoogleBtn = document.getElementById('continueGoogle');
+            const continueAppleBtn = document.getElementById('continueApple');
+
+            // Register elements (kept for existing registration flow)
+            const userTypeCards = document.querySelectorAll('.user-type-card');
+            const userRoleInput = document.getElementById('userRole');
+            const studentDocuments = document.getElementById('studentDocuments');
+            const driverDocuments = document.getElementById('driverDocuments');
+            const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+            const passwordStrengthText = document.getElementById('passwordStrengthText');
+
+            const urlParams = new URLSearchParams(window.location.search || '');
+            const type = String(urlParams.get('type') || 'login').toLowerCase();
+
+            function isSafeRelativePath(p) {
+                const v = String(p || '').trim();
+                if (!v) return false;
+                const lower = v.toLowerCase();
+                if (lower.includes('://')) return false;
+                if (lower.startsWith('/') || lower.startsWith('\\')) return false;
+                if (lower.startsWith('..')) return false;
+                return true;
+            }
+
+            function resolvePostLoginRedirect(role) {
+                const returnTo = String(urlParams.get('returnTo') || '').trim();
+                if (isSafeRelativePath(returnTo)) return returnTo;
+
+                const redirect = String(urlParams.get('redirect') || '').trim().toLowerCase();
+                if (redirect === 'booking') return 'booking.html';
+
+                if (role === 'student') return 'student/dashboard.html';
+                if (role === 'driver') return 'driver/dashboard.html';
+                if (role === 'parent') return 'parent/dashboard.html';
+                if (role === 'university') return 'university/dashboard.html';
+                return 'dashboard.html';
+            }
+
+            function showSuccessMessage(message) {
+                if (!successMessage) return;
+                successMessage.textContent = message;
+                successMessage.classList.add('show');
+                setTimeout(() => successMessage.classList.remove('show'), 5000);
+            }
+
+            function resetErrors() {
+                document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+                document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+            }
+
+            function animateCard() {
+                if (!authCard) return;
+                authCard.classList.remove('fade-in');
+                void authCard.offsetWidth;
+                authCard.classList.add('fade-in');
+            }
+
+            function switchForm(formType) {
+                if (loginForm) loginForm.classList.add('hidden');
+                if (registerChoice) registerChoice.classList.add('hidden');
+                if (studentRegisterForm) studentRegisterForm.classList.add('hidden');
+                if (driverRegisterForm) driverRegisterForm.classList.add('hidden');
+                if (parentRegisterForm) parentRegisterForm.classList.add('hidden');
+                if (registerForm) registerForm.classList.add('hidden');
+                if (forgotPasswordForm) forgotPasswordForm.classList.add('hidden');
+                resetErrors();
+
+                if (formType === 'register') {
+                    if (registerChoice) registerChoice.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'اختر نوع حسابك';
+                    if (pageSubtitle) pageSubtitle.textContent = 'انضم إلى UniRoute كطالب، سائق، أو ولي أمر';
+                } else if (formType === 'register-student') {
+                    if (studentRegisterForm) studentRegisterForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'تسجيل حساب طالب';
+                    if (pageSubtitle) pageSubtitle.textContent = 'أكمل البيانات التالية للانضمام إلى UniRoute';
+                } else if (formType === 'register-driver') {
+                    if (driverRegisterForm) driverRegisterForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'تسجيل حساب سائق';
+                    if (pageSubtitle) pageSubtitle.textContent = 'انضم إلى شبكة سائقي UniRoute المعتمدين';
+                } else if (formType === 'register-parent') {
+                    if (parentRegisterForm) parentRegisterForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'تسجيل حساب ولي أمر';
+                    if (pageSubtitle) pageSubtitle.textContent = 'تابع رحلات أبنائك الجامعية بأمان';
+                } else if (formType === 'register-details') {
+                    if (registerForm) registerForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'إنشاء حساب جديد';
+                    if (pageSubtitle) pageSubtitle.textContent = 'أكمل بياناتك لإنشاء حسابك';
+                } else if (formType === 'forgot') {
+                    if (forgotPasswordForm) forgotPasswordForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'إعادة تعيين كلمة المرور';
+                    if (pageSubtitle) pageSubtitle.textContent = 'أدخل بريدك الإلكتروني لإعادة التعيين';
+                } else {
+                    if (loginForm) loginForm.classList.remove('hidden');
+                    if (pageTitle) pageTitle.textContent = 'مرحباً بعودتك';
+                    if (pageSubtitle) pageSubtitle.textContent = 'سجّل دخولك للمتابعة إلى UniRoute';
+                }
+
+                animateCard();
+            }
+
+            function selectRoleInRegister(role) {
+                const r = String(role || '').toLowerCase();
+                const target = [...userTypeCards].find(c => String(c.dataset.role || '').toLowerCase() === r);
+                if (target) target.click();
+            }
+
+            function openRegisterDetails(role) {
+                const r = String(role || '').toLowerCase();
+                // Student uses the 3-step wizard (matches screenshots)
+                if (r === 'student') {
+                    switchForm('register-student');
+                    try { window.__urouteStudentWizardReset?.(); } catch { /* ignore */ }
+                } else if (r === 'driver') {
+                    switchForm('register-driver');
+                    try { window.__urouteDriverWizardReset?.(); } catch { /* ignore */ }
+                } else if (r === 'parent') {
+                    switchForm('register-parent');
+                    try { window.__urouteParentWizardReset?.(); } catch { /* ignore */ }
+                } else {
+                    switchForm('register-details');
+                    selectRoleInRegister(r);
+                }
+                // Move to top of card for clarity
+                try { authCard?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); } catch { /* ignore */ }
+            }
+
+            // Preselect role for login (from guard or direct link)
+            (function initPrefRole() {
+                const pref = String(urlParams.get('prefRole') || urlParams.get('role') || '').toLowerCase();
+                if (!loginRoleSelect) return;
+                if (pref === 'student' || pref === 'driver' || pref === 'parent') {
+                    loginRoleSelect.value = pref;
+                }
+            })();
+
+            // Switch actions
+            if (goToRegisterBtn) {
+                goToRegisterBtn.addEventListener('click', () => switchForm('register'));
+            }
+            if (choiceToLogin) {
+                choiceToLogin.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+            }
+            if (backToRegisterChoice) {
+                backToRegisterChoice.addEventListener('click', () => switchForm('register'));
+            }
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+            }
+            if (switchToLoginFromForgot) {
+                switchToLoginFromForgot.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+            }
+            if (forgotPasswordLink) {
+                forgotPasswordLink.addEventListener('click', (e) => { e.preventDefault(); switchForm('forgot'); });
+            }
+
+            // Register choice CTA buttons
+            document.querySelectorAll('[data-register-role]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const role = btn.getAttribute('data-register-role') || 'student';
+                    openRegisterDetails(role);
+                });
+            });
+
+            // Student wizard behavior
+            (function initStudentWizard() {
+                if (!studentRegisterForm) return;
+
+                let step = 1;
+
+                const panels = [...studentRegisterForm.querySelectorAll('.wizard-step-panel')];
+                const steps = [...studentRegisterForm.querySelectorAll('.wizard-step')];
+                const prevBtn = document.getElementById('stuPrevBtn');
+                const nextBtn = document.getElementById('stuNextBtn');
+                const toLogin = document.getElementById('stuToLogin');
+
+                const uploadBox = document.getElementById('stuCardUpload');
+                const uploadInput = document.getElementById('stuCardImage');
+                const uploadName = document.getElementById('stuCardFileName');
+
+                function showPanel(n) {
+                    step = n;
+                    panels.forEach(p => {
+                        const pn = Number(p.getAttribute('data-panel') || '0');
+                        if (pn === step) p.classList.remove('hidden');
+                        else p.classList.add('hidden');
+                    });
+
+                    steps.forEach(s => {
+                        const sn = Number(s.getAttribute('data-step') || '0');
+                        s.classList.remove('is-active', 'is-done');
+                        if (sn < step) s.classList.add('is-done');
+                        if (sn === step) s.classList.add('is-active');
+                    });
+
+                    if (prevBtn) prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+
+                    if (nextBtn) {
+                        if (step === 3) {
+                            nextBtn.innerHTML = '<span>إنشاء الحساب</span><i class="fas fa-check" aria-hidden="true"></i>';
+                        } else {
+                            nextBtn.innerHTML = '<span>التالي</span><i class="fas fa-arrow-left" aria-hidden="true"></i>';
+                        }
+                    }
+
+                    resetErrors();
+                    animateCard();
+                }
+
+                function showErr(id) {
+                    const el = document.getElementById(id);
+                    el?.classList?.add('show');
+                }
+
+                function hideErr(id) {
+                    const el = document.getElementById(id);
+                    el?.classList?.remove('show');
+                }
+
+                function markInputError(inputId, hasError) {
+                    const input = document.getElementById(inputId);
+                    if (!input) return;
+                    if (hasError) input.classList.add('error');
+                    else input.classList.remove('error');
+                }
+
+                function validateStep1() {
+                    let ok = true;
+                    const name = String(document.getElementById('stuFullName')?.value || '').trim();
+                    const nid = String(document.getElementById('stuNationalId')?.value || '').trim();
+                    const email = String(document.getElementById('stuEmail')?.value || '').trim();
+                    const phone = String(document.getElementById('stuPhone')?.value || '').trim();
+
+                    if (!name || name.length < 3) { ok = false; showErr('stuFullNameError'); markInputError('stuFullName', true); } else { hideErr('stuFullNameError'); markInputError('stuFullName', false); }
+                    if (!nid || nid.length < 10) { ok = false; showErr('stuNationalIdError'); markInputError('stuNationalId', true); } else { hideErr('stuNationalIdError'); markInputError('stuNationalId', false); }
+                    if (!email || !validateEmail(email)) { ok = false; showErr('stuEmailError'); markInputError('stuEmail', true); } else { hideErr('stuEmailError'); markInputError('stuEmail', false); }
+                    if (!phone || phone.length < 10) { ok = false; showErr('stuPhoneError'); markInputError('stuPhone', true); } else { hideErr('stuPhoneError'); markInputError('stuPhone', false); }
+
+                    return ok;
+                }
+
+                function validateStep2() {
+                    let ok = true;
+                    const uni = String(document.getElementById('stuUniversity')?.value || '').trim();
+                    const gov = String(document.getElementById('stuGovernorate')?.value || '').trim();
+                    const addr = String(document.getElementById('stuAddress')?.value || '').trim();
+                    const meet = String(document.getElementById('stuMeetPoint')?.value || '').trim();
+                    const arrive = String(document.getElementById('stuArriveTime')?.value || '').trim();
+                    const leave = String(document.getElementById('stuLeaveTime')?.value || '').trim();
+
+                    const days = [
+                        document.getElementById('daySun')?.checked,
+                        document.getElementById('dayMon')?.checked,
+                        document.getElementById('dayTue')?.checked,
+                        document.getElementById('dayWed')?.checked,
+                        document.getElementById('dayThu')?.checked,
+                    ].some(Boolean);
+
+                    const cardFile = uploadInput?.files?.[0];
+
+                    if (!uni) { ok = false; showErr('stuUniversityError'); markInputError('stuUniversity', true); } else { hideErr('stuUniversityError'); markInputError('stuUniversity', false); }
+                    if (!gov) { ok = false; showErr('stuGovernorateError'); markInputError('stuGovernorate', true); } else { hideErr('stuGovernorateError'); markInputError('stuGovernorate', false); }
+                    if (!addr) { ok = false; showErr('stuAddressError'); markInputError('stuAddress', true); } else { hideErr('stuAddressError'); markInputError('stuAddress', false); }
+                    if (!meet) { ok = false; showErr('stuMeetPointError'); markInputError('stuMeetPoint', true); } else { hideErr('stuMeetPointError'); markInputError('stuMeetPoint', false); }
+                    if (!days) { ok = false; showErr('stuDaysError'); } else { hideErr('stuDaysError'); }
+                    if (!arrive) { ok = false; showErr('stuArriveTimeError'); markInputError('stuArriveTime', true); } else { hideErr('stuArriveTimeError'); markInputError('stuArriveTime', false); }
+                    if (!leave) { ok = false; showErr('stuLeaveTimeError'); markInputError('stuLeaveTime', true); } else { hideErr('stuLeaveTimeError'); markInputError('stuLeaveTime', false); }
+                    if (!cardFile) { ok = false; showErr('stuCardImageError'); } else { hideErr('stuCardImageError'); }
+
+                    return ok;
+                }
+
+                function validateStep3() {
+                    let ok = true;
+                    const p1 = String(document.getElementById('stuPassword')?.value || '');
+                    const p2 = String(document.getElementById('stuPassword2')?.value || '');
+                    const agree = Boolean(document.getElementById('stuAgree')?.checked);
+
+                    if (!p1 || p1.length < 8) { ok = false; showErr('stuPasswordError'); markInputError('stuPassword', true); } else { hideErr('stuPasswordError'); markInputError('stuPassword', false); }
+                    if (!p2 || p1 !== p2) { ok = false; showErr('stuPassword2Error'); markInputError('stuPassword2', true); } else { hideErr('stuPassword2Error'); markInputError('stuPassword2', false); }
+                    if (!agree) { ok = false; showErr('stuAgreeError'); } else { hideErr('stuAgreeError'); }
+
+                    return ok;
+                }
+
+                function collectStudentData() {
+                    const days = {
+                        الأحد: Boolean(document.getElementById('daySun')?.checked),
+                        الاثنين: Boolean(document.getElementById('dayMon')?.checked),
+                        الثلاثاء: Boolean(document.getElementById('dayTue')?.checked),
+                        الأربعاء: Boolean(document.getElementById('dayWed')?.checked),
+                        الخميس: Boolean(document.getElementById('dayThu')?.checked),
+                    };
+
+                    const cardFile = uploadInput?.files?.[0] || null;
+
+                    return {
+                        role: 'student',
+                        name: String(document.getElementById('stuFullName')?.value || '').trim(),
+                        nationalId: String(document.getElementById('stuNationalId')?.value || '').trim(),
+                        email: String(document.getElementById('stuEmail')?.value || '').trim(),
+                        phone: String(document.getElementById('stuPhone')?.value || '').trim(),
+                        university: String(document.getElementById('stuUniversity')?.value || '').trim(),
+                        governorate: String(document.getElementById('stuGovernorate')?.value || '').trim(),
+                        address: String(document.getElementById('stuAddress')?.value || '').trim(),
+                        meetPoint: String(document.getElementById('stuMeetPoint')?.value || '').trim(),
+                        attendanceDays: Object.keys(days).filter(k => days[k]),
+                        arriveTime: String(document.getElementById('stuArriveTime')?.value || '').trim(),
+                        leaveTime: String(document.getElementById('stuLeaveTime')?.value || '').trim(),
+                        cardImageName: cardFile ? String(cardFile.name || '') : '',
+                    };
+                }
+
+                async function submitStudent() {
+                    // Loading UI
+                    if (nextBtn) {
+                        nextBtn.disabled = true;
+                        nextBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري إنشاء الحساب...</span>';
+                    }
+
+                    // (Static demo) Persist user + token
+                    const userData = collectStudentData();
+
+                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                    try {
+                        localStorage.setItem('uroute_post_auth_notice', JSON.stringify({
+                            message: `مرحباً ${userData.name}! تم إنشاء حسابك بنجاح.`,
+                            kind: 'success',
+                            ts: Date.now(),
+                        }));
+                    } catch (e) { /* ignore */ }
+
+                    showSuccessMessage('تم إنشاء حسابك بنجاح! يتم توجيهك الآن...');
+                    setTimeout(() => {
+                        window.location.href = resolvePostLoginRedirect('student');
+                    }, 900);
+                }
+
+                prevBtn?.addEventListener('click', () => {
+                    if (step > 1) showPanel(step - 1);
+                });
+
+                nextBtn?.addEventListener('click', () => {
+                    if (step === 1) {
+                        if (!validateStep1()) return;
+                        showPanel(2);
+                        return;
+                    }
+                    if (step === 2) {
+                        if (!validateStep2()) return;
+                        showPanel(3);
+                        return;
+                    }
+                    if (step === 3) {
+                        if (!validateStep3()) return;
+                        submitStudent();
+                    }
+                });
+
+                // Click upload area
+                uploadBox?.addEventListener('click', () => uploadInput?.click?.());
+                uploadInput?.addEventListener('change', () => {
+                    const f = uploadInput?.files?.[0];
+                    if (uploadName) uploadName.textContent = f ? `تم اختيار: ${f.name}` : 'لم يتم اختيار ملف';
+                    if (f) hideErr('stuCardImageError');
+                });
+
+                // Back to login link
+                toLogin?.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+
+                // Expose reset when opening this view multiple times
+                window.__urouteStudentWizardReset = function () {
+                    try { studentRegisterForm.reset(); } catch { /* ignore */ }
+                    if (uploadName) uploadName.textContent = 'لم يتم اختيار ملف';
+                    showPanel(1);
+                    if (nextBtn) { nextBtn.disabled = false; }
+                };
+
+                showPanel(1);
+            })();
+
+            // Driver wizard behavior
+            (function initDriverWizard() {
+                if (!driverRegisterForm) return;
+
+                let step = 1;
+
+                const panels = [...driverRegisterForm.querySelectorAll('.wizard-step-panel')];
+                const steps = [...driverRegisterForm.querySelectorAll('.wizard-step')];
+                const prevBtn = document.getElementById('drvPrevBtn');
+                const nextBtn = document.getElementById('drvNextBtn');
+                const toLogin = document.getElementById('drvToLogin');
+
+                const uploadBox = document.getElementById('drvLicenseUpload');
+                const uploadInput = document.getElementById('drvLicenseImage');
+                const uploadName = document.getElementById('drvLicenseFileName');
+
+                function showPanel(n) {
+                    step = n;
+                    panels.forEach(p => {
+                        const pn = Number(p.getAttribute('data-panel') || '0');
+                        if (pn === step) p.classList.remove('hidden');
+                        else p.classList.add('hidden');
+                    });
+
+                    steps.forEach(s => {
+                        const sn = Number(s.getAttribute('data-step') || '0');
+                        s.classList.remove('is-active', 'is-done');
+                        if (sn < step) s.classList.add('is-done');
+                        if (sn === step) s.classList.add('is-active');
+                    });
+
+                    if (prevBtn) prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+
+                    if (nextBtn) {
+                        if (step === 3) {
+                            nextBtn.innerHTML = '<span>إنشاء الحساب</span><i class="fas fa-check" aria-hidden="true"></i>';
+                        } else {
+                            nextBtn.innerHTML = '<span>التالي</span><i class="fas fa-arrow-left" aria-hidden="true"></i>';
+                        }
+                    }
+
+                    resetErrors();
+                    animateCard();
+                }
+
+                function showErr(id, msg) {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (msg) el.textContent = msg;
+                    el.classList.add('show');
+                }
+
+                function hideErr(id) {
+                    const el = document.getElementById(id);
+                    el?.classList?.remove('show');
+                }
+
+                function markInputError(inputId, hasError) {
+                    const input = document.getElementById(inputId);
+                    if (!input) return;
+                    if (hasError) input.classList.add('error');
+                    else input.classList.remove('error');
+                }
+
+                function validateNationalId(nid) {
+                    return /^\d{14}$/.test(String(nid || '').trim());
+                }
+
+                function validateStep1() {
+                    let ok = true;
+                    const name = String(document.getElementById('drvFullName')?.value || '').trim();
+                    const phone = String(document.getElementById('drvPhone')?.value || '').trim();
+                    const email = String(document.getElementById('drvEmail')?.value || '').trim();
+                    const nid = String(document.getElementById('drvNationalId')?.value || '').trim();
+                    const gov = String(document.getElementById('drvGovernorate')?.value || '').trim();
+                    const addr = String(document.getElementById('drvAddress')?.value || '').trim();
+
+                    if (!name || name.length < 3) { ok = false; showErr('drvFullNameError'); markInputError('drvFullName', true); } else { hideErr('drvFullNameError'); markInputError('drvFullName', false); }
+                    if (!phone || !validatePhone(phone)) { ok = false; showErr('drvPhoneError'); markInputError('drvPhone', true); } else { hideErr('drvPhoneError'); markInputError('drvPhone', false); }
+                    if (!email || !validateEmail(email)) { ok = false; showErr('drvEmailError'); markInputError('drvEmail', true); } else { hideErr('drvEmailError'); markInputError('drvEmail', false); }
+                    if (!nid || !validateNationalId(nid)) { ok = false; showErr('drvNationalIdError'); markInputError('drvNationalId', true); } else { hideErr('drvNationalIdError'); markInputError('drvNationalId', false); }
+                    if (!gov) { ok = false; showErr('drvGovernorateError'); markInputError('drvGovernorate', true); } else { hideErr('drvGovernorateError'); markInputError('drvGovernorate', false); }
+                    if (!addr) { ok = false; showErr('drvAddressError'); markInputError('drvAddress', true); } else { hideErr('drvAddressError'); markInputError('drvAddress', false); }
+
+                    return ok;
+                }
+
+                function validateStep2() {
+                    let ok = true;
+
+                    const licenseFile = uploadInput?.files?.[0] || null;
+                    const licenseNumber = String(document.getElementById('drvLicenseNumber')?.value || '').trim();
+                    const licenseExpiry = String(document.getElementById('drvLicenseExpiry')?.value || '').trim();
+                    const vehicleType = String(document.getElementById('drvVehicleType')?.value || '').trim();
+                    const plateNumber = String(document.getElementById('drvPlateNumber')?.value || '').trim();
+                    const vehicleModel = String(document.getElementById('drvVehicleModel')?.value || '').trim();
+                    const maxCapacity = String(document.getElementById('drvMaxCapacity')?.value || '').trim();
+                    const routeName = String(document.getElementById('drvRouteName')?.value || '').trim();
+                    const monthlyPrice = String(document.getElementById('drvMonthlyPrice')?.value || '').trim();
+
+                    const daysPicked = [
+                        document.getElementById('drvDaySun')?.checked,
+                        document.getElementById('drvDayMon')?.checked,
+                        document.getElementById('drvDayTue')?.checked,
+                        document.getElementById('drvDayWed')?.checked,
+                        document.getElementById('drvDayThu')?.checked,
+                        document.getElementById('drvDaySat')?.checked,
+                    ].some(Boolean);
+
+                    const shiftsPicked = [
+                        document.getElementById('drvShiftMorning')?.checked,
+                        document.getElementById('drvShiftEvening')?.checked,
+                    ].some(Boolean);
+
+                    if (!licenseFile) {
+                        ok = false;
+                        showErr('drvLicenseImageError');
+                    } else {
+                        const maxBytes = 5 * 1024 * 1024;
+                        const typeOk = ['image/jpeg', 'image/png'].includes(String(licenseFile.type || '').toLowerCase());
+                        if (licenseFile.size > maxBytes) {
+                            ok = false;
+                            showErr('drvLicenseImageError', 'حجم الصورة كبير جداً (الحد الأقصى 5MB)');
+                        } else if (!typeOk) {
+                            ok = false;
+                            showErr('drvLicenseImageError', 'الملف غير مدعوم. ارفع PNG أو JPG فقط');
+                        } else {
+                            hideErr('drvLicenseImageError');
+                        }
+                    }
+
+                    if (!licenseNumber) { ok = false; showErr('drvLicenseNumberError'); markInputError('drvLicenseNumber', true); } else { hideErr('drvLicenseNumberError'); markInputError('drvLicenseNumber', false); }
+                    if (!licenseExpiry) { ok = false; showErr('drvLicenseExpiryError'); markInputError('drvLicenseExpiry', true); } else { hideErr('drvLicenseExpiryError'); markInputError('drvLicenseExpiry', false); }
+                    if (!vehicleType) { ok = false; showErr('drvVehicleTypeError'); markInputError('drvVehicleType', true); } else { hideErr('drvVehicleTypeError'); markInputError('drvVehicleType', false); }
+                    if (!plateNumber) { ok = false; showErr('drvPlateNumberError'); markInputError('drvPlateNumber', true); } else { hideErr('drvPlateNumberError'); markInputError('drvPlateNumber', false); }
+                    if (!vehicleModel || String(vehicleModel).length < 4) { ok = false; showErr('drvVehicleModelError'); markInputError('drvVehicleModel', true); } else { hideErr('drvVehicleModelError'); markInputError('drvVehicleModel', false); }
+                    if (!maxCapacity || Number(maxCapacity) <= 0) { ok = false; showErr('drvMaxCapacityError'); markInputError('drvMaxCapacity', true); } else { hideErr('drvMaxCapacityError'); markInputError('drvMaxCapacity', false); }
+                    if (!routeName) { ok = false; showErr('drvRouteNameError'); markInputError('drvRouteName', true); } else { hideErr('drvRouteNameError'); markInputError('drvRouteName', false); }
+                    if (!daysPicked) { ok = false; showErr('drvWorkDaysError'); } else { hideErr('drvWorkDaysError'); }
+                    if (!shiftsPicked) { ok = false; showErr('drvShiftsError'); } else { hideErr('drvShiftsError'); }
+                    if (monthlyPrice === '' || Number(monthlyPrice) < 0) { ok = false; showErr('drvMonthlyPriceError'); markInputError('drvMonthlyPrice', true); } else { hideErr('drvMonthlyPriceError'); markInputError('drvMonthlyPrice', false); }
+
+                    return ok;
+                }
+
+                function validateStep3() {
+                    let ok = true;
+                    const p1 = String(document.getElementById('drvPassword')?.value || '');
+                    const p2 = String(document.getElementById('drvPassword2')?.value || '');
+                    const agree = Boolean(document.getElementById('drvAgree')?.checked);
+
+                    if (!p1 || p1.length < 8) { ok = false; showErr('drvPasswordError'); markInputError('drvPassword', true); } else { hideErr('drvPasswordError'); markInputError('drvPassword', false); }
+                    if (!p2 || p1 !== p2) { ok = false; showErr('drvPassword2Error'); markInputError('drvPassword2', true); } else { hideErr('drvPassword2Error'); markInputError('drvPassword2', false); }
+                    if (!agree) { ok = false; showErr('drvAgreeError'); } else { hideErr('drvAgreeError'); }
+
+                    return ok;
+                }
+
+                function collectDriverData() {
+                    const days = {
+                        الأحد: Boolean(document.getElementById('drvDaySun')?.checked),
+                        الاثنين: Boolean(document.getElementById('drvDayMon')?.checked),
+                        الثلاثاء: Boolean(document.getElementById('drvDayTue')?.checked),
+                        الأربعاء: Boolean(document.getElementById('drvDayWed')?.checked),
+                        الخميس: Boolean(document.getElementById('drvDayThu')?.checked),
+                        السبت: Boolean(document.getElementById('drvDaySat')?.checked),
+                    };
+
+                    const shifts = {
+                        صباحية: Boolean(document.getElementById('drvShiftMorning')?.checked),
+                        مسائية: Boolean(document.getElementById('drvShiftEvening')?.checked),
+                    };
+
+                    const licenseFile = uploadInput?.files?.[0] || null;
+
+                    return {
+                        role: 'driver',
+                        name: String(document.getElementById('drvFullName')?.value || '').trim(),
+                        phone: String(document.getElementById('drvPhone')?.value || '').trim(),
+                        email: String(document.getElementById('drvEmail')?.value || '').trim(),
+                        nationalId: String(document.getElementById('drvNationalId')?.value || '').trim(),
+                        governorate: String(document.getElementById('drvGovernorate')?.value || '').trim(),
+                        address: String(document.getElementById('drvAddress')?.value || '').trim(),
+                        licenseImageName: licenseFile ? String(licenseFile.name || '') : '',
+                        licenseNumber: String(document.getElementById('drvLicenseNumber')?.value || '').trim(),
+                        licenseExpiry: String(document.getElementById('drvLicenseExpiry')?.value || '').trim(),
+                        vehicleType: String(document.getElementById('drvVehicleType')?.value || '').trim(),
+                        plateNumber: String(document.getElementById('drvPlateNumber')?.value || '').trim(),
+                        vehicleModel: String(document.getElementById('drvVehicleModel')?.value || '').trim(),
+                        maxCapacity: String(document.getElementById('drvMaxCapacity')?.value || '').trim(),
+                        routeName: String(document.getElementById('drvRouteName')?.value || '').trim(),
+                        workDays: Object.keys(days).filter(k => days[k]),
+                        shifts: Object.keys(shifts).filter(k => shifts[k]),
+                        monthlyPrice: String(document.getElementById('drvMonthlyPrice')?.value || '').trim(),
+                    };
+                }
+
+                async function submitDriver() {
+                    if (nextBtn) {
+                        nextBtn.disabled = true;
+                        nextBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري إنشاء الحساب...</span>';
+                    }
+
+                    const userData = collectDriverData();
+                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                    try {
+                        localStorage.setItem('uroute_post_auth_notice', JSON.stringify({
+                            message: `مرحباً ${userData.name}! تم إنشاء حسابك بنجاح.`,
+                            kind: 'success',
+                            ts: Date.now(),
+                        }));
+                    } catch (e) { /* ignore */ }
+
+                    showSuccessMessage('تم إنشاء حسابك بنجاح! يتم توجيهك الآن...');
+                    setTimeout(() => {
+                        window.location.href = resolvePostLoginRedirect('driver');
+                    }, 900);
+                }
+
+                prevBtn?.addEventListener('click', () => {
+                    if (step > 1) showPanel(step - 1);
+                });
+
+                nextBtn?.addEventListener('click', () => {
+                    if (step === 1) {
+                        if (!validateStep1()) return;
+                        showPanel(2);
+                        return;
+                    }
+                    if (step === 2) {
+                        if (!validateStep2()) return;
+                        showPanel(3);
+                        return;
+                    }
+                    if (step === 3) {
+                        if (!validateStep3()) return;
+                        submitDriver();
+                    }
+                });
+
+                function openFilePicker() {
+                    uploadInput?.click?.();
+                }
+
+                uploadBox?.addEventListener('click', openFilePicker);
+                uploadBox?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openFilePicker();
+                    }
+                });
+                uploadInput?.addEventListener('change', () => {
+                    const f = uploadInput?.files?.[0];
+                    if (uploadName) uploadName.textContent = f ? `تم اختيار: ${f.name}` : 'لم يتم اختيار ملف';
+                    if (f) hideErr('drvLicenseImageError');
+                });
+
+                toLogin?.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+
+                window.__urouteDriverWizardReset = function () {
+                    try { driverRegisterForm.reset(); } catch { /* ignore */ }
+                    if (uploadName) uploadName.textContent = 'لم يتم اختيار ملف';
+                    showPanel(1);
+                    if (nextBtn) { nextBtn.disabled = false; }
+                };
+
+                showPanel(1);
+            })();
+
+            // Parent wizard behavior
+            (function initParentWizard() {
+                if (!parentRegisterForm) return;
+
+                let step = 1;
+
+                const panels = [...parentRegisterForm.querySelectorAll('.wizard-step-panel')];
+                const steps = [...parentRegisterForm.querySelectorAll('.wizard-step')];
+                const prevBtn = document.getElementById('parPrevBtn');
+                const nextBtn = document.getElementById('parNextBtn');
+                const toLogin = document.getElementById('parToLogin');
+
+                const uploadBox = document.getElementById('parStudentCardUpload');
+                const uploadInput = document.getElementById('parStudentCardImage');
+                const uploadName = document.getElementById('parStudentCardFileName');
+                const recognitionPill = document.getElementById('parRecognitionPill');
+
+                function showPanel(n) {
+                    step = n;
+                    panels.forEach(p => {
+                        const pn = Number(p.getAttribute('data-panel') || '0');
+                        if (pn === step) p.classList.remove('hidden');
+                        else p.classList.add('hidden');
+                    });
+
+                    steps.forEach(s => {
+                        const sn = Number(s.getAttribute('data-step') || '0');
+                        s.classList.remove('is-active', 'is-done');
+                        if (sn < step) s.classList.add('is-done');
+                        if (sn === step) s.classList.add('is-active');
+                    });
+
+                    if (prevBtn) prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+
+                    if (nextBtn) {
+                        if (step === 3) {
+                            nextBtn.innerHTML = '<span>إنشاء الحساب</span><i class="fas fa-check" aria-hidden="true"></i>';
+                        } else {
+                            nextBtn.innerHTML = '<span>التالي</span><i class="fas fa-arrow-left" aria-hidden="true"></i>';
+                        }
+                    }
+
+                    resetErrors();
+                    animateCard();
+                }
+
+                function showErr(id, msg) {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (msg) el.textContent = msg;
+                    el.classList.add('show');
+                }
+
+                function hideErr(id) {
+                    const el = document.getElementById(id);
+                    el?.classList?.remove('show');
+                }
+
+                function markInputError(inputId, hasError) {
+                    const input = document.getElementById(inputId);
+                    if (!input) return;
+                    if (hasError) input.classList.add('error');
+                    else input.classList.remove('error');
+                }
+
+                function validateNationalId(nid) {
+                    return /^\d{14}$/.test(String(nid || '').trim());
+                }
+
+                function validateStep1() {
+                    let ok = true;
+                    const name = String(document.getElementById('parFullName')?.value || '').trim();
+                    const phone = String(document.getElementById('parPhone')?.value || '').trim();
+                    const email = String(document.getElementById('parEmail')?.value || '').trim();
+                    const nid = String(document.getElementById('parNationalId')?.value || '').trim();
+                    const gov = String(document.getElementById('parGovernorate')?.value || '').trim();
+                    const addr = String(document.getElementById('parAddress')?.value || '').trim();
+
+                    if (!name || name.length < 3) { ok = false; showErr('parFullNameError'); markInputError('parFullName', true); } else { hideErr('parFullNameError'); markInputError('parFullName', false); }
+                    if (!phone || !validatePhone(phone)) { ok = false; showErr('parPhoneError'); markInputError('parPhone', true); } else { hideErr('parPhoneError'); markInputError('parPhone', false); }
+                    if (!email || !validateEmail(email)) { ok = false; showErr('parEmailError'); markInputError('parEmail', true); } else { hideErr('parEmailError'); markInputError('parEmail', false); }
+                    if (!nid || !validateNationalId(nid)) { ok = false; showErr('parNationalIdError'); markInputError('parNationalId', true); } else { hideErr('parNationalIdError'); markInputError('parNationalId', false); }
+                    if (!gov) { ok = false; showErr('parGovernorateError'); markInputError('parGovernorate', true); } else { hideErr('parGovernorateError'); markInputError('parGovernorate', false); }
+                    if (!addr) { ok = false; showErr('parAddressError'); markInputError('parAddress', true); } else { hideErr('parAddressError'); markInputError('parAddress', false); }
+
+                    return ok;
+                }
+
+                function validateStep2() {
+                    let ok = true;
+                    const cardFile = uploadInput?.files?.[0] || null;
+                    const studentName = String(document.getElementById('parStudentName')?.value || '').trim();
+                    const relationship = String(document.getElementById('parRelationship')?.value || '').trim();
+                    const studentPhone = String(document.getElementById('parStudentPhone')?.value || '').trim();
+
+                    if (!cardFile) {
+                        ok = false;
+                        showErr('parStudentCardImageError');
+                    } else {
+                        const maxBytes = 5 * 1024 * 1024;
+                        const typeOk = ['image/jpeg', 'image/png'].includes(String(cardFile.type || '').toLowerCase());
+                        if (cardFile.size > maxBytes) {
+                            ok = false;
+                            showErr('parStudentCardImageError', 'حجم الصورة كبير جداً (الحد الأقصى 5MB)');
+                        } else if (!typeOk) {
+                            ok = false;
+                            showErr('parStudentCardImageError', 'الملف غير مدعوم. ارفع PNG أو JPG فقط');
+                        } else {
+                            hideErr('parStudentCardImageError');
+                        }
+                    }
+
+                    if (!studentName || studentName.length < 2) { ok = false; showErr('parStudentNameError'); markInputError('parStudentName', true); } else { hideErr('parStudentNameError'); markInputError('parStudentName', false); }
+                    if (!relationship) { ok = false; showErr('parRelationshipError'); markInputError('parRelationship', true); } else { hideErr('parRelationshipError'); markInputError('parRelationship', false); }
+                    if (!studentPhone || !validatePhone(studentPhone)) { ok = false; showErr('parStudentPhoneError'); markInputError('parStudentPhone', true); } else { hideErr('parStudentPhoneError'); markInputError('parStudentPhone', false); }
+
+                    return ok;
+                }
+
+                function validateStep3() {
+                    let ok = true;
+                    const p1 = String(document.getElementById('parPassword')?.value || '');
+                    const p2 = String(document.getElementById('parPassword2')?.value || '');
+                    const agree = Boolean(document.getElementById('parAgree')?.checked);
+
+                    if (!p1 || p1.length < 8) { ok = false; showErr('parPasswordError'); markInputError('parPassword', true); } else { hideErr('parPasswordError'); markInputError('parPassword', false); }
+                    if (!p2 || p1 !== p2) { ok = false; showErr('parPassword2Error'); markInputError('parPassword2', true); } else { hideErr('parPassword2Error'); markInputError('parPassword2', false); }
+                    if (!agree) { ok = false; showErr('parAgreeError'); } else { hideErr('parAgreeError'); }
+
+                    return ok;
+                }
+
+                function collectParentData() {
+                    const prefs = {
+                        tripStart: Boolean(document.getElementById('parNotifStart')?.checked),
+                        arriveUniversity: Boolean(document.getElementById('parNotifArrive')?.checked),
+                        returnHome: Boolean(document.getElementById('parNotifReturn')?.checked),
+                        weeklyUpdates: Boolean(document.getElementById('parNotifWeekly')?.checked),
+                    };
+
+                    const cardFile = uploadInput?.files?.[0] || null;
+
+                    return {
+                        role: 'parent',
+                        name: String(document.getElementById('parFullName')?.value || '').trim(),
+                        phone: String(document.getElementById('parPhone')?.value || '').trim(),
+                        email: String(document.getElementById('parEmail')?.value || '').trim(),
+                        nationalId: String(document.getElementById('parNationalId')?.value || '').trim(),
+                        governorate: String(document.getElementById('parGovernorate')?.value || '').trim(),
+                        address: String(document.getElementById('parAddress')?.value || '').trim(),
+                        student: {
+                            cardImageName: cardFile ? String(cardFile.name || '') : '',
+                            name: String(document.getElementById('parStudentName')?.value || '').trim(),
+                            relationship: String(document.getElementById('parRelationship')?.value || '').trim(),
+                            phone: String(document.getElementById('parStudentPhone')?.value || '').trim(),
+                        },
+                        notificationPrefs: prefs,
+                    };
+                }
+
+                async function submitParent() {
+                    if (nextBtn) {
+                        nextBtn.disabled = true;
+                        nextBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري إنشاء الحساب...</span>';
+                    }
+
+                    const userData = collectParentData();
+                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                    try {
+                        localStorage.setItem('uroute_post_auth_notice', JSON.stringify({
+                            message: `مرحباً ${userData.name}! تم إنشاء حسابك بنجاح.`,
+                            kind: 'success',
+                            ts: Date.now(),
+                        }));
+                    } catch (e) { /* ignore */ }
+
+                    showSuccessMessage('تم إنشاء حسابك بنجاح! يتم توجيهك الآن...');
+                    setTimeout(() => {
+                        window.location.href = resolvePostLoginRedirect('parent');
+                    }, 900);
+                }
+
+                prevBtn?.addEventListener('click', () => {
+                    if (step > 1) showPanel(step - 1);
+                });
+
+                nextBtn?.addEventListener('click', () => {
+                    if (step === 1) {
+                        if (!validateStep1()) return;
+                        showPanel(2);
+                        return;
+                    }
+                    if (step === 2) {
+                        if (!validateStep2()) return;
+                        showPanel(3);
+                        return;
+                    }
+                    if (step === 3) {
+                        if (!validateStep3()) return;
+                        submitParent();
+                    }
+                });
+
+                function openFilePicker() {
+                    uploadInput?.click?.();
+                }
+
+                uploadBox?.addEventListener('click', openFilePicker);
+                uploadBox?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openFilePicker();
+                    }
+                });
+                uploadInput?.addEventListener('change', () => {
+                    const f = uploadInput?.files?.[0];
+                    if (uploadName) uploadName.textContent = f ? `تم اختيار: ${f.name}` : 'لم يتم اختيار ملف';
+                    if (f) {
+                        hideErr('parStudentCardImageError');
+                        recognitionPill?.classList?.remove('hidden');
+                    } else {
+                        recognitionPill?.classList?.add('hidden');
+                    }
+                });
+
+                toLogin?.addEventListener('click', (e) => { e.preventDefault(); switchForm('login'); });
+
+                window.__urouteParentWizardReset = function () {
+                    try { parentRegisterForm.reset(); } catch { /* ignore */ }
+                    if (uploadName) uploadName.textContent = 'لم يتم اختيار ملف';
+                    recognitionPill?.classList?.add('hidden');
+                    showPanel(1);
+                    if (nextBtn) { nextBtn.disabled = false; }
+                };
+
+                showPanel(1);
+            })();
+
+            // Password visibility toggle (supports multiple fields)
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const targetId = toggle.dataset.target;
+                    const input = document.getElementById(targetId);
+                    const icon = toggle.querySelector('i');
+                    if (!input) return;
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon?.classList?.remove('fa-eye');
+                        icon?.classList?.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon?.classList?.remove('fa-eye-slash');
+                        icon?.classList?.add('fa-eye');
+                    }
+                });
+            });
+
+            // Registration: user type cards
+            userTypeCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    userTypeCards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    if (userRoleInput) userRoleInput.value = card.dataset.role || 'student';
+
+                    const r = String(card.dataset.role || '').toLowerCase();
+                    if (r === 'student') {
+                        studentDocuments?.classList?.remove('hidden');
+                        driverDocuments?.classList?.add('hidden');
+                    } else if (r === 'driver') {
+                        studentDocuments?.classList?.add('hidden');
+                        driverDocuments?.classList?.remove('hidden');
+                    } else {
+                        studentDocuments?.classList?.add('hidden');
+                        driverDocuments?.classList?.add('hidden');
+                    }
+                });
+            });
+
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(String(email || '').trim());
+            }
+
+            function validatePhone(phone) {
+                const re = /^01[0-2,5]{1}[0-9]{8}$/;
+                return re.test(String(phone || '').trim());
+            }
+
+            function validatePassword(password) {
+                return String(password || '').length >= 1;
+            }
+
+            // Register: strength checker (kept)
+            const registerPassword = document.getElementById('registerPassword');
+            if (registerPassword && passwordStrengthBar && passwordStrengthText) {
+                registerPassword.addEventListener('input', function() {
+                    const password = String(this.value || '');
+                    let strength = 0;
+                    let text = 'ضعيفة';
+                    let color = '#ef233c';
+
+                    if (password.length >= 8) strength++;
+                    if (password.length >= 12) strength++;
+                    if (/[A-Z]/.test(password)) strength++;
+                    if (/[0-9]/.test(password)) strength++;
+                    if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+                    if (strength >= 4) { text = 'قوية'; color = '#4cc9f0'; }
+                    else if (strength >= 2) { text = 'متوسطة'; color = '#ff9e00'; }
+
+                    const percentage = Math.min((strength / 5) * 100, 100);
+                    passwordStrengthBar.style.width = percentage + '%';
+                    passwordStrengthBar.style.background = `linear-gradient(90deg, ${color} 0%, ${color} 100%)`;
+                    passwordStrengthText.textContent = text;
+                    passwordStrengthText.style.color = color;
+                });
+            }
+
+            // Enable/disable register button based on terms agreement
+            const agreeTerms = document.getElementById('agreeTerms');
+            if (agreeTerms && registerBtn) {
+                agreeTerms.addEventListener('change', function() {
+                    registerBtn.disabled = !this.checked;
+                });
+            }
+
+            // File upload (kept)
+            function setupFileUpload(uploadAreaId, filesContainerId) {
+                const uploadArea = document.getElementById(uploadAreaId);
+                const filesContainer = document.getElementById(filesContainerId);
+                if (!uploadArea || !filesContainer) return;
+
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
+                });
+
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, () => {
+                        uploadArea.style.borderColor = '#4361ee';
+                        uploadArea.style.background = 'rgba(67, 97, 238, 0.05)';
+                    }, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, () => {
+                        uploadArea.style.borderColor = '';
+                        uploadArea.style.background = '';
+                    }, false);
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    const files = e.dataTransfer?.files;
+                    if (!files) return;
+                    handleFiles(files);
+                }, false);
+
+                uploadArea.addEventListener('click', () => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.multiple = true;
+                    input.accept = 'image/*,.pdf,.doc,.docx';
+                    input.onchange = () => handleFiles(input.files);
+                    input.click();
+                });
+
+                function handleFiles(fileList) {
+                    const files = [...(fileList || [])];
+                    files.forEach(file => {
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('حجم الملف كبير جداً (الحد الأقصى 5MB)');
+                            return;
+                        }
+                        const fileElement = document.createElement('div');
+                        fileElement.className = 'uploaded-file';
+                        fileElement.innerHTML = `
+                            <div class="file-info">
+                                <i class="fas fa-file file-icon"></i>
+                                <span class="file-name">${file.name}</span>
+                            </div>
+                            <button type="button" class="file-remove" aria-label="حذف الملف">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        fileElement.querySelector('.file-remove')?.addEventListener('click', () => fileElement.remove());
+                        filesContainer.appendChild(fileElement);
+                    });
+                }
+            }
+
+            setupFileUpload('studentDocsUpload', 'studentUploadedFiles');
+            setupFileUpload('driverDocsUpload', 'driverUploadedFiles');
+
+            // ---------------- Social sign-in ----------------
+            // IMPORTANT: To enable Google sign-in, set your Google OAuth Client ID below.
+            // Create it from Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client IDs.
+            // Authorized JavaScript origins must include your site origin (e.g. https://your-domain.com).
+            // (Google will NOT work from file:// URLs. Use a local server or deploy.)
+            const GOOGLE_CLIENT_ID = String(window.URouteAuthProviders?.googleClientId || '').trim();
+            let googleTokenClient = null;
+
+            async function googleSignIn() {
+                const role = String(loginRoleSelect?.value || 'student').toLowerCase();
+
+                // Basic checks
+                if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.trim().length < 10) {
+                    showSuccessMessage('لتفعيل تسجيل Google: ضع Google Client ID داخل auth.html.');
+                    return;
+                }
+
+                if (!window.google?.accounts?.oauth2?.initTokenClient) {
+                    showSuccessMessage('تعذر تحميل خدمة تسجيل Google. تأكد أنك فاتح الموقع عبر http/https وليس file://.');
+                    return;
+                }
+
+                // Disable button while opening the popup
+                if (continueGoogleBtn) continueGoogleBtn.disabled = true;
+
+                try {
+                    if (!googleTokenClient) {
+                        googleTokenClient = window.google.accounts.oauth2.initTokenClient({
+                            client_id: GOOGLE_CLIENT_ID.trim(),
+                            scope: 'openid email profile',
+                            callback: async (tokenResponse) => {
+                                try {
+                                    if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) {
+                                        showSuccessMessage('فشل تسجيل الدخول عبر Google. حاول مرة أخرى.');
+                                        return;
+                                    }
+
+                                    // Fetch the signed-in user's profile/email
+                                    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                                    });
+                                    const info = await res.json();
+
+                                    const email = String(info?.email || '').trim();
+                                    const name = String(info?.name || info?.given_name || (email ? email.split('@')[0] : 'مستخدم')).trim();
+
+                                    const userData = {
+                                        name,
+                                        email,
+                                        role,
+                                        provider: 'google',
+                                        picture: String(info?.picture || ''),
+                                    };
+
+                                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                                    try {
+                                        localStorage.setItem('uroute_post_auth_notice', JSON.stringify({
+                                            message: `مرحباً ${userData.name}! تم تسجيل الدخول بنجاح.`,
+                                            kind: 'success',
+                                            ts: Date.now(),
+                                        }));
+                                    } catch (e) { /* ignore */ }
+
+                                    showSuccessMessage('تم تسجيل الدخول بنجاح! يتم توجيهك الآن...');
+                                    setTimeout(() => window.location.href = resolvePostLoginRedirect(role), 900);
+                                } catch (e) {
+                                    showSuccessMessage('حدث خطأ أثناء إكمال تسجيل الدخول عبر Google.');
+                                } finally {
+                                    if (continueGoogleBtn) continueGoogleBtn.disabled = false;
+                                }
+                            },
+                        });
+                    }
+
+                    // Force account chooser like typical apps
+                    googleTokenClient.requestAccessToken({ prompt: 'select_account' });
+                } catch (e) {
+                    if (continueGoogleBtn) continueGoogleBtn.disabled = false;
+                    showSuccessMessage('تعذر فتح نافذة Google. تأكد أن المتصفح لا يمنع النوافذ المنبثقة.');
+                }
+            }
+
+            function appleSignInDemo() {
+                // Apple/iCloud real sign-in requires Apple Developer setup + redirect handling.
+                // Keep as demo for now (can be implemented when you provide Apple credentials).
+                const role = String(loginRoleSelect?.value || 'student').toLowerCase();
+                const userData = {
+                    name: 'Apple User',
+                    email: 'apple.user@uniroute.app',
+                    role,
+                    provider: 'apple',
+                };
+
+                localStorage.setItem('uroute_user', JSON.stringify(userData));
+                localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                showSuccessMessage('تم تسجيل الدخول بنجاح! يتم توجيهك الآن...');
+                setTimeout(() => window.location.href = resolvePostLoginRedirect(role), 900);
+            }
+
+            continueGoogleBtn?.addEventListener('click', googleSignIn);
+            continueAppleBtn?.addEventListener('click', appleSignInDemo);
+
+            // Login submission
+            loginForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const email = String(document.getElementById('loginEmail')?.value || '').trim();
+                const password = String(document.getElementById('loginPassword')?.value || '');
+                const role = String(loginRoleSelect?.value || 'student').toLowerCase();
+
+                const emailError = document.getElementById('loginEmailError');
+                const passwordError = document.getElementById('loginPasswordError');
+
+                let isValid = true;
+                if (!email || !(validateEmail(email) || validatePhone(email))) {
+                    emailError.textContent = 'الرجاء إدخال بريد إلكتروني أو رقم هاتف صحيح';
+                    emailError.classList.add('show');
+                    document.getElementById('loginEmail')?.classList?.add('error');
+                    isValid = false;
+                } else {
+                    emailError.classList.remove('show');
+                    document.getElementById('loginEmail')?.classList?.remove('error');
+                }
+
+                if (!validatePassword(password)) {
+                    passwordError.textContent = 'الرجاء إدخال كلمة المرور';
+                    passwordError.classList.add('show');
+                    document.getElementById('loginPassword')?.classList?.add('error');
+                    isValid = false;
+                } else {
+                    passwordError.classList.remove('show');
+                    document.getElementById('loginPassword')?.classList?.remove('error');
+                }
+
+                if (!isValid) return;
+
+                loginBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري تسجيل الدخول...</span>';
+                loginBtn.disabled = true;
+
+                setTimeout(() => {
+                    const nameFromEmail = email.includes('@') ? email.split('@')[0] : 'مستخدم';
+                    const userData = {
+                        name: nameFromEmail || 'مستخدم',
+                        email,
+                        role,
+                        university: role === 'student' ? 'جامعة القاهرة' : null,
+                    };
+
+                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                    try {
+                        localStorage.setItem('uroute_post_auth_notice', JSON.stringify({
+                            message: `مرحباً ${userData.name}! تم تسجيل الدخول بنجاح.`,
+                            kind: 'success',
+                            ts: Date.now(),
+                        }));
+                    } catch (e) { /* ignore */ }
+
+                    showSuccessMessage('تم تسجيل الدخول بنجاح! يتم توجيهك الآن...');
+                    setTimeout(() => window.location.href = resolvePostLoginRedirect(role), 900);
+                }, 900);
+            });
+
+            // Register submission (kept as demo)
+            registerForm?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = String(document.getElementById('registerName')?.value || '').trim();
+                const email = String(document.getElementById('registerEmail')?.value || '').trim();
+                const phone = String(document.getElementById('registerPhone')?.value || '').trim();
+                const password = String(document.getElementById('registerPassword')?.value || '');
+                const confirmPassword = String(document.getElementById('registerConfirmPassword')?.value || '');
+                const role = String(userRoleInput?.value || 'student').toLowerCase();
+
+                let isValid = true;
+
+                const fields = [
+                    { id: 'registerName', val: name, err: 'registerNameError', msg: 'الرجاء إدخال الاسم الكامل (3 أحرف على الأقل)', ok: () => name.length >= 3 },
+                    { id: 'registerEmail', val: email, err: 'registerEmailError', msg: 'الرجاء إدخال بريد إلكتروني صحيح', ok: () => validateEmail(email) },
+                    { id: 'registerPhone', val: phone, err: 'registerPhoneError', msg: 'الرجاء إدخال رقم هاتف مصري صحيح (11 رقماً)', ok: () => validatePhone(phone) },
+                    { id: 'registerPassword', val: password, err: 'registerPasswordError', msg: 'كلمة المرور يجب أن تكون 8 أحرف على الأقل', ok: () => String(password).length >= 8 },
+                ];
+
+                fields.forEach(f => {
+                    const input = document.getElementById(f.id);
+                    const error = document.getElementById(f.err);
+                    if (!f.ok()) {
+                        error.textContent = f.msg;
+                        error.classList.add('show');
+                        input.classList.add('error');
+                        isValid = false;
+                    } else {
+                        error.classList.remove('show');
+                        input.classList.remove('error');
+                    }
+                });
+
+                if (password !== confirmPassword) {
+                    document.getElementById('registerConfirmPasswordError')?.classList?.add('show');
+                    document.getElementById('registerConfirmPassword')?.classList?.add('error');
+                    isValid = false;
+                }
+
+                if (!document.getElementById('agreeTerms')?.checked) {
+                    isValid = false;
+                    showSuccessMessage('الرجاء الموافقة على الشروط والأحكام');
+                }
+
+                if (!isValid) return;
+
+                if (registerBtn) {
+                    registerBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري إنشاء الحساب...</span>';
+                    registerBtn.disabled = true;
+                }
+
+                setTimeout(() => {
+                    const userData = { name, email, phone, role, university: role === 'student' ? 'جامعة القاهرة' : null };
+                    localStorage.setItem('uroute_user', JSON.stringify(userData));
+                    localStorage.setItem('uroute_token', 'demo_token_' + Date.now());
+
+                    showSuccessMessage('تم إنشاء حسابك بنجاح! يتم توجيهك الآن...');
+                    setTimeout(() => window.location.href = resolvePostLoginRedirect(role), 900);
+                }, 1100);
+            });
+
+            // Forgot password submission (demo)
+            forgotPasswordForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = String(document.getElementById('resetEmail')?.value || '').trim();
+                const emailError = document.getElementById('resetEmailError');
+
+                if (!email || !validateEmail(email)) {
+                    emailError.textContent = 'الرجاء إدخال بريد إلكتروني صحيح';
+                    emailError.classList.add('show');
+                    document.getElementById('resetEmail')?.classList?.add('error');
+                    return;
+                }
+
+                emailError.classList.remove('show');
+                document.getElementById('resetEmail')?.classList?.remove('error');
+
+                if (resetPasswordBtn) {
+                    resetPasswordBtn.innerHTML = '<span class="loading-spinner"></span><span>جاري الإرسال...</span>';
+                    resetPasswordBtn.disabled = true;
+                }
+
+                setTimeout(() => {
+                    showSuccessMessage('تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني');
+                    if (resetPasswordBtn) {
+                        resetPasswordBtn.innerHTML = '<i class="fas fa-redo"></i><span>إرسال رابط إعادة التعيين</span>';
+                        resetPasswordBtn.disabled = false;
+                    }
+                    setTimeout(() => switchForm('login'), 1800);
+                }, 900);
+            });
+
+            // Auto-fill email from URL
+            const prefillEmail = urlParams.get('email');
+            if (prefillEmail) {
+                const le = document.getElementById('loginEmail');
+                const re = document.getElementById('registerEmail');
+                if (le) le.value = prefillEmail;
+                if (re) re.value = prefillEmail;
+            }
+
+            // Initial view
+            if (type === 'register') {
+                const role = String(urlParams.get('role') || '').toLowerCase();
+                if (role === 'student' || role === 'driver' || role === 'parent') {
+                    openRegisterDetails(role);
+                } else {
+                    switchForm('register');
+                }
+            } else {
+                switchForm('login');
+            }
+        });
+    </script>
+    
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>UniRoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

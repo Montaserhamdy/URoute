@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>سياسة الكوكيز - URoute</title>
+    <meta name="description" content="سياسة ملفات تعريف الارتباط (الكوكيز) لمنصة URoute">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .legal-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-3xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .legal-section h3 {
+            color: var(--dark-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .legal-section ul, .legal-section ol {
+            margin: var(--space-lg) 0;
+            padding-right: var(--space-2xl);
+            color: var(--gray-color);
+            line-height: 1.8;
+        }
+        
+        .legal-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section strong {
+            color: var(--dark-color);
+            font-weight: var(--font-bold);
+        }
+        
+        .update-date {
+            text-align: center;
+            color: var(--gray-color);
+            font-size: var(--font-sm);
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--light-dark);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-cookie-bite"></i> سياسة الكوكيز</h1>
+            <p>كيف نستخدم ملفات تعريف الارتباط على منصة URoute</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>ما هي ملفات تعريف الارتباط (الكوكيز)؟</h2>
+                    <p>ملفات تعريف الارتباط هي ملفات نصية صغيرة يتم تخزينها على جهازك عندما تزور موقعنا. تساعدنا هذه الملفات في توفير تجربة أفضل لك وتحسين خدماتنا.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>أنواع ملفات تعريف الارتباط التي نستخدمها</h2>
+                    
+                    <h3>1. ملفات تعريف الارتباط الضرورية</h3>
+                    <p>هذه الملفات ضرورية لعمل الموقع بشكل صحيح. بدونها، قد لا تتمكن من استخدام بعض الميزات:</p>
+                    <ul>
+                        <li><strong>ملفات الجلسة:</strong> للحفاظ على تسجيل دخولك أثناء تصفح الموقع</li>
+                        <li><strong>ملفات الأمان:</strong> لحماية حسابك من الوصول غير المصرح به</li>
+                        <li><strong>ملفات التوازن:</strong> لتوزيع الحمل على الخوادم</li>
+                    </ul>
+
+                    <h3>2. ملفات تعريف الارتباط الوظيفية</h3>
+                    <p>تسمح لنا هذه الملفات بتذكر اختياراتك وتفضيلاتك:</p>
+                    <ul>
+                        <li>تفضيلات اللغة</li>
+                        <li>إعدادات الإشعارات</li>
+                        <li>المعلومات المحفوظة في نماذج الحجز</li>
+                        <li>تفضيلات التصميم (الوضع الفاتح/الداكن)</li>
+                    </ul>
+
+                    <h3>3. ملفات تعريف الارتباط التحليلية</h3>
+                    <p>نستخدمها لفهم كيفية استخدامك للموقع لتحسين خدماتنا:</p>
+                    <ul>
+                        <li>عدد الزوار والصفحات التي تمت زيارتها</li>
+                        <li>مصادر الزيارات (محركات البحث، الإعلانات)</li>
+                        <li>الوقت الذي تقضيه على الموقع</li>
+                        <li>أخطاء التصفح والمشاكل التقنية</li>
+                    </ul>
+
+                    <h3>4. ملفات تعريف الارتباط التسويقية</h3>
+                    <p>نستخدمها لتخصيص الإعلانات وعرض المحتوى المناسب لك:</p>
+                    <ul>
+                        <li>الإعلانات المستهدفة بناءً على اهتماماتك</li>
+                        <li>قياس فعالية الحملات الإعلانية</li>
+                        <li>إعادة الاستهداف (عرض إعلانات للمستخدمين الذين زاروا الموقع)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>ملفات تعريف الارتباط من أطراف ثالثة</h2>
+                    <p>نستخدم خدمات من أطراف ثالثة قد تضع ملفات تعريف الارتباط على جهازك:</p>
+                    <ul>
+                        <li><strong>Google Analytics:</strong> لتحليل استخدام الموقع</li>
+                        <li><strong>خدمات الدفع:</strong> لمعالجة المدفوعات بشكل آمن</li>
+                        <li><strong>خدمات الخرائط:</strong> لعرض الخرائط وخدمات الموقع</li>
+                        <li><strong>الشبكات الاجتماعية:</strong> لميزات المشاركة الاجتماعية</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>مدة بقاء ملفات تعريف الارتباط</h2>
+                    <h3>ملفات الجلسة</h3>
+                    <p>يتم حذفها تلقائياً عند إغلاق المتصفح.</p>
+                    
+                    <h3>ملفات دائمة</h3>
+                    <p>تبقى على جهازك لفترة محددة (عادة من 30 يوماً إلى سنة واحدة) أو حتى تحذفها يدوياً.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>إدارة ملفات تعريف الارتباط</h2>
+                    <p>يمكنك التحكم في ملفات تعريف الارتباط وإدارتها بعدة طرق:</p>
+                    
+                    <h3>من خلال إعدادات المتصفح</h3>
+                    <p>يمكنك تعطيل ملفات تعريف الارتباط أو حذفها من إعدادات المتصفح. ومع ذلك، قد يؤثر ذلك على وظائف الموقع.</p>
+                    
+                    <h3>إعدادات الخصوصية في الموقع</h3>
+                    <p>يمكنك اختيار أنواع ملفات تعريف الارتباط التي تريد قبولها من خلال إعدادات الخصوصية في حسابك.</p>
+                    
+                    <h3>روابط مفيدة لإعدادات المتصفحات الشائعة:</h3>
+                    <ul>
+                        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Google Chrome</a></li>
+                        <li><a href="https://support.mozilla.org/ar/kb/enable-and-disable-cookies-website-preferences" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+                        <li><a href="https://support.apple.com/ar-sa/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a></li>
+                        <li><a href="https://support.microsoft.com/ar-sa/microsoft-edge/حذف-ملفات-تعريف-الارتباط-في-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Microsoft Edge</a></li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التأثير على تجربتك</h2>
+                    <p>إذا اخترت تعطيل ملفات تعريف الارتباط، قد تواجه:</p>
+                    <ul>
+                        <li>ضرورة تسجيل الدخول في كل زيارة</li>
+                        <li>فقدان التفضيلات والإعدادات</li>
+                        <li>صعوبة في إكمال الحجوزات</li>
+                        <li>تجربة استخدام أقل تخصيصاً</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>ملفات تعريف الارتباط على الأجهزة المحمولة</h2>
+                    <p>إذا كنت تستخدم تطبيق URoute على الأجهزة المحمولة، قد نستخدم تقنيات مماثلة مثل معرفات الأجهزة لتتبع النشاط وتحسين الخدمة.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التحديثات على هذه السياسة</h2>
+                    <p>قد نحدث سياسة الكوكيز هذه من وقت لآخر. سنقوم بإشعارك بأي تغييرات مهمة. ننصحك بمراجعة هذه الصفحة بانتظام للاطلاع على آخر التحديثات.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاتصال بنا</h2>
+                    <p>إذا كان لديك أي أسئلة حول استخدامنا لملفات تعريف الارتباط، يرجى الاتصال بنا:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> privacy@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>العنوان:</strong> القاهرة، مصر</li>
+                    </ul>
+                </div>
+
+                <div class="update-date">
+                    <p><strong>آخر تحديث:</strong> يناير 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

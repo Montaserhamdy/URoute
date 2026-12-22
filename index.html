@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URoute - نظام النقل الذكي للطلاب الجامعيين | مصر</title>
+    <meta name="description" content="URoute - نظام نقل طلابي ذكي يربط الطلاب بالسائقين الموثوقين. رحلات آمنة، مواعيد ثابتة، وتوفير يصل إلى 70% من تكاليف المواصلات التقليدية.">
+    <meta name="keywords" content="نقل طلابي, مواصلات جامعية, حجز رحلات, تتبع حي, طلاب مصر, تنقل آمن">
+    <meta name="author" content="URoute Team">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="URoute - نظام النقل الذكي للطلاب الجامعيين">
+    <meta property="og:description" content="ثورة في تنقلات الطلاب الجامعيين - وفر 70% من تكاليف المواصلات">
+    <meta property="og:image" content="assets/images/uroute-social.jpg">
+    <meta property="og:url" content="https://uroute.app">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="URoute - نظام النقل الذكي للطلاب الجامعيين">
+    <meta name="twitter:description" content="ثورة في تنقلات الطلاب الجامعيين">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#4361ee">
+    <meta name="msapplication-TileColor" content="#1a1a2e">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/animations.css">
+    <link rel="stylesheet" href="Css/responsive.css">
+    
+    <!-- LazyLoad Images -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js"></script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">URoute</div>
+                    <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                </div>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">جاري تحميل تجربتك المميزة...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Quick Action Buttons -->
+    <div class="quick-actions">
+        <button class="quick-action-btn" id="quickBookingBtn" title="حجز سريع">
+            <i class="fas fa-calendar-plus"></i>
+            <span>حجز سريع</span>
+        </button>
+        <button class="quick-action-btn" id="supportBtn" title="الدعم الفني">
+            <i class="fas fa-headset"></i>
+            <span>الدعم</span>
+        </button>
+        <button class="quick-action-btn" id="scrollToTop" title="العودة للأعلى">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-active">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus">
+                            <!-- سيتم تعبئته بالجافاسكريبت -->
+                        </div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Quick CTA Section -->
+    <section class="quick-cta-section">
+        <div class="container">
+            <div class="quick-cta-content">
+                <div class="quick-cta-actions">
+                    <a href="auth.html?type=register&role=student" class="quick-cta-btn student-btn">
+                        <div class="btn-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="btn-content">
+                            <span class="btn-title">سجل كطالب</span>
+                            <span class="btn-subtitle">احجز رحلتك بسهولة</span>
+                        </div>
+                        <i class="fas fa-arrow-left btn-arrow"></i>
+                    </a>
+                    <a href="auth.html?type=register&role=driver" class="quick-cta-btn driver-btn">
+                        <div class="btn-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="btn-content">
+                            <span class="btn-title">انضم كسائق</span>
+                            <span class="btn-subtitle">اكسب معنا اليوم</span>
+                        </div>
+                        <i class="fas fa-arrow-left btn-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phone Mockup Section -->
+    <section class="phone-mockup-section">
+        <div class="container">
+            <div class="phone-mockup-wrapper">
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <!-- Side Buttons -->
+                        <div class="phone-side-button phone-volume-up"></div>
+                        <div class="phone-side-button phone-volume-down"></div>
+                        <div class="phone-side-button phone-power"></div>
+                        <div class="phone-screen">
+                            <div class="phone-content">
+                                <div class="phone-header">
+                                    <div class="phone-status-bar">
+                                        <span id="phoneTime">--:--</span>
+                                        <div class="status-icons">
+                                            <i class="fas fa-signal"></i>
+                                            <i class="fas fa-wifi"></i>
+                                            <i class="fas fa-battery-three-quarters"></i>
+                                        </div>
+                                    </div>
+                                    <!-- Logo in header -->
+                                    <div class="phone-logo-header">
+                                        <div class="phone-logo-icon">
+                                            <i class="fas fa-route"></i>
+                                        </div>
+                                        <div class="phone-logo-text">URoute</div>
+                                    </div>
+                                </div>
+                                <div class="phone-body">
+                                    <div class="phone-booking-form" id="phoneBookingForm">
+                                        <div class="phone-form-group">
+                                            <label class="phone-form-label">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                من أين؟
+                                            </label>
+                                            <input type="text" class="phone-form-input" placeholder="أدخل موقع الانطلاق" id="phoneFrom">
+                                        </div>
+                                        <div class="phone-form-group">
+                                            <label class="phone-form-label">
+                                                <i class="fas fa-flag-checkered"></i>
+                                                إلى أين؟
+                                            </label>
+                                            <input type="text" class="phone-form-input" placeholder="أدخل موقع الوصول" id="phoneTo">
+                                        </div>
+                                        <button class="phone-book-btn" onclick="window.location.href='booking.html'">
+                                            <i class="fas fa-search"></i>
+                                            ابحث عن رحلة
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- iPhone Home Indicator -->
+                                <div class="phone-home-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phone-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="gradient-overlay"></div>
+            <div class="particles" id="particles"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <div class="badge-content">
+                            <i class="fas fa-rocket"></i>
+                            <span>ثورة في تنقلات الطلاب الجامعيين</span>
+                        </div>
+                        <div class="badge-glow"></div>
+                    </div>
+
+                    <h1 class="hero-title">
+                        ودّع معاناة المواصلات
+                        <br>
+                        <span class="gradient-text animate-gradient">URoute</span> هنا لراحتك
+                    </h1>
+
+                    <p class="hero-description">
+                        نظام نقل ذكي مصمم خصيصاً للطلاب الجامعيين. رحلات آمنة، مواعيد ثابتة، 
+                        وسائقين موثوقين. وفر وقتك، ماليك، وراحتك البال في رحلتك اليومية إلى الجامعة.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item" data-count="15000" data-suffix="+">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">طالب مستفيد</div>
+                        </div>
+                        <div class="stat-item" data-count="4200" data-suffix="+">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">سائق موثوق</div>
+                        </div>
+                        <div class="stat-item" data-count="98" data-suffix="%">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">رضا العملاء</div>
+                        </div>
+                        <div class="stat-item" data-count="45" data-suffix="+">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">جامعة مصرية</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#features" class="btn btn-primary btn-lg btn-with-icon scroll-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>شاهد العرض التقديمي</span>
+                        </a>
+                        <a href="booking.html" class="btn btn-outline btn-lg btn-with-icon">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>احجز رحلتك الآن</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-trusted">
+                        <p>موثوق من قبل:</p>
+                        <div class="trusted-logos">
+                            <div class="logo-item">
+                                <i class="fas fa-university"></i>
+                                <span>وزارة التعليم العالي</span>
+                            </div>
+                            <div class="logo-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>هيئة النقل</span>
+                            </div>
+                            <div class="logo-item">
+                                <i class="fas fa-award"></i>
+                                <span>جائزة الابتكار</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <div class="arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">لماذا تختارنا؟</div>
+                <h2 class="section-title">تجربة نقل جامعي <span class="gradient-text">غير تقليدية</span></h2>
+                <p class="section-description">
+                    نقدم حلاً شاملاً يلبي جميع احتياجات الطلاب الجامعيين في التنقل
+                </p>
+            </div>
+
+            <div class="features-slider">
+                <div class="swiper" id="featuresSwiper">
+                    <div class="swiper-wrapper">
+                <!-- Feature 1 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">نظام أمان متكامل</h3>
+                    <p class="feature-description">
+                        سائقين موثوقين بعد تحقق دقيق، تتبع حي للرحلة، مشاركة الموقع مع الأهل، 
+                        وزر طوارئ للاستجابة الفورية. سلامتك هي أولويتنا الأولى.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> تحقق من هوية السائق</li>
+                        <li><i class="fas fa-check-circle"></i> مشاركة الموقع الحي</li>
+                        <li><i class="fas fa-check-circle"></i> تقييمات ومراجعات</li>
+                        <li><i class="fas fa-check-circle"></i> تأمين على الرحلات</li>
+                    </ul>
+                            </div>
+                </div>
+
+                <!-- Feature 2 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">مواعيد ثابتة</h3>
+                    <p class="feature-description">
+                        جدول رحلات أسبوعي ثابت، لا مزيد من الانتظار. احجز مرة واحدة واستمتع برحلة 
+                        مضمونة طوال الفصل الدراسي. تخطيط مثالي ليومك الدراسي.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> جدول أسبوعي ثابت</li>
+                        <li><i class="fas fa-check-circle"></i> حجز شهري أو فصل دراسي</li>
+                        <li><i class="fas fa-check-circle"></i> إشعارات بالتغيرات</li>
+                        <li><i class="fas fa-check-circle"></i> إمكانية التعديل السهل</li>
+                    </ul>
+                            </div>
+                </div>
+
+                <!-- Feature 3 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">تتبع حي دقيق</h3>
+                    <p class="feature-description">
+                        تتبع موقع السائق لحظة بلحظة، معرفة وقت الوصول الدقيق، وإشعارات فورية 
+                        قبل وصول الرحلة. دقة توقيت وشفافية كاملة.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> تتبع GPS حي</li>
+                        <li><i class="fas fa-check-circle"></i> وقت الوصول المتوقع</li>
+                        <li><i class="fas fa-check-circle"></i> إشعارات تلقائية</li>
+                        <li><i class="fas fa-check-circle"></i> مؤشرات المرور</li>
+                    </ul>
+                            </div>
+                </div>
+
+                <!-- Feature 4 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">توفير مالي ذكي</h3>
+                    <p class="feature-description">
+                        وفر حتى 70% من تكلفة المواصلات التقليدية. أسعار ثابتة وشفافة بدون 
+                        مفاجآت. خطط مالية ذكية تناسب ميزانية الطالب.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> أسعار ثابتة</li>
+                        <li><i class="fas fa-check-circle"></i> خطط اشتراك شهرية</li>
+                        <li><i class="fas fa-check-circle"></i> خصومات للمجموعات</li>
+                        <li><i class="fas fa-check-circle"></i> دفع آمن إلكتروني</li>
+                    </ul>
+                            </div>
+                </div>
+
+                <!-- Feature 5 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-5">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">مجتمع طلابي موثوق</h3>
+                    <p class="feature-description">
+                        انضم إلى مجتمع طلابي موثوق، سافر مع زملائك من نفس الجامعة، 
+                        وكون علاقات جديدة. بيئة آمنة ومريحة للجميع.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> رحلات جماعية</li>
+                        <li><i class="fas fa-check-circle"></i> مجموعات جامعية</li>
+                        <li><i class="fas fa-check-circle"></i> فعاليات وأنشطة</li>
+                        <li><i class="fas fa-check-circle"></i> مسابقات وجوائز</li>
+                    </ul>
+                            </div>
+                </div>
+
+                <!-- Feature 6 -->
+                        <div class="swiper-slide">
+                <div class="feature-card feature-card-6">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3 class="feature-title">دعم فني 24/7</h3>
+                    <p class="feature-description">
+                        فريق دعم فني متاح على مدار الساعة للرد على استفساراتك وحل أي مشكلة 
+                        تواجهك. نحن هنا من أجلك في أي وقت.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> دعم عبر الهاتف</li>
+                        <li><i class="fas fa-check-circle"></i> محادثة مباشرة</li>
+                        <li><i class="fas fa-check-circle"></i> مركز المساعدة</li>
+                        <li><i class="fas fa-check-circle"></i> استجابة سريعة</li>
+                    </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div class="features-cta">
+                <a href="auth.html?type=register" class="btn btn-primary btn-xl">
+                    <i class="fas fa-rocket"></i>
+                    ابدأ رحلتك الآن مجاناً
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">كيف تعمل؟</div>
+                <h2 class="section-title">3 خطوات تفصلك عن <span class="gradient-text">راحة بالك</span></h2>
+                <p class="section-description">
+                    عملية بسيطة وسهلة لضمان تجربة نقل سلسة وممتعة
+                </p>
+            </div>
+
+            <div class="steps-slider">
+                <div class="swiper" id="stepsSwiper">
+                    <div class="swiper-wrapper">
+                    <!-- Step 1 -->
+                        <div class="swiper-slide">
+                    <div class="step step-1">
+                        <div class="step-number">
+                            <span>01</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h3 class="step-title">سجل وانضم</h3>
+                            <p class="step-description">
+                                أنشئ حسابك كطالب أو سائق، وارفع المستندات المطلوبة للتحقق. 
+                                عملية تحقق سريعة وآمنة.
+                            </p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>تحقق من الهوية</li>
+                                    <li>رفع المستندات</li>
+                                    <li>الموافقة على الشروط</li>
+                                </ul>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                        <div class="swiper-slide">
+                    <div class="step step-2">
+                        <div class="step-number">
+                            <span>02</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3 class="step-title">احجز رحلتك</h3>
+                            <p class="step-description">
+                                اختر رحلتك من الجدول الأسبوعي، وحدد نقاط الانطلاق والوصول. 
+                                حجز سريع بضغطة واحدة.
+                            </p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>اختيار المسار</li>
+                                    <li>تحديد التوقيت</li>
+                                    <li>الدفع الآمن</li>
+                                </ul>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                        <div class="swiper-slide">
+                    <div class="step step-3">
+                        <div class="step-number">
+                            <span>03</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-icon">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <h3 class="step-title">استمتع برحلتك</h3>
+                            <p class="step-description">
+                                تابع الرحلة حياً، واستلم إشعارات الوصول، وقيم تجربتك بعد الانتهاء. 
+                                تجربة سلسة من البداية للنهاية.
+                            </p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>تتبع حي</li>
+                                    <li>إشعارات فورية</li>
+                                    <li>تقييم الخدمة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div class="demo-video">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <div class="video-thumbnail">
+                            <img src="assets/images/video-thumbnail.jpg" alt="فيديو شرح URoute" loading="lazy">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="video-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h4>شاهد كيف يعمل URoute</h4>
+                        <p>دقيقتان فقط لفهم النظام بالكامل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universities Section -->
+    <section class="universities" id="universities">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">شركاؤنا</div>
+                <h2 class="section-title">نعمل مع أهم <span class="gradient-text">الجامعات المصرية</span></h2>
+                <p class="section-description">
+                    شراكات استراتيجية مع أكبر الجامعات لتقديم أفضل خدمة للطلاب
+                </p>
+            </div>
+
+            <div class="universities-slider">
+                <div class="swiper" id="universitiesSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- جامعة الدلتا التكنولوجية -->
+                        <div class="swiper-slide">
+                            <div class="university-card">
+                                <div class="university-logo">
+                                    <img src="delta%20technological%20university.jpeg" alt="جامعة الدلتا التكنولوجية" loading="lazy">
+                                    <div class="logo-badge">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="university-content">
+                                    <h3 class="university-name">جامعة الدلتا التكنولوجية</h3>
+                                    <p class="university-description">
+                                        جامعة تكنولوجية حديثة متخصصة في التعليم التطبيقي والتكنولوجيا
+                                    </p>
+                                    <div class="university-stats">
+                                        <div class="stat">
+                                            <i class="fas fa-users"></i>
+                                            <span>5,200+ طالب</span>
+                                        </div>
+                                        <div class="stat">
+                                            <i class="fas fa-route"></i>
+                                            <span>22 مساراً</span>
+                                        </div>
+                                    </div>
+                                    <a href="universities.html#delta-technological" class="btn btn-outline btn-sm">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        تفاصيل الشراكة
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div class="universities-cta">
+                <p>جامعتك غير موجودة؟</p>
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class="fas fa-handshake"></i>
+                    اقترح إضافة جامعتك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">باقاتنا</div>
+                <h2 class="section-title">خطط أسعار <span class="gradient-text">مناسبة للجميع</span></h2>
+                <p class="section-description">
+                    اختر الباقة التي تناسب احتياجاتك وميزانيتك
+                </p>
+            </div>
+
+            <!-- Pricing switcher removed - showing monthly prices only -->
+
+            <div class="pricing-cards">
+                <!-- Basic Plan -->
+                <div class="pricing-card basic">
+                    <div class="pricing-header">
+                        <div class="plan-badge">الأساسية</div>
+                        <h3 class="plan-name">للطلاب</h3>
+                        <div class="plan-price">
+                            <span class="currency">ج</span>
+                            <span class="amount">1440</span>
+                            <span class="period">/شهر</span>
+                        </div>
+                        <p class="plan-description">مثالية للطلاب ذوي الاحتياجات الأساسية</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 20 رحلة شهرياً</li>
+                            <li><i class="fas fa-check"></i> تتبع حي للرحلة</li>
+                            <li><i class="fas fa-check"></i> دعم فني أساسي</li>
+                            <li><i class="fas fa-check"></i> تقييم السائقين</li>
+                            <li><i class="fas fa-times"></i> حجز فوري</li>
+                            <li><i class="fas fa-times"></i> رحلات جماعية</li>
+                            <li><i class="fas fa-times"></i> تأمين متكامل</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="auth.html?type=register&plan=basic" class="btn btn-outline btn-block">
+                            ابدأ الآن
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card pro featured">
+                    <div class="pricing-header">
+                        <div class="plan-badge">الأكثر شيوعاً</div>
+                        <h3 class="plan-name">المتقدمة</h3>
+                        <div class="plan-price">
+                            <span class="currency">ج</span>
+                            <span class="amount">2400</span>
+                            <span class="period">/شهر</span>
+                        </div>
+                        <p class="plan-description">الأفضل للطلاب النشطين</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> رحلات غير محدودة</li>
+                            <li><i class="fas fa-check"></i> تتبع حي متقدم</li>
+                            <li><i class="fas fa-check"></i> دعم فني سريع</li>
+                            <li><i class="fas fa-check"></i> حجز فوري</li>
+                            <li><i class="fas fa-check"></i> رحلات جماعية</li>
+                            <li><i class="fas fa-check"></i> تأمين متكامل</li>
+                            <li><i class="fas fa-times"></i> رحلات خاصة</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="auth.html?type=register&plan=pro" class="btn btn-primary btn-block">
+                            اختر الباقة
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="pricing-card premium">
+                    <div class="pricing-header">
+                        <div class="plan-badge">المتميزة</div>
+                        <h3 class="plan-name">VIP</h3>
+                        <div class="plan-price">
+                            <span class="currency">ج</span>
+                            <span class="amount">3840</span>
+                            <span class="period">/شهر</span>
+                        </div>
+                        <p class="plan-description">تجربة نقل متميزة</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> رحلات غير محدودة</li>
+                            <li><i class="fas fa-check"></i> تتبع حي فوري</li>
+                            <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                            <li><i class="fas fa-check"></i> حجز فوري</li>
+                            <li><i class="fas fa-check"></i> رحلات جماعية</li>
+                            <li><i class="fas fa-check"></i> تأمين متكامل</li>
+                            <li><i class="fas fa-check"></i> رحلات خاصة</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="auth.html?type=register&plan=premium" class="btn btn-outline btn-block">
+                            ابدأ المميزات
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pricing-notice">
+                <p>
+                    <i class="fas fa-info-circle"></i>
+                    جميع الباقات تشمل ضمان استرداد الأموال خلال 14 يوماً
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">آراء العملاء</div>
+                <h2 class="section-title">ماذا يقول <span class="gradient-text">طلابنا</span> عنا؟</h2>
+                <p class="section-description">
+                    انضم إلى آلاف الطلاب الذين اختبروا راحة البال مع URoute
+                </p>
+            </div>
+
+            <div class="testimonials-slider">
+                <div class="swiper" id="testimonialsSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Testimonial 1 -->
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-header">
+                                    <div class="user-avatar">
+                                        <img src="assets/images/testimonials/student-1.jpg" alt="محمد أحمد" loading="lazy">
+                                        <div class="verified-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="user-info">
+                                        <h4 class="user-name">محمد أحمد</h4>
+                                        <p class="user-role">طالب هندسة - جامعة القاهرة</p>
+                                        <div class="user-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>5.0</span>
+                                        </div>
+                                    </div>
+                                    <div class="quote-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>
+                                        "URoute غيرت حياتي الجامعية تماماً! كنت أضيع ساعتين يومياً في المواصلات، 
+                                        الآن أوفر هذا الوقت للدراسة والأنشطة. النظام سهل الاستخدام والسائقون محترفون."
+                                    </p>
+                                </div>
+                                <div class="testimonial-footer">
+                                    <div class="trip-info">
+                                        <span><i class="fas fa-map-marker-alt"></i> مدينة نصر ← الجامعة</span>
+                                        <span><i class="fas fa-clock"></i> 6 أشهر من الاستخدام</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-header">
+                                    <div class="user-avatar">
+                                        <img src="assets/images/testimonials/student-2.jpg" alt="سارة محمود" loading="lazy">
+                                        <div class="verified-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="user-info">
+                                        <h4 class="user-name">سارة محمود</h4>
+                                        <p class="user-role">طبية - جامعة عين شمس</p>
+                                        <div class="user-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <span>4.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="quote-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>
+                                        "كطالبة طب، وقت المحاضرات ثمين جداً. مع URoute لم أتأخر على محاضرة واحدة 
+                                        منذ بداية السنة. الأمان والراحة لا يقدران بثمن!"
+                                    </p>
+                                </div>
+                                <div class="testimonial-footer">
+                                    <div class="trip-info">
+                                        <span><i class="fas fa-map-marker-alt"></i> المعادي ← الجامعة</span>
+                                        <span><i class="fas fa-clock"></i> 8 أشهر من الاستخدام</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-header">
+                                    <div class="user-avatar">
+                                        <img src="assets/images/testimonials/driver-1.jpg" alt="أحمد علي" loading="lazy">
+                                        <div class="verified-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="user-info">
+                                        <h4 class="user-name">أحمد علي</h4>
+                                        <p class="user-role">سائق - URoute</p>
+                                        <div class="user-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>5.0</span>
+                                        </div>
+                                    </div>
+                                    <div class="quote-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>
+                                        "مع URoute، عملي أصبح منظم ومدروس. الطلاب محترمون والدفع منتظم. 
+                                        النظام ساعدني في زيادة دخلي بنسبة 40% مع تقليل وقت العمل."
+                                    </p>
+                                </div>
+                                <div class="testimonial-footer">
+                                    <div class="trip-info">
+                                        <span><i class="fas fa-car"></i> 150+ رحلة منجزة</span>
+                                        <span><i class="fas fa-award"></i> سائق الشهر ×3</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-header">
+                                    <div class="user-avatar">
+                                        <img src="assets/images/testimonials/parent-1.jpg" alt="علي محمد" loading="lazy">
+                                        <div class="verified-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="user-info">
+                                        <h4 class="user-name">علي محمد</h4>
+                                        <p class="user-role">ولي أمر طالب</p>
+                                        <div class="user-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>5.0</span>
+                                        </div>
+                                    </div>
+                                    <div class="quote-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>
+                                        "كمربي، سلامة ابني هي أولويتي. مع URoute يمكنني تتبع رحلته لحظة بلحظة 
+                                        والتواصل مع السائق مباشرة. تطمئن قلوب الأهل!"
+                                    </p>
+                                </div>
+                                <div class="testimonial-footer">
+                                    <div class="trip-info">
+                                        <span><i class="fas fa-user-graduate"></i> تتبع 2 أبناء</span>
+                                        <span><i class="fas fa-clock"></i> مستخدم منذ 2023</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div class="testimonials-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="4.9">0</div>
+                        <div class="stat-label">تقييم التطبيق</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="15000">0</div>
+                        <div class="stat-label">تقييم إيجابي</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="98">0</div>
+                        <div class="stat-label">% توصية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download App Section -->
+    <section class="download-app" id="download">
+        <div class="container">
+            <div class="download-content">
+                <div class="download-text">
+                    <div class="section-badge">تطبيق الهاتف</div>
+                    <h2 class="section-title">حمّل تطبيق <span class="gradient-text">URoute</span> الآن</h2>
+                    <p class="section-description">
+                        احصل على تجربة كاملة مع تطبيقنا المميز. جميع المميزات بين يديك أينما كنت.
+                    </p>
+
+                    <div class="app-features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <h4>حجز سريع</h4>
+                                <p>احجز رحلتك في أقل من 30 ثانية</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <div>
+                                <h4>تتبع حي</h4>
+                                <p>شاهد موقع سيارتك على الخريطة</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bell"></i>
+                            <div>
+                                <h4>إشعارات فورية</h4>
+                                <p>كن على اطلاع بجميع تحديثات الرحلة</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>أمان متكامل</h4>
+                                <p>مشاركة الرحلة والتواصل المباشر</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="#" class="store-btn apple-store">
+                            <i class="fab fa-apple"></i>
+                            <div class="store-text">
+                                <span>حمّله من</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="store-btn google-play">
+                            <i class="fab fa-google-play"></i>
+                            <div class="store-text">
+                                <span>حمّله من</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="qr-code">
+                        <div class="qr-container">
+                            <img src="assets/images/qr-code.png" alt="QR Code" loading="lazy">
+                        </div>
+                        <p>امسح الكود لتحميل التطبيق</p>
+                    </div>
+                </div>
+
+                <div class="download-visual">
+                    <div class="phone-showcase">
+                        <div class="phone phone-1">
+                            <div class="phone-screen">
+                                <img src="assets/images/app-screens/home.png" alt="شاشة التطبيق الرئيسية" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="phone phone-2">
+                            <div class="phone-screen">
+                                <img src="assets/images/app-screens/booking.png" alt="شاشة الحجز" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="phone phone-3">
+                            <div class="phone-screen">
+                                <img src="assets/images/app-screens/tracking.png" alt="شاشة التتبع" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">الأسئلة الشائعة</div>
+                <h2 class="section-title">أسئلة <span class="gradient-text">متكررة</span></h2>
+                <p class="section-description">
+                    كل ما تريد معرفته عن نظام URoute
+                </p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-tabs">
+                    <button class="faq-tab active" data-category="general">عامة</button>
+                    <button class="faq-tab" data-category="students">للطلاب</button>
+                    <button class="faq-tab" data-category="drivers">للسائقين</button>
+                    <button class="faq-tab" data-category="safety">الأمان</button>
+                </div>
+
+                <div class="faq-content">
+                    <div class="faq-category active" id="general">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>كيف يعمل نظام URoute؟</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    URoute هو نظام نقل ذكي يربط الطلاب بالسائقين الموثوقين. 
+                                    الطالب يحجز رحلة من التطبيق، والسائق المتاح في المنطقة يستقبل الطلب. 
+                                    يمكن للطالب تتبع الرحلة حياً ومشاركة موقعه مع الأهل.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>ما هي تكلفة الخدمة؟</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    الأسعار تبدأ من 15 جنيهاً للرحلة وتختلف حسب المسافة والوقت. 
+                                    لدينا باقات شهرية تبدأ من 150 جنيهاً شهرياً مع خصم يصل إلى 70% 
+                                    مقارنة بالمواصلات التقليدية.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>هل الخدمة متاحة في جميع المدن؟</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    حالياً الخدمة متاحة في القاهرة الكبرى والجيزة والإسكندرية وأسيوط والمنصورة. 
+                                    نعمل على التوسع ليشمل جميع محافظات مصر خلال العام المقبل.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-category" id="students">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>كيف أسجل كطالب؟</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    يمكنك التسجيل عبر الموقع أو التطبيق بإدخال بياناتك الأساسية 
+                                    ورفع صورة كارنيه الجامعة والبطاقة الشخصية. عملية التحقق 
+                                    تستغرق 24 ساعة عمل كحد أقصى.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>كيف يمكنني الدفع؟</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    نقدم عدة وسائل دفع: الدفع النقدي للسائق، الدفع الإلكتروني 
+                                    عبر فوري ومدى وحسابات البنوك، والدفع مسبقاً عبر الباقات الشهرية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-cta">
+                <p>لم تجد إجابتك؟</p>
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i>
+                    تواصل مع فريق الدعم
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2 class="cta-title">جاهز لبدء رحلتك مع <span class="gradient-text">URoute</span>؟</h2>
+                    <p class="cta-description">
+                        انضم إلى مجتمعنا المتنامي من الطلاب والسائقين الموثوقين. 
+                        ابدأ رحلتك اليوم نحو تنقل جامعي أفضل وأكثر أماناً.
+                    </p>
+                    
+                    <div class="cta-stats">
+                        <div class="stat">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <span>+15,000</span>
+                                <small>طالب مسجل</small>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <span>+4,200</span>
+                                <small>سائق موثوق</small>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <span>4.9/5</span>
+                                <small>تقييم التطبيق</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-actions">
+                    <a href="auth.html?type=register&role=student" class="btn btn-primary btn-xl">
+                        <i class="fas fa-user-graduate"></i>
+                        سجل كطالب مجاناً
+                    </a>
+                    <a href="auth.html?type=register&role=driver" class="btn btn-secondary btn-xl">
+                        <i class="fas fa-car"></i>
+                        انضم كسائق
+                    </a>
+                    <a href="booking.html" class="btn btn-outline btn-xl">
+                        <i class="fas fa-calendar-check"></i>
+                        احجز رحلة تجريبية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Company Info -->
+                    <div class="footer-column">
+                        <div class="footer-logo">
+                            <a href="index.html" class="logo">
+                                <div class="logo-icon">
+                                    <i class="fas fa-route"></i>
+                                </div>
+                                <div class="logo-text">
+                                    <div class="logo-main">URoute</div>
+                                    <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                                </div>
+                            </a>
+                        </div>
+                        <p class="footer-description">
+                            منصة نقل طلابي ذكية تهدف إلى حل مشكلة التنقل اليومي للطلاب الجامعيين 
+                            من خلال تكنولوجيا مبتكرة وخدمة موثوقة. نحن نؤمن بأن التعليم يبدأ برحلة آمنة.
+                        </p>
+                        <div class="footer-newsletter">
+                            <h4>اشترك في نشرتنا</h4>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="بريدك الإلكتروني" required>
+                                <button type="submit">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">روابط سريعة</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="booking.html"><i class="fas fa-chevron-left"></i> احجز رحلة</a></li>
+                            <li><a href="track.html"><i class="fas fa-chevron-left"></i> تتبع الرحلة</a></li>
+                            <li><a href="universities.html"><i class="fas fa-chevron-left"></i> الجامعات</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> عن URoute</a></li>
+                            <li><a href="team.html"><i class="fas fa-chevron-left"></i> فريقنا</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Legal -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">معلومات قانونية</h3>
+                        <ul class="footer-links">
+                            <li><a href="privacy.html"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+                            <li><a href="terms.html"><i class="fas fa-chevron-left"></i> شروط الاستخدام</a></li>
+                            <li><a href="cookies.html"><i class="fas fa-chevron-left"></i> سياسة الكوكيز</a></li>
+                            <li><a href="refund.html"><i class="fas fa-chevron-left"></i> سياسة الاسترجاع</a></li>
+                            <li><a href="sitemap.html"><i class="fas fa-chevron-left"></i> خريطة الموقع</a></li>
+                            <li><a href="accessibility.html"><i class="fas fa-chevron-left"></i> إمكانية الوصول</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">تواصل معنا</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <span>البريد الإلكتروني</span>
+                                    <a href="mailto:support@uroute.app">support@uroute.app</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <span>الهاتف</span>
+                                    <a href="tel:+201000000000">+20 100 000 0000</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <span>العنوان</span>
+                                    <span>مدينة نصر، القاهرة، مصر</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <span>ساعات العمل</span>
+                                    <span>24/7 - على مدار الساعة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="social-links">
+                        <a href="#" class="social-link social-facebook" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+
+                    <div class="footer-copyright">
+                        <p>&copy; 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+                        <p>رقم السجل التجاري: 123456789 | الرقم الضريبي: 987654321</p>
+                    </div>
+
+                    <div class="footer-payment">
+                        <span>وسائل الدفع المدعومة:</span>
+                        <div class="payment-methods">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                            <i class="fab fa-cc-apple-pay"></i>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comments"></i>
+            <span class="notification-badge">3</span>
+        </button>
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <h4>الدعم الفني</h4>
+                        <p>متصل الآن</p>
+                    </div>
+                </div>
+                <button class="chat-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages">
+                <!-- سيتم تعبئته بالجافاسكريبت -->
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="اكتب رسالتك هنا...">
+                <button type="button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="js/chat-ai.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js');
+            });
+        }
+    </script>
+
+    <!-- Analytics -->
+    <script>
+        // Google Analytics Simulation
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-XXXXX-Y');
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>سياسة الاسترجاع - URoute</title>
+    <meta name="description" content="سياسة الاسترجاع والإلغاء لخدمات URoute">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .legal-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-3xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .legal-section h3 {
+            color: var(--dark-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .legal-section ul, .legal-section ol {
+            margin: var(--space-lg) 0;
+            padding-right: var(--space-2xl);
+            color: var(--gray-color);
+            line-height: 1.8;
+        }
+        
+        .legal-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section strong {
+            color: var(--dark-color);
+            font-weight: var(--font-bold);
+        }
+        
+        .update-date {
+            text-align: center;
+            color: var(--gray-color);
+            font-size: var(--font-sm);
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--light-dark);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-undo-alt"></i> سياسة الاسترجاع</h1>
+            <p>الشروط والأحكام الخاصة بإلغاء الحجوزات واسترجاع المبالغ</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>نظرة عامة</h2>
+                    <p>تهدف سياسة الاسترجاع هذه إلى توضيح الحقوق والمسؤوليات المتعلقة بإلغاء الحجوزات واسترجاع المبالغ المدفوعة في منصة URoute. نحن ملتزمون بتوفير تجربة عادلة وشفافة لجميع المستخدمين.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>إلغاء الحجز من قبل الطالب</h2>
+                    
+                    <h3>قبل 24 ساعة من موعد الرحلة</h3>
+                    <ul>
+                        <li>يمكن إلغاء الحجز بدون رسوم</li>
+                        <li>سيتم استرجاع 100% من المبلغ المدفوع</li>
+                        <li>سيتم إرجاع المبلغ خلال 5-7 أيام عمل إلى نفس طريقة الدفع</li>
+                        <li>يمكن إلغاء الحجز من خلال تطبيق URoute أو الاتصال بدعم العملاء</li>
+                    </ul>
+
+                    <h3>خلال 24 ساعة من موعد الرحلة</h3>
+                    <ul>
+                        <li>يمكن إلغاء الحجز ولكن مع تطبيق رسوم إلغاء</li>
+                        <li>سيتم خصم 20% من المبلغ كرسوم إلغاء</li>
+                        <li>سيتم استرجاع 80% من المبلغ المدفوع</li>
+                        <li>سيتم إرجاع المبلغ خلال 5-7 أيام عمل</li>
+                    </ul>
+
+                    <h3>بعد بدء الرحلة</h3>
+                    <ul>
+                        <li>لا يمكن إلغاء الحجز بعد بدء الرحلة</li>
+                        <li>لا يتم استرجاع المبلغ إلا في حالات خاصة (راجع قسم الحالات الاستثنائية)</li>
+                    </ul>
+
+                    <h3>عدم الحضور (No-Show)</h3>
+                    <ul>
+                        <li>إذا لم يحضر الطالب في الوقت المحدد ولم يلغِ الحجز، لن يتم استرجاع المبلغ</li>
+                        <li>يمكن للطالب الاتصال بدعم العملاء لتسوية الحالة</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>إلغاء الحجز من قبل السائق</h2>
+                    
+                    <h3>قبل موعد الرحلة</h3>
+                    <ul>
+                        <li>إذا ألغى السائق الحجز، سيتم استرجاع 100% من المبلغ للطالب</li>
+                        <li>سيتم إرجاع المبلغ فوراً (خلال 24-48 ساعة)</li>
+                        <li>سيتم إشعار الطالب فوراً وإتاحة خيارات بديلة</li>
+                        <li>قد يتم تطبيق عقوبات على السائق حسب سياسة المنصة</li>
+                    </ul>
+
+                    <h3>عدم وصول السائق</h3>
+                    <ul>
+                        <li>إذا لم يصل السائق في الوقت المحدد، سيتم استرجاع 100% من المبلغ</li>
+                        <li>سيتم إشعار الطالب فوراً</li>
+                        <li>سيتم البحث عن سائق بديل إذا كان متاحاً</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الحالات الاستثنائية للاسترجاع الكامل</h2>
+                    <p>في الحالات التالية، يتم استرجاع 100% من المبلغ بغض النظر عن توقيت الإلغاء:</p>
+                    <ul>
+                        <li><strong>حالات الطوارئ الطبية:</strong> مع تقديم تقرير طبي معتمد</li>
+                        <li><strong>الظروف الجوية القاسية:</strong> التي تمنع السفر بشكل آمن</li>
+                        <li><strong>إلغاء من قبل السائق:</strong> لأي سبب كان</li>
+                        <li><strong>مشاكل تقنية في المنصة:</strong> التي تمنع إتمام الحجز بشكل صحيح</li>
+                        <li><strong>أخطاء في التسعير:</strong> نتيجة خطأ تقني</li>
+                        <li><strong>حالات الطوارئ القسرية:</strong> (حوادث، كوارث طبيعية، إلخ)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>طرق الاسترجاع</h2>
+                    
+                    <h3>البطاقات الائتمانية/الخصم</h3>
+                    <ul>
+                        <li>سيتم إرجاع المبلغ إلى نفس البطاقة المستخدمة في الدفع</li>
+                        <li>المدة: 5-7 أيام عمل</li>
+                        <li>قد يستغرق ظهور المبلغ في كشف الحساب وقتاً إضافياً حسب البنك</li>
+                    </ul>
+
+                    <h3>المحفظة الإلكترونية</h3>
+                    <ul>
+                        <li>سيتم إرجاع المبلغ إلى المحفظة المستخدمة</li>
+                        <li>المدة: 3-5 أيام عمل</li>
+                    </ul>
+
+                    <h3>النقد (Cash)</h3>
+                    <ul>
+                        <li>إذا تم الدفع نقداً، سيتم التحويل إلى المحفظة الإلكترونية أو البطاقة</li>
+                        <li>سيتم التواصل مع الطالب لتحديد طريقة الاسترجاع المفضلة</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>رسوم الخدمة والاسترجاع</h2>
+                    <ul>
+                        <li>رسوم خدمة URoute غير قابلة للاسترجاع</li>
+                        <li>رسوم الإلغاء (20%) تُخصم فقط عند الإلغاء خلال 24 ساعة</li>
+                        <li>لا توجد رسوم إضافية على عملية الاسترجاع</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>إعادة الحجز</h2>
+                    <p>بدلاً من الاسترجاع، يمكنك إعادة جدولة رحلتك:</p>
+                    <ul>
+                        <li>يمكن إعادة الحجز مجاناً قبل 24 ساعة من الموعد الأصلي</li>
+                        <li>يمكن إعادة الحجز مع دفع فرق السعر (إن وجد)</li>
+                        <li>يجب إعادة الحجز خلال 30 يوماً من الإلغاء الأصلي</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>النزاعات والاستفسارات</h2>
+                    <p>إذا كان لديك أي استفسار أو نزاع بخصوص الاسترجاع:</p>
+                    <ul>
+                        <li>اتصل بدعم العملاء على: +20 100 000 0000</li>
+                        <li>أرسل بريد إلكتروني إلى: support@uroute.app</li>
+                        <li>استخدم نظام التذاكر في التطبيق</li>
+                        <li>سنقوم بالرد خلال 24-48 ساعة</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاسترجاع للاشتراكات والخطط</h2>
+                    <p>بالنسبة للخطط الشهرية أو الاشتراكات:</p>
+                    <ul>
+                        <li>يمكنك إلغاء الاشتراك في أي وقت</li>
+                        <li>سيتم الاستمرار في الخدمة حتى نهاية الفترة المدفوعة</li>
+                        <li>لا يتم استرجاع المبلغ المدفوع للفترة الحالية</li>
+                        <li>سيتم إيقاف التجديد التلقائي</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التغييرات على السياسة</h2>
+                    <p>نحتفظ بالحق في تحديث سياسة الاسترجاع هذه. سيتم إشعارك بأي تغييرات جوهرية. ننصحك بمراجعة هذه الصفحة بانتظام.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاتصال بنا</h2>
+                    <p>للمزيد من المعلومات أو المساعدة:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> refunds@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>ساعات العمل:</strong> 24/7</li>
+                        <li><strong>العنوان:</strong> القاهرة، مصر</li>
+                    </ul>
+                </div>
+
+                <div class="update-date">
+                    <p><strong>آخر تحديث:</strong> يناير 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

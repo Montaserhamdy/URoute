@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>URoute Pro | تتبع الرحلة</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    
+    <!-- Leaflet Routing Machine -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/track.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html" class="nav-active">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus">
+                            <!-- سيتم تعبئته بالجافاسكريبت -->
+                        </div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="tracking-page">
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+            
+            <!-- Map Controls -->
+            <div class="map-overlay">
+                <div class="map-control" id="locateMe" title="موقعي الحالي">
+                    <i class="fas fa-location-crosshairs"></i>
+                </div>
+                <div class="map-control" id="zoomIn" title="تكبير">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="map-control" id="zoomOut" title="تصغير">
+                    <i class="fas fa-minus"></i>
+                </div>
+                <div class="map-control" id="fullscreen" title="ملء الشاشة">
+                    <i class="fas fa-expand"></i>
+                </div>
+                <div class="map-control" id="themeToggle" title="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+            
+            <!-- Trip Progress Bar -->
+            <div class="trip-progress">
+                <div class="progress-header">
+                    <h3>تقدم الرحلة</h3>
+                    <div class="progress-percentage">65%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-stats">
+                    <div>المسافة المتبقية: <span id="remainingDistance">8.5 كم</span></div>
+                    <div>الوقت المتوقع: <span id="remainingTime">22 دقيقة</span></div>
+                    <div>سرعة السيارة: <span id="currentSpeed">45 كم/س</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tracking Panel -->
+        <div class="tracking-panel" id="trackingPanel">
+            
+            <!-- Panel Header -->
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fas fa-satellite-dish"></i>
+                    <h2>تتبع الرحلة</h2>
+                </div>
+                <div class="booking-id">رقم الحجز: <span id="bookingNumber">RT202400123</span></div>
+            </div>
+            
+            <!-- Trip Information -->
+            <div class="trip-info">
+                <div class="trip-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="elapsedTime">23 دقيقة</div>
+                        <div class="stat-label">الوقت المنقضي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="traveledDistance">12.5 كم</div>
+                        <div class="stat-label">المسافة المقطوعة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="estimatedArrival">07:52</div>
+                        <div class="stat-label">وقت الوصول المتوقع</div>
+                    </div>
+                </div>
+                
+                <div class="route-info">
+                    <div class="route-line">
+                        <div class="route-point">
+                            <div class="point-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="point-details">
+                                <h4 id="startLocation">مدينة نصر</h4>
+                                <div class="point-time" id="startTime">07:30 ص</div>
+                            </div>
+                        </div>
+                        <div class="route-distance">
+                            <i class="fas fa-route"></i>
+                            <span id="totalDistance">21 كم</span>
+                        </div>
+                    </div>
+                    
+                    <div class="route-line">
+                        <div class="route-point">
+                            <div class="point-icon end">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <div class="point-details">
+                                <h4 id="endLocation">جامعة القاهرة</h4>
+                                <div class="point-time" id="endTime">08:15 ص</div>
+                            </div>
+                        </div>
+                        <div class="route-duration">
+                            <i class="fas fa-clock"></i>
+                            <span id="totalDuration">45 دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Driver Information -->
+            <div class="driver-info">
+                <h3 style="margin-bottom: var(--space-md);">معلومات السائق</h3>
+                <div class="driver-card">
+                    <div class="driver-avatar" id="driverAvatar">م</div>
+                    <div class="driver-details">
+                        <div class="driver-name" id="driverName">محمد أحمد</div>
+                        <div class="driver-rating">
+                            <i class="fas fa-star"></i>
+                            <span id="driverRating">4.9</span>
+                            <span style="color: var(--text-secondary); font-size: 0.875rem;">
+                                (1250+ رحلة)
+                            </span>
+                        </div>
+                        <div class="driver-phone">
+                            <i class="fas fa-phone"></i>
+                            <span id="driverPhone">01001234567</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="callDriver">
+                        <i class="fas fa-phone-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tracking Controls -->
+            <div class="tracking-controls">
+                <div class="control-buttons">
+                    <button class="btn btn-primary" id="shareTrip">
+                        <i class="fas fa-share-alt"></i>
+                        مشاركة الرحلة
+                    </button>
+                    <button class="btn btn-secondary" id="sendMessage">
+                        <i class="fas fa-comment"></i>
+                        إرسال رسالة
+                    </button>
+                    <button class="btn btn-secondary" id="sosButton">
+                        <i class="fas fa-bell"></i>
+                        إشعار SOS
+                    </button>
+                    <button class="btn btn-danger" id="cancelTrip">
+                        <i class="fas fa-times"></i>
+                        إلغاء الرحلة
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Live Updates -->
+            <div class="live-updates">
+                <div class="updates-title">
+                    <h3>التحديثات الحيّة</h3>
+                    <div class="live-badge">مباشر</div>
+                </div>
+                <div class="updates-list" id="updatesList">
+                    <!-- Updates will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- SOS Modal -->
+    <div class="modal" id="sosModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: var(--space-lg); color: var(--danger);">
+                <i class="fas fa-exclamation-triangle"></i>
+                طلب مساعدة طارئة
+            </h3>
+            <p style="margin-bottom: var(--space-lg);">
+                سيتم إرسال إشعار SOS إلى مركز الدعم وأقرب نقطة شرطة. 
+                هل أنت متأكد من طلب المساعدة؟
+            </p>
+            <div style="display: flex; gap: var(--space-md);">
+                <button class="btn btn-danger" id="confirmSOS" style="flex: 1;">
+                    <i class="fas fa-bell"></i>
+                    نعم، أرسل طلب المساعدة
+                </button>
+                <button class="btn btn-secondary" id="cancelSOS" style="flex: 1;">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cancel Trip Modal -->
+    <div class="modal" id="cancelModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: var(--space-lg); color: var(--warning);">
+                <i class="fas fa-times-circle"></i>
+                إلغاء الرحلة
+            </h3>
+            <p style="margin-bottom: var(--space-md);">
+                سبب الإلغاء:
+            </p>
+            <select class="form-control" id="cancelReason" style="margin-bottom: var(--space-lg); width: 100%; padding: var(--space-md); border: 2px solid var(--border-light); border-radius: var(--radius-lg);">
+                <option value="">اختر سبب الإلغاء</option>
+                <option value="delay">تأخر السائق</option>
+                <option value="emergency">طوارئ شخصية</option>
+                <option value="change_plans">تغيير في الخطط</option>
+                <option value="other">سبب آخر</option>
+            </select>
+            <div id="otherReason" style="display: none; margin-bottom: var(--space-lg);">
+                <textarea id="otherReasonText" placeholder="اكتب السبب..." style="width: 100%; padding: var(--space-md); border: 2px solid var(--border-light); border-radius: var(--radius-lg); font-family: inherit;"></textarea>
+            </div>
+            <div style="display: flex; gap: var(--space-md);">
+                <button class="btn btn-danger" id="confirmCancel" style="flex: 1;">
+                    <i class="fas fa-times"></i>
+                    تأكيد الإلغاء
+                </button>
+                <button class="btn btn-secondary" id="closeCancel" style="flex: 1;">
+                    رجوع
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3 style="margin-bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-md);">
+                <i class="fas fa-comment" style="color: var(--primary);"></i>
+                محادثة مع السائق
+            </h3>
+            <div style="margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-lg);">
+                <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm);">
+                    <div class="driver-avatar" id="chatDriverAvatar" style="width: 40px; height: 40px; font-size: 1rem;">م</div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-primary);" id="chatDriverName">محمد أحمد</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                            <i class="fas fa-circle" style="color: var(--success); font-size: 0.5rem; margin-left: 4px;"></i>
+                            متصل الآن
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="chatMessages" style="max-height: 300px; overflow-y: auto; margin-bottom: var(--space-md); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-lg); min-height: 200px; display: flex; flex-direction: column; gap: var(--space-sm);">
+                <div style="text-align: center; color: var(--text-secondary); padding: var(--space-lg);">
+                    <i class="fas fa-comments" style="font-size: 2rem; margin-bottom: var(--space-sm); display: block; opacity: 0.5;"></i>
+                    <p>ابدأ المحادثة مع السائق</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: var(--space-sm);">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="اكتب رسالتك هنا..." 
+                    class="form-control" 
+                    style="flex: 1; padding: var(--space-md); border: 2px solid var(--border-light); border-radius: var(--radius-lg); font-family: inherit;"
+                >
+                <button class="btn btn-primary" id="sendChatMessage" style="padding: var(--space-md) var(--space-lg);">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <button class="btn btn-secondary" id="openWhatsApp" style="padding: var(--space-md);" title="فتح WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+            <button class="btn btn-secondary" id="closeChat" style="margin-top: var(--space-md); width: 100%;">
+                <i class="fas fa-times"></i>
+                إغلاق
+            </button>
+        </div>
+    </div>
+    
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: var(--space-lg);">
+                <i class="fas fa-share-alt"></i>
+                مشاركة الرحلة
+            </h3>
+            <p style="margin-bottom: var(--space-lg);">
+                شارك موقع الرحلة الحي مع أصدقائك:
+            </p>
+            <div class="share-options" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-bottom: var(--space-lg);">
+                <button class="share-btn" data-platform="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    واتساب
+                </button>
+                <button class="share-btn" data-platform="telegram">
+                    <i class="fab fa-telegram"></i>
+                    تيليجرام
+                </button>
+                <button class="share-btn" data-platform="sms">
+                    <i class="fas fa-sms"></i>
+                    رسالة
+                </button>
+                <button class="share-btn" data-platform="link">
+                    <i class="fas fa-link"></i>
+                    رابط
+                </button>
+            </div>
+            <div id="shareLink" style="display: none; margin-bottom: var(--space-lg);">
+                <div style="display: flex; gap: var(--space-sm);">
+                    <input type="text" id="linkInput" readonly style="flex: 1; padding: var(--space-md); border: 2px solid var(--border-light); border-radius: var(--radius-lg);">
+                    <button class="btn btn-secondary" id="copyLink">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="btn btn-secondary w-full" id="closeShare">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="js/track.js"></script>
+    <script>
+        // Initialize mobile menu (same as index.html)
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navWrapper = document.querySelector('.nav-wrapper');
+        const navLinks = document.querySelectorAll('.nav-menu a, .dropdown > a');
+
+        if (mobileMenuBtn && navWrapper) {
+            // Toggle mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navWrapper.classList.toggle('active');
+                document.body.style.overflow = navWrapper.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!navWrapper.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                    mobileMenuBtn.classList.remove('active');
+                    navWrapper.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close mobile menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    mobileMenuBtn.classList.remove('active');
+                    navWrapper.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Handle dropdown toggle
+                    if (link.parentElement.classList.contains('dropdown')) {
+                        e.preventDefault();
+                        link.parentElement.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Handle dropdowns in mobile
+            const dropdowns = document.querySelectorAll('.dropdown > a');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        const parent = this.parentElement;
+                        parent.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Fallback check
+        window.addEventListener('load', () => {
+            if (typeof window.trackSystem === 'undefined') {
+                console.error('[URoute] Track system failed to load');
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; background: #ef4444; color: white; padding: 16px; text-align: center; z-index: 10000;';
+                errorDiv.textContent = 'حدث خطأ في تحميل النظام. يرجى تحديث الصفحة.';
+                document.body.appendChild(errorDiv);
+            }
+        });
+    </script>
+    
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

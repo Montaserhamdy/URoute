@@ -1,0 +1,14 @@
+{
+  "name": "uniroute-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "UniRoute static website (auth + dashboards).",
+  "scripts": {
+    "dev": "http-server . -p 5173 -c-1",
+    "serve": "http-server . -p 5173 -c-1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+

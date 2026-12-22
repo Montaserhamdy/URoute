@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>سياسة الخصوصية - URoute</title>
+    <meta name="description" content="سياسة الخصوصية لموقع URoute - النظام الذكي للرحلات الجامعية">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .legal-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-3xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .legal-section h3 {
+            color: var(--dark-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .legal-section ul, .legal-section ol {
+            margin: var(--space-lg) 0;
+            padding-right: var(--space-2xl);
+            color: var(--gray-color);
+            line-height: 1.8;
+        }
+        
+        .legal-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section strong {
+            color: var(--dark-color);
+            font-weight: var(--font-bold);
+        }
+        
+        .update-date {
+            text-align: center;
+            color: var(--gray-color);
+            font-size: var(--font-sm);
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--light-dark);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-shield-alt"></i> سياسة الخصوصية</h1>
+            <p>نحن ملتزمون بحماية خصوصيتك ومعلوماتك الشخصية</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>مقدمة</h2>
+                    <p>نحن في URoute ندرك أهمية حماية خصوصيتك. تشرح سياسة الخصوصية هذه كيف نقوم بجمع المعلومات الشخصية واستخدامها وحمايتها عندما تستخدم منصة URoute للنقل الجامعي الذكي.</p>
+                    <p>باستخدام خدماتنا، فإنك توافق على ممارسات جمع واستخدام المعلومات المذكورة في هذه السياسة. إذا كنت لا توافق على هذه السياسة، يرجى عدم استخدام خدماتنا.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>المعلومات التي نجمعها</h2>
+                    <h3>معلومات الحساب</h3>
+                    <ul>
+                        <li><strong>البيانات الشخصية:</strong> الاسم الكامل، البريد الإلكتروني، رقم الهاتف، تاريخ الميلاد</li>
+                        <li><strong>معلومات الهوية:</strong> رقم الهوية الوطنية أو رقم جواز السفر (للسائقين)</li>
+                        <li><strong>معلومات الجامعة:</strong> اسم الجامعة، الكلية، التخصص (للطلاب)</li>
+                        <li><strong>معلومات المركبة:</strong> نوع المركبة، رقم اللوحة، رخصة القيادة (للسائقين)</li>
+                    </ul>
+
+                    <h3>معلومات الاستخدام</h3>
+                    <ul>
+                        <li>سجل الرحلات المنجزة والمحجوزة</li>
+                        <li>نقاط الانطلاق والوصول</li>
+                        <li>أوقات الرحلات والمواعيد</li>
+                        <li>تقييمات الرحلات والتعليقات</li>
+                        <li>المعاملات المالية وسجل الدفع</li>
+                    </ul>
+
+                    <h3>معلومات الجهاز والتقنية</h3>
+                    <ul>
+                        <li>عنوان IP وموقع الجهاز</li>
+                        <li>نوع المتصفح ونظام التشغيل</li>
+                        <li>معرف الجهاز الفريد</li>
+                        <li>ملفات تعريف الارتباط (Cookies)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>كيف نستخدم المعلومات</h2>
+                    <ul>
+                        <li><strong>تقديم الخدمات:</strong> معالجة الحجوزات، تنسيق الرحلات، وتسهيل التواصل بين الطلاب والسائقين</li>
+                        <li><strong>التحقق والسلامة:</strong> التحقق من هويات المستخدمين وضمان سلامة الرحلات</li>
+                        <li><strong>تحسين الخدمة:</strong> تحليل البيانات لتحسين تجربة المستخدم وتطوير الميزات الجديدة</li>
+                        <li><strong>الاتصال:</strong> إرسال إشعارات حول الرحلات والتحديثات والإعلانات المهمة</li>
+                        <li><strong>الأمان:</strong> منع الاحتيال والأنشطة المشبوهة وحماية المستخدمين</li>
+                        <li><strong>الامتثال القانوني:</strong> الالتزام بالقوانين واللوائح المحلية</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>مشاركة المعلومات</h2>
+                    <p>نحن لا نبيع معلوماتك الشخصية لأطراف ثالثة. قد نشارك المعلومات في الحالات التالية:</p>
+                    <ul>
+                        <li><strong>السائقين والطلاب:</strong> مشاركة المعلومات اللازمة لتنسيق الرحلات (مثل اسم السائق، رقم الهاتف، موقع الالتقاء)</li>
+                        <li><strong>مزودي الخدمة:</strong> الشركات التي تساعدنا في تشغيل خدماتنا (مثل معالجة المدفوعات، الاستضافة السحابية)</li>
+                        <li><strong>السلطات القانونية:</strong> عند الالتزام بطلب قانوني أو حماية حقوقنا أو سلامة المستخدمين</li>
+                        <li><strong>الشركات الشريكة:</strong> الجامعات الشريكة لأغراض التحقق والتحليلات (بموافقتك)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>أمان المعلومات</h2>
+                    <p>نتخذ تدابير أمنية صارمة لحماية معلوماتك:</p>
+                    <ul>
+                        <li>تشفير البيانات الحساسة أثناء النقل والتخزين</li>
+                        <li>استخدام جدران الحماية وأنظمة كشف التسلل</li>
+                        <li>الوصول المحدود إلى المعلومات الشخصية فقط للموظفين المخولين</li>
+                        <li>المراجعات الأمنية الدورية والاختبارات</li>
+                        <li>نسخ احتياطي منتظم للبيانات</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>حقوقك</h2>
+                    <p>لديك الحقوق التالية فيما يتعلق بمعلوماتك الشخصية:</p>
+                    <ul>
+                        <li><strong>الوصول:</strong> طلب نسخة من المعلومات الشخصية التي نحتفظ بها</li>
+                        <li><strong>التصحيح:</strong> تحديث أو تصحيح معلوماتك غير الدقيقة</li>
+                        <li><strong>الحذف:</strong> طلب حذف معلوماتك الشخصية (مع مراعاة الالتزامات القانونية)</li>
+                        <li><strong>الاعتراض:</strong> الاعتراض على معالجة معلوماتك لأغراض معينة</li>
+                        <li><strong>قابلية النقل:</strong> الحصول على معلوماتك في شكل منظم</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>ملفات تعريف الارتباط (Cookies)</h2>
+                    <p>نستخدم ملفات تعريف الارتباط لتحسين تجربتك. لمزيد من التفاصيل، يرجى مراجعة <a href="cookie-policy.html">سياسة الكوكيز</a>.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التغييرات على السياسة</h2>
+                    <p>قد نحدث سياسة الخصوصية هذه من وقت لآخر. سنقوم بإشعارك بأي تغييرات جوهرية عبر البريد الإلكتروني أو إشعار على المنصة. استمرار استخدامك لخدماتنا بعد التغييرات يعني موافقتك على السياسة المحدثة.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاتصال بنا</h2>
+                    <p>إذا كان لديك أي أسئلة أو مخاوف بشأن سياسة الخصوصية هذه، يرجى الاتصال بنا:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> privacy@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>العنوان:</strong> القاهرة، مصر</li>
+                    </ul>
+                </div>
+
+                <div class="update-date">
+                    <p><strong>آخر تحديث:</strong> يناير 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

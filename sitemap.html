@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>خريطة الموقع - URoute</title>
+    <meta name="description" content="خريطة الموقع الكاملة لمنصة URoute - جميع الصفحات والروابط">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .sitemap-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .sitemap-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .sitemap-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .sitemap-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .sitemap-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-3xl);
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .sitemap-section {
+            background: white;
+            padding: var(--space-3xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .sitemap-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-2xl);
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .sitemap-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sitemap-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .sitemap-section a {
+            color: var(--gray-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+        
+        .sitemap-section a:hover {
+            color: var(--primary-color);
+            background: var(--primary-lighter);
+            transform: translateX(-5px);
+        }
+        
+        .sitemap-section a i {
+            color: var(--primary-color);
+            font-size: var(--font-sm);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="sitemap-hero">
+        <div class="container">
+            <h1><i class="fas fa-sitemap"></i> خريطة الموقع</h1>
+            <p>استكشف جميع صفحات وروابط منصة URoute</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="sitemap-page">
+        <div class="container">
+            <div class="sitemap-content">
+                <div class="sitemap-grid">
+                    <!-- الصفحات الرئيسية -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-home"></i> الصفحات الرئيسية</h2>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الصفحة الرئيسية</a></li>
+                            <li><a href="booking.html"><i class="fas fa-chevron-left"></i> احجز رحلة</a></li>
+                            <li><a href="track.html"><i class="fas fa-chevron-left"></i> تتبع الرحلة</a></li>
+                            <li><a href="Universities.html"><i class="fas fa-chevron-left"></i> الجامعات الشريكة</a></li>
+                            <li><a href="auth.html"><i class="fas fa-chevron-left"></i> تسجيل الدخول / إنشاء حساب</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- معلومات عن URoute -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-info-circle"></i> معلومات عن URoute</h2>
+                        <ul>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> عن URoute</a></li>
+                            <li><a href="team.html"><i class="fas fa-chevron-left"></i> فريقنا</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                            <li><a href="faq.html"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- المعلومات القانونية -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-gavel"></i> المعلومات القانونية</h2>
+                        <ul>
+                            <li><a href="privacy.html"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+                            <li><a href="terms.html"><i class="fas fa-chevron-left"></i> شروط الاستخدام</a></li>
+                            <li><a href="cookie-policy.html"><i class="fas fa-chevron-left"></i> سياسة الكوكيز</a></li>
+                            <li><a href="return-policy.html"><i class="fas fa-chevron-left"></i> سياسة الاسترجاع</a></li>
+                            <li><a href="accessibility.html"><i class="fas fa-chevron-left"></i> إمكانية الوصول</a></li>
+                            <li><a href="sitemap.html"><i class="fas fa-chevron-left"></i> خريطة الموقع</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- الحساب والخدمات -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-user-circle"></i> الحساب والخدمات</h2>
+                        <ul>
+                            <li><a href="auth.html?type=login"><i class="fas fa-chevron-left"></i> تسجيل الدخول</a></li>
+                            <li><a href="auth.html?type=register"><i class="fas fa-chevron-left"></i> إنشاء حساب جديد</a></li>
+                            <li><a href="auth.html?type=register&role=student"><i class="fas fa-chevron-left"></i> سجل كطالب</a></li>
+                            <li><a href="auth.html?type=register&role=driver"><i class="fas fa-chevron-left"></i> انضم كسائق</a></li>
+                            <li><a href="dashboard.html"><i class="fas fa-chevron-left"></i> لوحة التحكم</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- الخدمات -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-concierge-bell"></i> الخدمات</h2>
+                        <ul>
+                            <li><a href="booking.html"><i class="fas fa-chevron-left"></i> حجز رحلة</a></li>
+                            <li><a href="track.html"><i class="fas fa-chevron-left"></i> تتبع الرحلة الحية</a></li>
+                            <li><a href="Universities.html"><i class="fas fa-chevron-left"></i> الجامعات المتاحة</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الخطط والأسعار</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> البرامج الخاصة</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- المساعدة والدعم -->
+                    <div class="sitemap-section">
+                        <h2><i class="fas fa-headset"></i> المساعدة والدعم</h2>
+                        <ul>
+                            <li><a href="faq.html"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المقالات والدروس</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> مركز المساعدة</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الدعم الفني</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

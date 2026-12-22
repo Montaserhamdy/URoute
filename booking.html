@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="description" content="نظام حجز رحلات ذكي ومتطور للطلاب الجامعيين">
+    
+    <!-- Primary Meta Tags -->
+    <title>احجز رحلة - URoute | نظام الحجز الذكي للرحلات الجامعية</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://uroute.com/booking.html">
+    <meta property="og:title" content="احجز رحلة - URoute Pro | نظام الحجز الذكي للرحلات الجامعية">
+    <meta property="og:description" content="احجز رحلتك الجامعية بكل سهولة وأمان مع نظامنا المتطور">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Booking Page Specific CSS -->
+    <style>
+        /* ===== Booking Page Specific Styles ===== */
+        
+        /* Suggestions Dropdown */
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: var(--bg-white);
+            border: 2px solid var(--border-light);
+            border-top: none;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: var(--z-dropdown);
+            display: none;
+            box-shadow: var(--shadow-lg);
+            margin-top: -2px;
+        }
+        
+        .suggestions-dropdown.active {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: var(--space-md) var(--space-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .suggestion-item:hover {
+            background: var(--primary-lighter);
+            color: var(--primary-color);
+        }
+        
+        /* Form Row */
+        .form-row {
+            display: grid;
+            gap: var(--space-lg);
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: none !important;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal);
+        }
+        
+        .loading-overlay:not(.hidden) {
+            display: flex !important;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Feature Tags */
+        .feature-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary-lighter);
+            color: var(--primary-color);
+            border-radius: var(--radius-full);
+            font-size: var(--font-xs);
+            font-weight: var(--font-semibold);
+            margin: var(--space-xs);
+        }
+        
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-lighter);
+        }
+        
+        .payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .payment-option input[type="radio"]:checked + span {
+            color: var(--primary-color);
+            font-weight: var(--font-bold);
+        }
+        
+        /* Booking Summary */
+        .booking-summary {
+            background: var(--light-color);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Dropdown Menu */
+        .user-dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + var(--space-sm));
+            left: 0;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            min-width: 200px;
+            padding: var(--space-sm);
+            display: none;
+            z-index: var(--z-dropdown);
+        }
+        
+        .user-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        
+        .dropdown-item:hover {
+            background: var(--primary-lighter);
+            color: var(--primary-color);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: var(--space-sm) 0;
+        }
+        
+        /* Hero Section for Booking */
+        .hero-section {
+            padding-top: 100px;
+            padding-bottom: var(--space-lg);
+            background: var(--gradient-light);
+        }
+        
+        /* Main Booking Layout */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+        
+        /* Map Container */
+        .map-container {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 600px;
+            background: var(--light-color);
+            min-height: 600px;
+        }
+        
+        #map {
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 600px !important;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Ensure Leaflet map tiles load */
+        .leaflet-container {
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 600px !important;
+            background: #e5e5e5 !important;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .leaflet-tile-container img {
+            max-width: none !important;
+        }
+        
+        /* Fix for map not showing */
+        #map.leaflet-container {
+            height: 600px !important;
+        }
+        
+        .map-controls {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            z-index: 1000;
+        }
+        
+        .map-controls .btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--bg-white);
+            box-shadow: var(--shadow-md);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .map-controls .btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Search Form Sidebar */
+        .search-form-sidebar {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+        
+        .search-form-sidebar .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .search-form-sidebar .form-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            font-weight: var(--font-semibold);
+            color: var(--text-primary);
+        }
+        
+        .search-form-sidebar .form-label i {
+            color: var(--primary-color);
+            font-size: var(--font-lg);
+        }
+        
+        .search-form-sidebar .form-control {
+            width: 100%;
+            padding: var(--space-md);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: var(--font-base);
+            transition: all var(--transition-base);
+        }
+        
+        .search-form-sidebar .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-lighter);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        .form-actions .btn {
+            flex: 1;
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            font-weight: var(--font-semibold);
+        }
+        
+        /* Results Section - Compact */
+        .results-section {
+            margin-top: var(--space-2xl);
+        }
+        
+        .results-header {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .routes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-lg);
+        }
+        
+        .route-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            border: 1px solid var(--border-light);
+        }
+        
+        .route-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        /* Search Form Card */
+        .search-form {
+            margin-top: 0;
+        }
+        
+        /* Route Meta */
+        .route-meta {
+            margin-top: var(--space-lg);
+        }
+        
+        .route-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        /* Flex Utilities */
+        .flex-1 {
+            flex: 1;
+        }
+        
+        /* Toast Improvements */
+        .toast-icon {
+            font-size: var(--font-xl);
+        }
+        
+        .toast-content {
+            flex: 1;
+        }
+        
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+        
+        .toast-close:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Modal Improvements */
+        .modal-header {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: var(--space-lg);
+        }
+        
+        .modal-body {
+            padding: var(--space-lg) 0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .booking-layout {
+                grid-template-columns: 1fr 350px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            
+            .search-form-sidebar {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+            
+            .map-container {
+                height: 500px;
+            }
+            
+            #map {
+                min-height: 500px;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+        
+        /* Ensure mobile sidebar appears from left */
+        @media (max-width: 992px) {
+            .nav-wrapper {
+                position: fixed !important;
+                top: 0 !important;
+                left: -100% !important;
+                right: auto !important;
+                width: 300px !important;
+                height: 100vh !important;
+                background: white !important;
+                flex-direction: column !important;
+                padding: var(--space-4xl) var(--space-xl) !important;
+                transition: left var(--transition-base) !important;
+                box-shadow: var(--shadow-xl) !important;
+                overflow-y: auto !important;
+                z-index: 999 !important;
+            }
+            
+            .nav-wrapper.active {
+                left: 0 !important;
+                right: auto !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding-top: 100px;
+                padding-bottom: var(--space-lg);
+            }
+            
+            .routes-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .route-details {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .filters-container {
+                justify-content: center;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+            
+            #map {
+                min-height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .search-form-sidebar {
+                padding: var(--space-lg) !important;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay" style="display: none !important;">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">النظام الذكي للرحلات الجامعية</div>
+                    </div>
+                </a>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html" class="nav-active">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus">
+                            <!-- سيتم تعبئته بالجافاسكريبت -->
+                        </div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="booking-page">
+        <!-- Hero Section -->
+        <section class="hero-section section">
+        <div class="container">
+                <div class="hero-content text-center mb-2xl">
+                    <h1 class="animate__animated animate__fadeInDown">احجز رحلتك الجامعية بكل سهولة</h1>
+                    <p class="animate__animated animate__fadeInUp animate__delay-1s">
+                        نظام حجوزات متطور يربطك بأفضل السائقين وأسرع الطرق
+                    </p>
+                </div>
+                
+                <!-- Booking Steps -->
+                <div class="steps-container animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">حدد وجهتك</div>
+                            <div class="step-description">اختر نقطة الانطلاق والوصول</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">اختر الرحلة</div>
+                            <div class="step-description">اختر من بين أفضل الرحلات</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">تأكيد الحجز</div>
+                            <div class="step-description">ادفع وأحصل على تأكيد فوري</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Booking Layout -->
+                <div class="booking-layout">
+                    <!-- Map Section -->
+                    <div class="map-container">
+                        <div id="map"></div>
+                        
+                        <div class="map-controls">
+                            <button class="btn btn-sm" id="locateBtn" title="موقعي الحالي">
+                                <i class="fas fa-location-crosshairs"></i>
+                            </button>
+                            <button class="btn btn-sm" id="clearMapBtn" title="مسح الخريطة">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="btn btn-sm" id="zoomInBtn" title="تكبير">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="btn btn-sm" id="zoomOutBtn" title="تصغير">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Form Sidebar -->
+                    <div class="search-form-sidebar">
+                        <h3 class="mb-lg" style="color: var(--primary-color); font-size: var(--font-xl);">
+                            <i class="fas fa-search"></i> ابحث عن رحلة
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>من أين؟</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="fromLocation" 
+                                   placeholder="أدخل موقع الانطلاق"
+                                   autocomplete="off">
+                            <div class="suggestions-dropdown" id="fromSuggestions"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-flag-checkered"></i>
+                                <span>إلى أين؟</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="toLocation" 
+                                   placeholder="أدخل موقع الوصول"
+                                   autocomplete="off">
+                            <div class="suggestions-dropdown" id="toSuggestions"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>التاريخ</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control" 
+                                   id="tripDate"
+                                   min="">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-clock"></i>
+                                <span>الوقت</span>
+                            </label>
+                            <select class="form-control form-select" id="tripTime">
+                                <option value="">أي وقت</option>
+                                <option value="morning">الصباح (6 ص - 12 م)</option>
+                                <option value="afternoon">الظهر (12 م - 5 م)</option>
+                                <option value="evening">المساء (5 م - 10 م)</option>
+                                <option value="night">الليل (10 م - 6 ص)</option>
+                            </select>
+            </div>
+            
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-users"></i>
+                                <span>عدد الركاب</span>
+                            </label>
+                            <select class="form-control form-select" id="passengers">
+                                <option value="1">1 راكب</option>
+                                <option value="2">2 ركاب</option>
+                                <option value="3">3 ركاب</option>
+                                <option value="4">4 ركاب</option>
+                            </select>
+                </div>
+                
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>التفضيلات</span>
+                            </label>
+                            <select class="form-control form-select" id="preferences">
+                                <option value="">لا تفضيلات</option>
+                                <option value="female">سائق أنثى</option>
+                                <option value="ac">تكييف</option>
+                                <option value="wifi">واي فاي</option>
+                            </select>
+                </div>
+                
+                        <div class="form-actions">
+                            <button class="btn btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i>
+                                بحث
+                            </button>
+                            <button class="btn btn-outline" onclick="resetSearch()">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                </div>
+            </div>
+        </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header flex justify-between items-center mb-lg">
+                <h3>تأكيد الحجز</h3>
+                <button class="btn btn-sm" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Booking details will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="js/booking.js"></script>
+    
+    <!-- Initialize -->
+    <script>
+        // Hide loading overlay immediately on page load
+        (function() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+                overlay.classList.add('hidden');
+            }
+        })();
+        
+        // Initialize mobile menu (same as index.html)
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navWrapper = document.querySelector('.nav-wrapper');
+            const navLinks = document.querySelectorAll('.nav-menu a, .dropdown > a');
+
+            if (!mobileMenuBtn || !navWrapper) return;
+
+            // Remove any existing event listeners by cloning
+            const newMobileMenuBtn = mobileMenuBtn.cloneNode(true);
+            mobileMenuBtn.parentNode.replaceChild(newMobileMenuBtn, mobileMenuBtn);
+
+            // Toggle mobile menu
+            newMobileMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                navWrapper.classList.toggle('active');
+                document.body.style.overflow = navWrapper.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!navWrapper.contains(event.target) && !newMobileMenuBtn.contains(event.target)) {
+                    newMobileMenuBtn.classList.remove('active');
+                    navWrapper.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close mobile menu when clicking a link (but not dropdown links)
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Don't close menu if clicking on dropdown link
+                    if (!link.parentElement.classList.contains('dropdown')) {
+                        newMobileMenuBtn.classList.remove('active');
+                        navWrapper.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+
+            // Handle dropdowns in mobile
+            const mobileDropdowns = document.querySelectorAll('.dropdown > a');
+            mobileDropdowns.forEach(dropdown => {
+                dropdown.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const parent = this.parentElement;
+                        parent.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Initialize mobile menu when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMobileMenu);
+        } else {
+            initMobileMenu();
+        }
+
+        // Handle dropdown menu on desktop (click to toggle)
+        function initDropdownMenu() {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                const dropdownLink = dropdown.querySelector('a');
+                const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+                
+                if (dropdownLink && dropdownMenu) {
+                    // Remove any existing event listeners by cloning
+                    const newDropdownLink = dropdownLink.cloneNode(true);
+                    dropdownLink.parentNode.replaceChild(newDropdownLink, dropdownLink);
+                    
+                    // On desktop, toggle on click
+                    newDropdownLink.addEventListener('click', function(e) {
+                        if (window.innerWidth > 992) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            // Close other dropdowns
+                            dropdowns.forEach(otherDropdown => {
+                                if (otherDropdown !== dropdown) {
+                                    otherDropdown.classList.remove('active');
+                                }
+                            });
+                            // Toggle current dropdown
+                            dropdown.classList.toggle('active');
+                        }
+                    });
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth > 992) {
+                    dropdowns.forEach(dropdown => {
+                        if (!dropdown.contains(e.target)) {
+                            dropdown.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Initialize dropdown menu
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDropdownMenu);
+        } else {
+            initDropdownMenu();
+        }
+        
+        // Handle header scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+        
+        // Backup: Hide loading overlay after page fully loads
+        window.addEventListener('load', function() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+                overlay.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

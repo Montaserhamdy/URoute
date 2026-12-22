@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>إمكانية الوصول - URoute</title>
+    <meta name="description" content="التزام URoute بجعل منصته متاحة للجميع">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .legal-section h2 {
+            color: var(--primary-color);
+            font-size: var(--font-3xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .legal-section h3 {
+            color: var(--dark-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .legal-section ul, .legal-section ol {
+            margin: var(--space-lg) 0;
+            padding-right: var(--space-2xl);
+            color: var(--gray-color);
+            line-height: 1.8;
+        }
+        
+        .legal-section li {
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-section strong {
+            color: var(--dark-color);
+            font-weight: var(--font-bold);
+        }
+        
+        .update-date {
+            text-align: center;
+            color: var(--gray-color);
+            font-size: var(--font-sm);
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--light-dark);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-universal-access"></i> إمكانية الوصول</h1>
+            <p>التزامنا بجعل URoute متاحاً للجميع</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>التزامنا</h2>
+                    <p>نحن في URoute ملتزمون بجعل منصتنا متاحة ومستخدمة بسهولة من قبل جميع الأشخاص، بمن فيهم ذوو الإعاقات. نسعى جاهدين لضمان أن موقعنا الإلكتروني وتطبيقنا متوافقان مع معايير إمكانية الوصول العالمية.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>معايير إمكانية الوصول</h2>
+                    <p>نعمل على الامتثال لمبادئ إمكانية الوصول إلى محتوى الويب (WCAG) 2.1 على المستوى AA. تشمل هذه المعايير:</p>
+                    <ul>
+                        <li><strong>القابلية للإدراك:</strong> تقديم المعلومات بطريقة يمكن للمستخدمين إدراكها</li>
+                        <li><strong>القابلية للتشغيل:</strong> ضمان أن عناصر الواجهة قابلة للتشغيل</li>
+                        <li><strong>القابلية للفهم:</strong> جعل المعلومات والواجهة سهلة الفهم</li>
+                        <li><strong>المتانة:</strong> ضمان التوافق مع التقنيات المساعدة</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الميزات المطبقة</h2>
+                    
+                    <h3>الإمكانيات البصرية</h3>
+                    <ul>
+                        <li>نصوص بديلة (Alt text) لجميع الصور</li>
+                        <li>نسبة تباين ألوان كافية للنصوص والخلفيات</li>
+                        <li>إمكانية تكبير النصوص حتى 200% دون فقدان الوظائف</li>
+                        <li>دعم وضع التباين العالي (High Contrast)</li>
+                        <li>إمكانية التنقل باستخدام لوحة المفاتيح فقط</li>
+                    </ul>
+
+                    <h3>الإمكانيات السمعية</h3>
+                    <ul>
+                        <li>نصوص بديلة للصوتيات والفيديو</li>
+                        <li>تحكم في تشغيل الوسائط (إيقاف/تشغيل)</li>
+                        <li>تنبيهات مرئية بالإضافة إلى الصوتية</li>
+                    </ul>
+
+                    <h3>الإمكانيات الحركية</h3>
+                    <ul>
+                        <li>إمكانية الوصول إلى جميع الوظائف بلوحة المفاتيح</li>
+                        <li>أزرار كبيرة بما فيه الكفاية وسهلة النقر</li>
+                        <li>مساحات كافية بين العناصر القابلة للنقر</li>
+                        <li>دعم التنقل عبر الأسهم والتبويب</li>
+                    </ul>
+
+                    <h3>الإمكانيات المعرفية</h3>
+                    <ul>
+                        <li>واجهة بسيطة وواضحة</li>
+                        <li>لغة واضحة ومباشرة</li>
+                        <li>رسائل خطأ واضحة وقابلة للفهم</li>
+                        <li>إرشادات واضحة في النماذج</li>
+                        <li>مؤقتات قابلة للتعديل أو الإلغاء</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التقنيات المساعدة المدعومة</h2>
+                    <p>نعمل على ضمان التوافق مع:</p>
+                    <ul>
+                        <li><strong>قارئات الشاشة:</strong> NVDA, JAWS, VoiceOver, TalkBack</li>
+                        <li><strong>لوحات المفاتيح البديلة:</strong> لوحات المفاتيح المكبرة، المفاتيح الوظيفية</li>
+                        <li><strong>أدوات التحكم الصوتي:</strong> Dragon, Windows Speech Recognition</li>
+                        <li><strong>مكبرات الشاشة:</strong> ZoomText, Magnifier</li>
+                        <li><strong>أدوات التحكم بالعين:</strong> Eye tracking devices</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التحسينات المستمرة</h2>
+                    <p>نقوم بمراجعة وتحسين إمكانية الوصول بشكل مستمر:</p>
+                    <ul>
+                        <li>اختبارات دورية مع مستخدمين ذوي إعاقات</li>
+                        <li>مراجعات منتظمة للامتثال للمعايير</li>
+                        <li>تحديثات مستمرة بناءً على الملاحظات</li>
+                        <li>تدريب فريق العمل على أفضل ممارسات إمكانية الوصول</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الصعوبات المعروفة</h2>
+                    <p>نعمل بنشاط على معالجة المناطق التالية:</p>
+                    <ul>
+                        <li>بعض النماذج القديمة قد تحتاج إلى تحسينات إضافية</li>
+                        <li>بعض الصور القديمة قد تحتاج إلى نصوص بديلة أفضل</li>
+                        <li>بعض مقاطع الفيديو قد تحتاج إلى ترجمات</li>
+                    </ul>
+                    <p>نحن ملتزمون بإصلاح هذه المشاكل في التحديثات القادمة.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>كيفية الإبلاغ عن مشاكل</h2>
+                    <p>إذا واجهت أي صعوبة في الوصول إلى أي جزء من موقعنا أو تطبيقنا، يرجى إبلاغنا:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> accessibility@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>نموذج الاتصال:</strong> <a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                    <p>نقدر ملاحظاتك وسنعمل على معالجتها في أقرب وقت ممكن.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الإشعارات البديلة</h2>
+                    <p>إذا كنت بحاجة إلى معلومات من موقعنا في شكل بديل، يمكننا توفير:</p>
+                    <ul>
+                        <li>مستندات PDF قابلة للوصول</li>
+                        <li>نسخ نصية كبيرة</li>
+                        <li>معلومات عبر الهاتف</li>
+                        <li>ترتيبات خاصة حسب احتياجاتك</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التوافق مع المتصفحات</h2>
+                    <p>نوصي باستخدام أحدث إصدارات المتصفحات للحصول على أفضل تجربة:</p>
+                    <ul>
+                        <li>Google Chrome (الأحدث)</li>
+                        <li>Mozilla Firefox (الأحدث)</li>
+                        <li>Microsoft Edge (الأحدث)</li>
+                        <li>Safari (الأحدث)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الالتزام القانوني</h2>
+                    <p>نحن ملتزمون بالامتثال لجميع القوانين المحلية والدولية المتعلقة بإمكانية الوصول، بما في ذلك قانون الأمريكيين ذوي الإعاقات (ADA) ومبادئ إمكانية الوصول إلى محتوى الويب (WCAG).</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>التحديثات</h2>
+                    <p>قد نحدث هذه الصفحة من وقت لآخر لتعكس التحسينات والتحديثات التي نجريها. ننصحك بمراجعة هذه الصفحة بانتظام.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>الاتصال بنا</h2>
+                    <p>للمزيد من المعلومات أو المساعدة المتعلقة بإمكانية الوصول:</p>
+                    <ul>
+                        <li><strong>البريد الإلكتروني:</strong> accessibility@uroute.app</li>
+                        <li><strong>الهاتف:</strong> +20 100 000 0000</li>
+                        <li><strong>ساعات العمل:</strong> 24/7</li>
+                        <li><strong>العنوان:</strong> القاهرة، مصر</li>
+                    </ul>
+                </div>
+
+                <div class="update-date">
+                    <p><strong>آخر تحديث:</strong> يناير 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

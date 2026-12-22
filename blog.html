@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>المدونة - URoute</title>
+    <meta name="description" content="مقالات ومحتوى عن نظام URoute والنقل الجامعي الذكي">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .blog-posts {
+            display: grid;
+            gap: var(--space-4xl);
+        }
+        
+        .blog-post {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .blog-post-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: var(--space-3xl);
+            color: white;
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta span {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-sm);
+            opacity: 0.9;
+        }
+        
+        .blog-post-header h2 {
+            color: white;
+            font-size: var(--font-3xl);
+            margin: 0;
+            line-height: 1.4;
+        }
+        
+        .blog-post-content {
+            padding: var(--space-3xl);
+        }
+        
+        .blog-post-content p {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+            font-size: var(--font-base);
+        }
+        
+        .blog-post-content h3 {
+            color: var(--primary-color);
+            font-size: var(--font-xl);
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .blog-post-content ul {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-lg) 0;
+        }
+        
+        .blog-post-content ul li {
+            color: var(--gray-color);
+            margin-bottom: var(--space-md);
+            padding-right: var(--space-xl);
+            position: relative;
+            line-height: 1.8;
+        }
+        
+        .blog-post-content ul li::before {
+            content: '\f00c';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            color: var(--success-color);
+            font-size: var(--font-base);
+        }
+        
+        .blog-post-footer {
+            padding: var(--space-xl) var(--space-3xl);
+            background: var(--light-color);
+            border-top: 2px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+        
+        .blog-tags {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        
+        .blog-tag {
+            background: var(--primary-lighter);
+            color: var(--primary-color);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: var(--font-sm);
+            font-weight: var(--font-medium);
+        }
+        
+        @media (max-width: 768px) {
+            .legal-content {
+                padding: 0 var(--space-md);
+            }
+            
+            .blog-post-header,
+            .blog-post-content {
+                padding: var(--space-2xl);
+            }
+            
+            .blog-post-header h2 {
+                font-size: var(--font-2xl);
+            }
+            
+            .blog-post-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-active">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html" class="nav-active"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-newspaper"></i> المدونة</h1>
+            <p>مقالات ومحتوى مفيد عن النقل الجامعي والتكنولوجيا الحديثة</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="blog-posts">
+                    <!-- Blog Post 1 -->
+                    <article class="blog-post">
+                        <div class="blog-post-header">
+                            <div class="blog-post-meta">
+                                <span><i class="fas fa-calendar"></i> 15 يناير 2024</span>
+                                <span><i class="fas fa-user"></i> فريق URoute</span>
+                                <span><i class="fas fa-clock"></i> 5 دقائق قراءة</span>
+                            </div>
+                            <h2>URoute: ثورة في عالم النقل الجامعي الذكي</h2>
+                        </div>
+                        <div class="blog-post-content">
+                            <p>
+                                في عصر التكنولوجيا الحديثة، أصبح الطلاب في حاجة ماسة لحلول ذكية لتحدي التنقل اليومي 
+                                بين المنزل والجامعة. هذا هو المكان الذي يلعب فيه URoute دوراً محورياً في تحويل تجربة 
+                                النقل الجامعي إلى شيء أبسط وأكثر أماناً وموثوقية.
+                            </p>
+                            
+                            <h3>ما هو URoute؟</h3>
+                            <p>
+                                URoute هو نظام نقل ذكي مصمم خصيصاً لطلاب الجامعات في مصر. نحن نربط الطلاب بالسائقين 
+                                الموثوقين والمركبات الآمنة، مما يوفر تجربة نقل مريحة واقتصادية. من خلال تطبيق سهل 
+                                الاستخدام ومنصة ويب متقدمة، يمكن للطلاب حجز رحلاتهم في بضع ثوانٍ فقط.
+                            </p>
+                            
+                            <h3>المميزات الرئيسية</h3>
+                            <ul>
+                                <li>حجز سريع وآمن للرحلات الجامعية</li>
+                                <li>تتبع مباشر للرحلة في الوقت الفعلي</li>
+                                <li>أسعار تنافسية مع خصومات تصل إلى 70%</li>
+                                <li>سائقون موثوقون ومركبات آمنة ومفحوصة</li>
+                                <li>نظام تقييم ومراجعة لضمان الجودة</li>
+                                <li>مشاركة الموقع المباشر مع العائلة</li>
+                            </ul>
+                            
+                            <h3>رؤيتنا للمستقبل</h3>
+                            <p>
+                                نسعى في URoute إلى تغيير مفهوم النقل الجامعي في مصر والعالم العربي. نؤمن بأن كل طالب 
+                                يستحق وسيلة نقل آمنة وموثوقة ومريحة، تمكنه من التركيز على دراسته بدلاً من القلق بشأن 
+                                التنقل. من خلال التكنولوجيا المبتكرة والخدمة المتميزة، نعمل على بناء مجتمع من الطلاب 
+                                والسائقين يشاركون قيماً مشتركة من الأمان والموثوقية والجودة.
+                            </p>
+                            
+                            <p>
+                                انضم إلينا اليوم وكن جزءاً من هذه الثورة في عالم النقل الجامعي الذكي. مع URoute، 
+                                طريقك إلى الجامعة أصبح أسهل وأكثر أماناً من أي وقت مضى.
+                            </p>
+                        </div>
+                        <div class="blog-post-footer">
+                            <div class="blog-tags">
+                                <span class="blog-tag">النقل الذكي</span>
+                                <span class="blog-tag">الطلاب</span>
+                                <span class="blog-tag">التكنولوجيا</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 2 -->
+                    <article class="blog-post">
+                        <div class="blog-post-header">
+                            <div class="blog-post-meta">
+                                <span><i class="fas fa-calendar"></i> 10 يناير 2024</span>
+                                <span><i class="fas fa-user"></i> فريق URoute</span>
+                                <span><i class="fas fa-clock"></i> 6 دقائق قراءة</span>
+                            </div>
+                            <h2>كيف توفر URoute أكثر من 70% من تكاليف المواصلات</h2>
+                        </div>
+                        <div class="blog-post-content">
+                            <p>
+                                واحدة من أكبر التحديات التي يواجهها الطلاب الجامعيون هي تكلفة المواصلات اليومية. 
+                                بين النقل العام الذي قد يكون غير موثوق، وسيارات الأجرة الباهظة الثمن، والوسائل 
+                                الأخرى التي تستهلك جزءاً كبيراً من الميزانية الشهرية للطالب.
+                            </p>
+                            
+                            <h3>المشكلة التقليدية</h3>
+                            <p>
+                                في المتوسط، ينفق الطالب المصري ما بين 300 إلى 500 جنيه شهرياً على المواصلات فقط. 
+                                هذا الرقم قد يزيد بشكل كبير في المدن الكبيرة مثل القاهرة والإسكندرية. عندما نضيف 
+                                إلى ذلك عدم اليقين بشأن مواعيد وصول المواصلات العامة، والازدحام المروري، والقلق 
+                                بشأن الأمان، تصبح المشكلة أكثر تعقيداً.
+                            </p>
+                            
+                            <h3>حل URoute الاقتصادي</h3>
+                            <p>
+                                مع URoute، يمكن للطلاب توفير ما يصل إلى 70% من تكاليف المواصلات الشهرية. كيف؟ 
+                                من خلال نظام الباقات الذكية التي توفر خصومات كبيرة عند الحجز المسبق للرحلات. 
+                                بدلاً من دفع 20-30 جنيه لكل رحلة بشكل منفصل، يمكن للطلاب الاشتراك في باقات 
+                                شهرية تبدأ من 150 جنيه فقط.
+                            </p>
+                            
+                            <h3>مزايا النظام الاقتصادي</h3>
+                            <ul>
+                                <li>باقات شهرية بأسعار مخفضة تصل إلى 70% خصم</li>
+                                <li>إلغاء الرسوم الخفية والتكاليف الإضافية</li>
+                                <li>توفير الوقت والجهد في البحث عن وسائل نقل</li>
+                                <li>رحلات مضمونة ومواعيد ثابتة</li>
+                                <li>نظام نقاط ومكافآت للعملاء الدائمين</li>
+                            </ul>
+                            
+                            <h3>مثال عملي</h3>
+                            <p>
+                                لنفترض أن طالباً يسافر 20 يوم عمل في الشهر، ورحلة ذهاب وإياب يومياً. مع المواصلات 
+                                التقليدية، قد ينفق ما بين 800 إلى 1200 جنيه شهرياً. مع URoute والباقة الشهرية، 
+                                يمكنه توفير هذا المبلغ والدفع 200-300 جنيه فقط، مع ضمان الراحة والأمان والموثوقية.
+                            </p>
+                            
+                            <p>
+                                URoute ليس مجرد تطبيق نقل، بل هو استثمار ذكي في راحتك وأمانك وميزانيتك. 
+                                ابدأ رحلتك معنا اليوم ووفر أكثر من 70% من تكاليف المواصلات.
+                            </p>
+                        </div>
+                        <div class="blog-post-footer">
+                            <div class="blog-tags">
+                                <span class="blog-tag">التوفير</span>
+                                <span class="blog-tag">الاقتصاد</span>
+                                <span class="blog-tag">الباقات</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 3 -->
+                    <article class="blog-post">
+                        <div class="blog-post-header">
+                            <div class="blog-post-meta">
+                                <span><i class="fas fa-calendar"></i> 5 يناير 2024</span>
+                                <span><i class="fas fa-user"></i> فريق URoute</span>
+                                <span><i class="fas fa-clock"></i> 7 دقائق قراءة</span>
+                            </div>
+                            <h2>الأمان أولاً: كيف تضمن URoute سلامة طلاب الجامعات</h2>
+                        </div>
+                        <div class="blog-post-content">
+                            <p>
+                                عندما يتعلق الأمر بالنقل، خاصة للطلاب الشباب، يأتي الأمان في المقدمة دائماً. 
+                                في URoute، نضع سلامة الطلاب وأمانهم كأولوية قصوى في كل ما نقوم به. من التحقق 
+                                من السائقين إلى تتبع الرحلات المباشر، نضمن أن كل رحلة آمنة ومضمونة.
+                            </p>
+                            
+                            <h3>نظام التحقق الشامل</h3>
+                            <p>
+                                كل سائق في URoute يمر بعملية تحقق صارمة قبل قبوله في المنصة. نحن نتحقق من 
+                                رخصة القيادة، والسجل الجنائي، وحالة المركبة، والتأمين. كما نقوم بإجراء مقابلات 
+                                شخصية مع كل سائق للتأكد من أخلاقياته ومهنيته. فقط السائقون الذين يمرون بجميع 
+                                هذه الخطوات بنجاح يمكنهم العمل معنا.
+                            </p>
+                            
+                            <h3>التتبع المباشر والمشاركة</h3>
+                            <p>
+                                أحد أهم ميزات URoute هو نظام التتبع المباشر للرحلات. يمكن للطلاب رؤية موقع 
+                                سائقهم في الوقت الفعلي، ومشاركة رابط الرحلة مع عائلتهم أو أصدقائهم. هذا يضمن 
+                                أن هناك دائماً شخص يعرف مكان الطالب، مما يوفر طبقة إضافية من الأمان والطمأنينة.
+                            </p>
+                            
+                            <h3>نظام التقييم والمراجعة</h3>
+                            <p>
+                                بعد كل رحلة، يمكن للطلاب تقييم السائق والمركبة والخدمة بشكل عام. هذا النظام 
+                                يساعدنا في تحديد السائقين المتميزين ومكافأتهم، كما يساعدنا في تحديد أي مشاكل 
+                                والتعامل معها فوراً. السائقون الذين يحصلون على تقييمات منخفضة بشكل متكرر يتم 
+                                إيقافهم فوراً والتحقيق معهم.
+                            </p>
+                            
+                            <h3>زر الطوارئ</h3>
+                            <p>
+                                كل رحلة في URoute تحتوي على زر طوارئ يمكن للطالب الضغط عليه في أي وقت. عند 
+                                الضغط على زر الطوارئ، يتم إرسال تنبيه فوري لفريق الأمان لدينا، ويمكننا تتبع 
+                                موقع الرحلة مباشرة واتخاذ الإجراءات اللازمة. نحن نوصي أيضاً بالتواصل مع 
+                                الجهات الأمنية في حالة الطوارئ الحقيقية.
+                            </p>
+                            
+                            <h3>التأمين والضمان</h3>
+                            <ul>
+                                <li>جميع المركبات مؤمنة ومرخصة بشكل قانوني</li>
+                                <li>فحص دوري للمركبات لضمان السلامة</li>
+                                <li>تأمين شامل لكل رحلة</li>
+                                <li>دعم فني متاح على مدار الساعة</li>
+                                <li>سياسة إبلاغ واضحة وفعالة</li>
+                            </ul>
+                            
+                            <h3>التزامنا بالأمان</h3>
+                            <p>
+                                في URoute، نؤمن بأن الأمان ليس مجرد ميزة إضافية، بل هو أساس خدمتنا. نحن نعمل 
+                                باستمرار على تحسين أنظمتنا وتطوير تقنيات جديدة لضمان سلامة كل طالب يستخدم 
+                                منصتنا. رحلة آمنة تعني عائلة مطمئنة وطالب مرتاح يمكنه التركيز على دراسته.
+                            </p>
+                            
+                            <p>
+                                عندما تختار URoute، تختار الأمان والموثوقية والراحة. نحن هنا لضمان أن رحلتك 
+                                إلى الجامعة تكون آمنة ومريحة قدر الإمكان. سلامتك هي أولويتنا الأولى.
+                            </p>
+                        </div>
+                        <div class="blog-post-footer">
+                            <div class="blog-tags">
+                                <span class="blog-tag">الأمان</span>
+                                <span class="blog-tag">السلامة</span>
+                                <span class="blog-tag">الحماية</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4361ee">
+    <title>فريقنا - URoute</title>
+    <meta name="description" content="تعرف على فريق URoute - المطورين والمؤسسين وراء نظام النقل الذكي للرحلات الجامعية">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .legal-page {
+            padding: var(--space-4xl) 0;
+            background: var(--light-color);
+        }
+        
+        .legal-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .legal-hero h1 {
+            color: white;
+            font-size: var(--font-5xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legal-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-lg);
+        }
+        
+        .legal-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: var(--space-4xl);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--space-4xl);
+            margin-top: var(--space-2xl);
+        }
+        
+        .team-member-card {
+            background: var(--light-color);
+            padding: var(--space-3xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-lighter);
+        }
+        
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .member-avatar {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .member-info h2 {
+            color: var(--dark-color);
+            font-size: var(--font-2xl);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .member-info p.role {
+            color: var(--primary-color);
+            font-size: var(--font-lg);
+            font-weight: var(--font-semibold);
+            margin: 0;
+        }
+        
+        .member-description {
+            color: var(--gray-color);
+            line-height: 1.8;
+            margin-bottom: var(--space-xl);
+            font-size: var(--font-base);
+        }
+        
+        .member-contributions h3 {
+            color: var(--primary-color);
+            font-size: var(--font-xl);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--primary-lighter);
+        }
+        
+        .member-contributions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .member-contributions li {
+            color: var(--gray-color);
+            margin-bottom: var(--space-md);
+            position: relative;
+            padding-right: var(--space-xl);
+            line-height: 1.8;
+        }
+        
+        .member-contributions li::before {
+            content: '\f00c';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            color: var(--success-color);
+            font-size: var(--font-base);
+        }
+        
+        @media (max-width: 768px) {
+            .team-members {
+                grid-template-columns: 1fr;
+                gap: var(--space-3xl);
+            }
+            
+            .member-header {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--space-lg);
+            }
+            
+            .member-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+            
+            .member-info h2 {
+                font-size: var(--font-xl);
+            }
+            
+            .legal-content {
+                padding: var(--space-2xl);
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">URoute</div>
+                        <div class="logo-sub">طريقك الذكي إلى الجامعة</div>
+                    </div>
+                </a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الهاتف">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+
+                <div class="nav-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i> الرئيسية
+                        </a></li>
+                        <li><a href="booking.html">
+                            <i class="fas fa-calendar-check"></i> احجز رحلة
+                        </a></li>
+                        <li><a href="track.html">
+                            <i class="fas fa-map-marked-alt"></i> تتبع الرحلة
+                        </a></li>
+                        <li><a href="Universities.html">
+                            <i class="fas fa-university"></i> الجامعات
+                        </a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-active">
+                                <i class="fas fa-th-large"></i> المزيد
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html"><i class="fas fa-info-circle"></i> عن URoute</a></li>
+                                <li><a href="team.html" class="nav-active"><i class="fas fa-users"></i> فريقنا</a></li>
+                                <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                                <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                                <li><a href="blog.html"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="user-status" id="userStatus"></div>
+                        <div class="nav-cta">
+                            <a href="auth.html?type=login" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="auth.html?type=register" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> انضم إلينا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <div class="container">
+            <h1><i class="fas fa-users"></i> فريقنا</h1>
+            <p>تعرف على العقول المبدعة وراء نظام النقل الذكي للرحلات الجامعية</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-page">
+        <div class="container">
+            <div class="legal-content">
+                <div class="team-members">
+                    <!-- Member 1: Montaser Hamdy Mohamed Eid -->
+                    <div class="team-member-card">
+                        <div class="member-header">
+                            <div class="member-avatar">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="member-info">
+                                <h2>منتصر حمدي محمد عيد</h2>
+                                <p class="role">شريك في الفكرة ومطور الموقع والأنظمة</p>
+                            </div>
+                        </div>
+                        <p class="member-description">
+                            منتصر هو شريك في الفكرة والعقل التقني وراء URoute، حيث شارك في تطوير الفكرة 
+                            وتعديلها وتحسينها في جوانب كثيرة. قام بتطوير وتصميم الموقع بالكامل، وبناء جميع 
+                            الأنظمة والتقنيات التي تضمن تجربة سلسة وموثوقة للمستخدمين. خبرته في تطوير الويب 
+                            والبرمجيات كانت حجر الزاوية في تحويل الفكرة إلى واقع ملموس.
+                        </p>
+                        <div class="member-contributions">
+                            <h3>المساهمات الرئيسية:</h3>
+                            <ul>
+                                <li>شريك في الفكرة وتطويرها وتحسينها</li>
+                                <li>تعديل وتطوير جوانب متعددة من الفكرة الأساسية</li>
+                                <li>تطوير الواجهة الأمامية والخلفية للموقع</li>
+                                <li>تصميم قاعدة البيانات وهيكلة البيانات</li>
+                                <li>بناء نظام الحجز والتتبع الذكي</li>
+                                <li>تحسين أداء الموقع وتجربة المستخدم</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Member 2: Menna Allah Aliwa Abdelrahman Aliwa -->
+                    <div class="team-member-card">
+                        <div class="member-header">
+                            <div class="member-avatar">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="member-info">
+                                <h2>منة الله عليوة عبدالرحمن عليوه</h2>
+                                <p class="role">صاحبة الفكرة والمطورة المشاركة</p>
+                            </div>
+                        </div>
+                        <p class="member-description">
+                            منة الله هي صاحبة الفكرة الأساسية لمشروع URoute، وقد ساهمت بشكل كبير 
+                            في تطوير الفكرة في جوانب متعددة، من تحديد احتياجات الطلاب إلى صياغة 
+                            الرؤية الشاملة للمنصة. شغفها بتقديم حلول مبتكرة للتنقل الطلابي كان 
+                            الدافع الرئيسي وراء هذا المشروع.
+                        </p>
+                        <div class="member-contributions">
+                            <h3>المساهمات الرئيسية:</h3>
+                            <ul>
+                                <li>وضع الفكرة الأساسية والرؤية للمشروع</li>
+                                <li>اختيار الألوان والهوية البصرية للموقع</li>
+                                <li>المساهمة في تصميم تجربة المستخدم وواجهة المستخدم</li>
+                                <li>الإشراف على المحتوى وتوجيه الرسالة العامة للمشروع</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-simple">
+        <div class="container">
+            <div class="footer-simple-content">
+                <div class="footer-simple-main">
+                    <div class="footer-simple-brand">
+                        <h3>URoute</h3>
+                        <p>النظام الذكي للرحلات الجامعية</p>
+                    </div>
+                    
+                    <div class="footer-simple-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="booking.html">احجز رحلة</a>
+                        <a href="track.html">تتبع الرحلة</a>
+                        <a href="contact.html">اتصل بنا</a>
+                    </div>
+                    
+                    <div class="footer-simple-social">
+                        <a href="#" class="social-link social-facebook" title="فيسبوك" aria-label="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link social-twitter" title="تويتر" aria-label="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link social-instagram" title="إنستغرام" aria-label="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link social-linkedin" title="لينكد إن" aria-label="لينكد إن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link social-youtube" title="يوتيوب" aria-label="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link social-tiktok" title="تيك توك" aria-label="تيك توك">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-simple-bottom">
+                <p>© 2024 URoute. جميع الحقوق محفوظة. صنع بكل ❤️ من أجل طلاب مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize mobile menu
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    </script>
+</body>
+</html>
